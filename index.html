@@ -161,6 +161,24 @@
       background: color-mix(in srgb, var(--chart-2) 9%, transparent);
     }
 
+    /* Responsive nested inclusion diagrams */
+    .diagram-outer-3 {
+      background: color-mix(in srgb, var(--chart-3) 12%, transparent);
+      border-color: var(--chart-3);
+    }
+    .diagram-inner-4 {
+      background: color-mix(in srgb, var(--chart-4) 18%, var(--card));
+      border-color: var(--chart-4);
+    }
+    .diagram-outer-1 {
+      background: color-mix(in srgb, var(--chart-1) 12%, transparent);
+      border-color: var(--chart-1);
+    }
+    .diagram-inner-2 {
+      background: color-mix(in srgb, var(--chart-2) 16%, var(--card));
+      border-color: var(--chart-2);
+    }
+
     .dimmed-card {
       opacity: 0.28;
       filter: grayscale(0.45);
@@ -282,14 +300,14 @@
         </div>
 
         <!-- Primary Navigation Tabs -->
-        <nav class="no-print flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 md:pb-0" aria-label="طرق العرض">
-          <button type="button" data-tab="mindmap" class="tab-btn tab-btn-active text-xs sm:text-sm px-3.5 py-2 rounded-xl border font-semibold transition cursor-pointer">
+        <nav class="no-print flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="طرق العرض">
+          <button type="button" data-tab="mindmap" class="tab-btn tab-btn-active text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border font-semibold transition cursor-pointer">
             الخريطة الذهنية
           </button>
-          <button type="button" data-tab="relations" class="tab-btn tab-btn-idle text-xs sm:text-sm px-3.5 py-2 rounded-xl border font-semibold transition cursor-pointer">
+          <button type="button" data-tab="relations" class="tab-btn tab-btn-idle text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border font-semibold transition cursor-pointer">
             العلاقات وأبلغ وأخص
           </button>
-          <button type="button" data-tab="tester" class="tab-btn tab-btn-idle text-xs sm:text-sm px-3.5 py-2 rounded-xl border font-semibold transition cursor-pointer">
+          <button type="button" data-tab="tester" class="tab-btn tab-btn-idle text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border font-semibold transition cursor-pointer">
             مختبر الحروف
           </button>
         </nav>
@@ -402,17 +420,18 @@
             <span class="highlight-box text-xs px-2.5 py-0.5 rounded-full font-bold">الإطباق أبلغ وأخص والاستعلاء أعم</span>
           </div>
 
-          <svg viewBox="0 0 360 225" class="w-full h-auto max-w-[380px] mx-auto block" role="img" aria-label="دائرة الاستعلاء تحتوي داخلها دائرة الإطباق">
-            <rect x="10" y="10" width="340" height="205" rx="28" style="fill: color-mix(in srgb, var(--chart-3) 12%, transparent); stroke: var(--chart-3); stroke-width: 2;" />
-            <text x="180" y="34" text-anchor="middle" style="fill: var(--foreground);" font-size="13.5" font-weight="700">الاستعلاء — أعم (خص ضغط قظ)</text>
-            <text x="180" y="55" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12.5">مستعلية منفتحة (يرتفع اللسان ولا ينطبق): ق — غ — خ</text>
-
-            <rect x="38" y="72" width="284" height="126" rx="22" style="fill: color-mix(in srgb, var(--chart-4) 18%, var(--card)); stroke: var(--chart-4); stroke-width: 2.5;" />
-            <text x="180" y="100" text-anchor="middle" style="fill: var(--foreground);" font-size="14.5" font-weight="700">الإطباق — أبلغ وأخص (٤ أحرف)</text>
-            <text x="180" y="130" text-anchor="middle" style="fill: var(--foreground);" font-size="18" font-weight="800">ص  •  ض  •  ط  •  ظ</text>
-            <text x="180" y="156" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12.5">يرتفع اللسان وينطبق (أقصى اللسان ووسطه)</text>
-            <text x="180" y="178" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">خُصّت بتفخيم أقوى من حروف الاستعلاء</text>
-          </svg>
+          <div class="diagram-outer diagram-outer-3 rounded-[28px] border-2 p-4 sm:p-5 text-center space-y-3 max-w-[440px] mx-auto w-full" role="figure" aria-label="دائرة الاستعلاء تحتوي داخلها دائرة الإطباق">
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-[var(--foreground)]">الاستعلاء — أعم (خص ضغط قظ)</div>
+              <div class="text-xs text-[var(--muted-foreground)]">مستعلية منفتحة (يرتفع اللسان ولا ينطبق): ق — غ — خ</div>
+            </div>
+            <div class="diagram-inner diagram-inner-4 rounded-[22px] border-[2.5px] px-4 py-3.5 space-y-1.5">
+              <div class="text-sm sm:text-[15px] font-bold text-[var(--foreground)]">الإطباق — أبلغ وأخص (٤ أحرف)</div>
+              <div class="text-lg font-extrabold text-[var(--foreground)] tracking-wide">ص &nbsp;•&nbsp; ض &nbsp;•&nbsp; ط &nbsp;•&nbsp; ظ</div>
+              <div class="text-xs text-[var(--muted-foreground)]">يرتفع اللسان وينطبق (أقصى اللسان ووسطه)</div>
+              <div class="text-xs font-bold text-[var(--foreground)]">خُصّت بتفخيم أقوى من حروف الاستعلاء</div>
+            </div>
+          </div>
 
           <div class="space-y-2 text-xs bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
             <div><strong class="text-[var(--foreground)]">أبلغ:</strong> عند النطق بحروف الإطباق يرتفع اللسان وينطبق، أما في الاستعلاء فيرتفع ولا ينطبق.</div>
@@ -430,17 +449,18 @@
             <span class="highlight-box text-xs px-2.5 py-0.5 rounded-full font-bold">الاستفال أخص والانفتاح أعم</span>
           </div>
 
-          <svg viewBox="0 0 360 225" class="w-full h-auto max-w-[380px] mx-auto block" role="img" aria-label="دائرة الانفتاح تحتوي داخلها دائرة الاستفال">
-            <rect x="10" y="10" width="340" height="205" rx="28" style="fill: color-mix(in srgb, var(--chart-1) 12%, transparent); stroke: var(--chart-1); stroke-width: 2;" />
-            <text x="180" y="34" text-anchor="middle" style="fill: var(--foreground);" font-size="13.5" font-weight="700">الانفتاح — أعم (باقي الحروف بعد الإطباق)</text>
-            <text x="180" y="55" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12.5">يشمل كل حروف الاستفال + (ق — غ — خ)</text>
-
-            <rect x="38" y="72" width="284" height="126" rx="22" style="fill: color-mix(in srgb, var(--chart-2) 16%, var(--card)); stroke: var(--chart-2); stroke-width: 2.5;" />
-            <text x="180" y="100" text-anchor="middle" style="fill: var(--foreground);" font-size="14.5" font-weight="700">الاستفال — أخصّ</text>
-            <text x="180" y="128" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">ما تبقى بعد إسقاط «خص ضغط قظ»</text>
-            <text x="180" y="154" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12.5">اتجاه ضغط الحرف إلى قاع الفم (أشدها تسفلاً: الياء)</text>
-            <text x="180" y="178" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">قاعدة ص ٦٤: كل مرقق مستفل وليس كل مستفل مرقق</text>
-          </svg>
+          <div class="diagram-outer diagram-outer-1 rounded-[28px] border-2 p-4 sm:p-5 text-center space-y-3 max-w-[440px] mx-auto w-full" role="figure" aria-label="دائرة الانفتاح تحتوي داخلها دائرة الاستفال">
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-[var(--foreground)]">الانفتاح — أعم (باقي الحروف بعد الإطباق)</div>
+              <div class="text-xs text-[var(--muted-foreground)]">يشمل كل حروف الاستفال + (ق — غ — خ)</div>
+            </div>
+            <div class="diagram-inner diagram-inner-2 rounded-[22px] border-[2.5px] px-4 py-3.5 space-y-1.5">
+              <div class="text-sm sm:text-[15px] font-bold text-[var(--foreground)]">الاستفال — أخصّ</div>
+              <div class="text-xs sm:text-[13px] font-bold text-[var(--foreground)]">ما تبقى بعد إسقاط «خص ضغط قظ»</div>
+              <div class="text-xs text-[var(--muted-foreground)]">اتجاه ضغط الحرف إلى قاع الفم (أشدها تسفلاً: الياء)</div>
+              <div class="text-xs font-bold text-[var(--foreground)]">قاعدة ص ٦٤: كل مرقق مستفل وليس كل مستفل مرقق</div>
+            </div>
+          </div>
 
           <div class="space-y-2 text-xs bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
             <div><strong class="text-[var(--foreground)]">الاستفال أخص — قاعدة هامة:</strong> <span class="font-bold">كل مستفل منفتح ولا عكس</span>.</div>
