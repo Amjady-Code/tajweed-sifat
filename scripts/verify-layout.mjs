@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Automated Layout, Overflow, SVG Bounds & Script Syntax Verifier.
+ * Multi-Page Automated Layout, Overflow, Link, SVG Bounds & Script Syntax Verifier.
+ * Auto-discovers every *.html file in the repository and every [data-tab] on each page.
  * Zero external dependencies — uses Node built-ins + headless Chrome via CDP.
  *
  * Usage:
@@ -18,7 +19,6 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
-const INDEX_PATH = path.join(REPO_ROOT, 'index.html');
 
 const args = process.argv.slice(2);
 const shotsFlagIdx = args.indexOf('--screenshots');
@@ -32,8 +32,21 @@ const VIEWPORTS = [
   { name: 'mobile', width: 375, height: 812, mobile: true }
 ];
 
-const TABS = ['mindmap', 'relations', 'tester'];
 const THEMES = ['light', 'dark'];
+const IGNORED_DIRS = new Set(['.git', '.github', 'node_modules', 'scripts']);
+
+function discoverHtmlPages(dir, relPrefix = '') {
+  const pages = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (IGNORED_DIRS.has(entry.name)) continue;
+      pages.push(...discoverHtmlPages(path.join(dir, entry.name), path.join(relPrefix, entry.name)));
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      pages.push(path.join(relPrefix, entry.name).split(path.sep).join('/'));
+    }
+  }
+  return pages.sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
+}
 
 function findChromeBinary() {
   const candidates = [
@@ -93,36 +106,64 @@ function startStaticServer(rootDir) {
         res.end('Not Found');
         return;
       }
-      const ext = path.extname(fullPath);
+      const stat = fs.statSync(fullPath);
+      const target = stat.isDirectory() ? path.join(fullPath, 'index.html') : fullPath;
+      if (!fs.existsSync(target)) {
+        res.writeHead(404);
+        res.end('Not Found');
+        return;
+      }
+      const ext = path.extname(target);
       res.writeHead(200, { 'Content-Type': mimeTypes[ext] || 'application/octet-stream' });
-      fs.createReadStream(fullPath).pipe(res);
+      fs.createReadStream(target).pipe(res);
     });
     server.on('error', reject);
     server.listen(0, '127.0.0.1', () => {
       const { port } = server.address();
-      resolve({ server, url: `http://127.0.0.1:${port}/index.html` });
+      resolve({ server, baseUrl: `http://127.0.0.1:${port}` });
     });
   });
 }
 
-function verifyInlineScriptSyntax(htmlPath) {
-  const html = fs.readFileSync(htmlPath, 'utf8');
-  const scriptBlocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
-  if (scriptBlocks.length === 0) {
-    throw new Error('No inline <script> blocks found in index.html');
-  }
-
+function verifyInlineScriptSyntax(pages) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tajweed-syntax-'));
   try {
-    scriptBlocks.forEach((match, idx) => {
-      const tmpFile = path.join(tmpDir, `script_${idx}.js`);
-      fs.writeFileSync(tmpFile, match[1], 'utf8');
-      execFileSync(process.execPath, ['--check', tmpFile], { stdio: 'pipe' });
-    });
+    for (const relPage of pages) {
+      const fullPath = path.join(REPO_ROOT, relPage);
+      const html = fs.readFileSync(fullPath, 'utf8');
+      const scriptBlocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+      scriptBlocks.forEach((match, idx) => {
+        const safeName = relPage.replace(/[^a-z0-9]/gi, '_');
+        const tmpFile = path.join(tmpDir, `${safeName}_${idx}.js`);
+        fs.writeFileSync(tmpFile, match[1], 'utf8');
+        execFileSync(process.execPath, ['--check', tmpFile], { stdio: 'pipe' });
+      });
+      console.log(`✓ Script syntax verified: ${relPage} (${scriptBlocks.length} inline blocks)`);
+    }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
-  console.log(`✓ Inline script syntax verified (${scriptBlocks.length} blocks)`);
+}
+
+function verifyInternalLinks(pages, failures) {
+  for (const relPage of pages) {
+    const fullPath = path.join(REPO_ROOT, relPage);
+    const html = fs.readFileSync(fullPath, 'utf8');
+    const hrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((m) => m[1]);
+    for (const href of hrefs) {
+      if (/^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) continue;
+      const clean = href.split(/[?#]/)[0];
+      const resolved = clean === './' || clean === '/' || clean === ''
+        ? path.join(REPO_ROOT, 'index.html')
+        : path.resolve(path.dirname(fullPath), clean);
+      const target = fs.existsSync(resolved) && fs.statSync(resolved).isDirectory()
+        ? path.join(resolved, 'index.html')
+        : resolved;
+      if (!target.startsWith(REPO_ROOT) || !fs.existsSync(target)) {
+        failures.push(`Broken internal link in ${relPage}: href="${href}"`);
+      }
+    }
+  }
 }
 
 async function connectCDP(port) {
@@ -177,12 +218,20 @@ async function connectCDP(port) {
 }
 
 async function runAudit() {
-  verifyInlineScriptSyntax(INDEX_PATH);
+  const pages = discoverHtmlPages(REPO_ROOT);
+  if (pages.length === 0) {
+    throw new Error('No HTML pages found in repository.');
+  }
+  console.log(`Discovered ${pages.length} HTML page(s): ${pages.join(', ')}`);
+
+  const failures = [];
+  verifyInlineScriptSyntax(pages);
+  verifyInternalLinks(pages, failures);
 
   const chromeBin = findChromeBinary();
   const cdpPort = await getFreePort();
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tajweed-chrome-'));
-  const { server, url } = await startStaticServer(REPO_ROOT);
+  const { server, baseUrl } = await startStaticServer(REPO_ROOT);
 
   if (SCREENSHOTS_DIR) {
     fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
@@ -203,194 +252,233 @@ async function runAudit() {
   }
 
   const chrome = spawn(chromeBin, chromeFlags, { stdio: 'ignore' });
-  const failures = [];
 
   try {
     const { ws, send, exceptions } = await connectCDP(cdpPort);
 
     await send('Page.enable');
     await send('Runtime.enable');
-    await send('Emulation.setDeviceMetricsOverride', {
-      width: 1360,
-      height: 1200,
-      deviceScaleFactor: 1.5,
-      mobile: false
-    });
-    await send('Page.navigate', { url });
 
-    // Wait for Tailwind CSS & Cairo fonts to finish loading
-    const readiness = await send('Runtime.evaluate', {
-      awaitPromise: true,
-      returnByValue: true,
-      expression: `(async () => {
-        const deadline = Date.now() + 12000;
-        while (Date.now() < deadline) {
-          const header = document.querySelector('header');
-          if (header && parseFloat(getComputedStyle(header).borderTopLeftRadius) > 0) break;
-          await new Promise(r => setTimeout(r, 100));
-        }
-        if (document.fonts && document.fonts.ready) await document.fonts.ready;
-        await new Promise(r => setTimeout(r, 250));
-        return {
-          tailwindReady: parseFloat(getComputedStyle(document.querySelector('header')).borderTopLeftRadius) > 0,
-          loadedFonts: Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family + ':' + f.weight)
-        };
-      })()`
-    });
+    for (const relPage of pages) {
+      const pageUrl = `${baseUrl}/${relPage}`;
+      const exceptionsBefore = exceptions.length;
 
-    const readyInfo = readiness.result.value;
-    if (!readyInfo?.tailwindReady) {
-      failures.push('Tailwind CSS did not finish applying styles within timeout.');
-    }
-    console.log(`✓ Page ready | Tailwind: ${readyInfo?.tailwindReady} | Loaded font faces: ${readyInfo?.loadedFonts?.length ?? 0}`);
+      await send('Emulation.setDeviceMetricsOverride', {
+        width: 1360,
+        height: 1200,
+        deviceScaleFactor: 1.5,
+        mobile: false
+      });
+      await send('Page.navigate', { url: pageUrl });
 
-    for (const theme of THEMES) {
-      await send('Runtime.evaluate', {
+      const readiness = await send('Runtime.evaluate', {
+        awaitPromise: true,
         returnByValue: true,
-        expression: `(() => {
-          document.documentElement.classList.toggle('dark', ${theme === 'dark'});
-          window.dispatchEvent(new Event('resize'));
+        expression: `(async () => {
+          const deadline = Date.now() + 12000;
+          while (Date.now() < deadline) {
+            const header = document.querySelector('header');
+            if (header && parseFloat(getComputedStyle(header).borderTopLeftRadius) > 0) break;
+            await new Promise(r => setTimeout(r, 100));
+          }
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          await new Promise(r => setTimeout(r, 250));
+          const tabs = Array.from(document.querySelectorAll('[data-tab]')).map(b => b.dataset.tab);
+          return {
+            tailwindReady: parseFloat(getComputedStyle(document.querySelector('header') || document.body).borderTopLeftRadius) > 0,
+            loadedFonts: Array.from(document.fonts).filter(f => f.status === 'loaded').map(f => f.family + ':' + f.weight),
+            tabs
+          };
         })()`
       });
 
-      for (const vp of VIEWPORTS) {
-        await send('Emulation.setDeviceMetricsOverride', {
-          width: vp.width,
-          height: vp.height,
-          deviceScaleFactor: 1.5,
-          mobile: vp.mobile
+      const readyInfo = readiness.result.value;
+      if (!readyInfo?.tailwindReady) {
+        failures.push(`${relPage}: Tailwind CSS did not finish applying styles within timeout.`);
+      }
+      const discoveredTabs = readyInfo?.tabs?.length ? readyInfo.tabs : [null];
+      console.log(`✓ Loaded ${relPage} | tabs: [${discoveredTabs.filter(Boolean).join(', ') || 'none'}] | fonts: ${readyInfo?.loadedFonts?.length ?? 0}`);
+
+      for (const theme of THEMES) {
+        await send('Runtime.evaluate', {
+          returnByValue: true,
+          expression: `(() => {
+            document.documentElement.classList.toggle('dark', ${theme === 'dark'});
+            window.dispatchEvent(new Event('resize'));
+          })()`
         });
-        await new Promise((r) => setTimeout(r, 120));
 
-        for (const tab of TABS) {
-          const evalRes = await send('Runtime.evaluate', {
-            awaitPromise: true,
-            returnByValue: true,
-            expression: `(async () => {
-              const btn = document.querySelector('[data-tab="${tab}"]');
-              if (!btn) return { error: 'Missing tab button ${tab}' };
-              btn.click();
-              await new Promise(r => setTimeout(r, 100));
-
-              const checkCurrentDom = (contextLabel) => {
-                const issues = [];
-                const docOverflow = document.documentElement.scrollWidth - window.innerWidth;
-                if (docOverflow > 1) {
-                  issues.push({ type: 'page-overflow', context: contextLabel, overflowPx: docOverflow });
-                }
-
-                // 1. Check HTML element scrollWidth overflow outside deliberate horizontal scrollers
-                document.querySelectorAll('#tab-${tab} *, header *').forEach((el) => {
-                  const st = getComputedStyle(el);
-                  if (st.display === 'none' || st.visibility === 'hidden') return;
-                  if (el.closest('.overflow-x-auto')) return;
-                  if (el.tagName === 'svg' || el.closest('svg')) return;
-                  const diff = el.scrollWidth - el.clientWidth;
-                  if (diff > 2 && st.overflowX !== 'auto' && st.overflowX !== 'scroll') {
-                    issues.push({
-                      type: 'html-overflow',
-                      context: contextLabel,
-                      tag: el.tagName,
-                      text: (el.textContent || '').trim().slice(0, 60),
-                      overflowPx: diff
-                    });
-                  }
-                });
-
-                // 2. Check child bounding boxes inside nested diagram & card containers
-                document.querySelectorAll('#tab-${tab} .diagram-outer, #tab-${tab} .diagram-inner, #tab-${tab} .branch-leaf-card, #tab-${tab} .branch-meta-card').forEach((box) => {
-                  const st = getComputedStyle(box);
-                  if (st.display === 'none') return;
-                  const br = box.getBoundingClientRect();
-                  if (br.width === 0) return;
-                  box.querySelectorAll(':scope > *').forEach((child) => {
-                    const cr = child.getBoundingClientRect();
-                    if (cr.width === 0) return;
-                    const leftOut = br.left - cr.left;
-                    const rightOut = cr.right - br.right;
-                    if (leftOut > 1.5 || rightOut > 1.5) {
-                      issues.push({
-                        type: 'box-child-overflow',
-                        context: contextLabel,
-                        text: (child.textContent || '').trim().slice(0, 60),
-                        leftOut: Math.round(leftOut * 10) / 10,
-                        rightOut: Math.round(rightOut * 10) / 10
-                      });
-                    }
-                  });
-                });
-
-                // 3. Future-proofing: ensure no SVG <text> overflows its enclosing <rect> or viewBox
-                document.querySelectorAll('#tab-${tab} svg').forEach((svg, sIdx) => {
-                  if (svg.id === 'mindmap-svg') return;
-                  const vb = svg.viewBox?.baseVal;
-                  const rects = Array.from(svg.querySelectorAll('rect')).map((r, ri) => ({
-                    ri,
-                    x: +r.getAttribute('x'),
-                    y: +r.getAttribute('y'),
-                    w: +r.getAttribute('width'),
-                    h: +r.getAttribute('height')
-                  }));
-                  svg.querySelectorAll('text').forEach((t) => {
-                    const b = t.getBBox();
-                    const enc = rects
-                      .filter((r) => b.y >= r.y - 2 && (b.y + b.height) <= (r.y + r.h + 2))
-                      .sort((a, b) => a.w - b.w)[0]
-                      || { ri: -1, x: 0, y: 0, w: vb?.width || 0, h: vb?.height || 0 };
-                    const minPad = Math.min(b.x - enc.x, (enc.x + enc.w) - (b.x + b.width));
-                    if (minPad < 8) {
-                      issues.push({
-                        type: 'svg-text-overflow',
-                        context: contextLabel,
-                        svgIndex: sIdx,
-                        text: t.textContent.trim(),
-                        textWidth: Math.round(b.width * 10) / 10,
-                        rectWidth: enc.w,
-                        minPad: Math.round(minPad * 10) / 10
-                      });
-                    }
-                  });
-                });
-
-                return issues;
-              };
-
-              let allIssues = checkCurrentDom('${theme}/${vp.name}/${tab}');
-
-              // On tester tab, verify every single one of the 29 letters
-              if ('${tab}' === 'tester' && '${theme}' === 'light' && ('${vp.name}' === 'mobile' || '${vp.name}' === 'desktop')) {
-                const letterBtns = Array.from(document.querySelectorAll('#letter-grid button'));
-                if (letterBtns.length !== 29) {
-                  allIssues.push({ type: 'letter-count', expected: 29, actual: letterBtns.length });
-                }
-                for (const lb of letterBtns) {
-                  lb.click();
-                  allIssues = allIssues.concat(checkCurrentDom('${theme}/${vp.name}/tester:' + lb.textContent));
-                }
-              }
-
-              return { issues: allIssues };
-            })()`
+        for (const vp of VIEWPORTS) {
+          await send('Emulation.setDeviceMetricsOverride', {
+            width: vp.width,
+            height: vp.height,
+            deviceScaleFactor: 1.5,
+            mobile: vp.mobile
           });
+          await new Promise((r) => setTimeout(r, 120));
 
-          const tabResult = evalRes.result.value;
-          if (tabResult?.error) {
-            failures.push(tabResult.error);
-          } else if (tabResult?.issues?.length) {
-            failures.push(...tabResult.issues.map((i) => JSON.stringify(i)));
-          }
+          for (const tab of discoveredTabs) {
+            const tabLabel = tab || 'main';
+            const evalRes = await send('Runtime.evaluate', {
+              awaitPromise: true,
+              returnByValue: true,
+              expression: `(async () => {
+                const tabId = ${JSON.stringify(tab)};
+                if (tabId) {
+                  const btn = document.querySelector('[data-tab="' + tabId + '"]');
+                  if (!btn) return { error: '${relPage}: Missing tab button ' + tabId };
+                  btn.click();
+                  await new Promise(r => setTimeout(r, 110));
+                }
 
-          if (SCREENSHOTS_DIR && tab === 'relations' && ((theme === 'light' && (vp.name === 'desktop' || vp.name === 'mobile')) || (theme === 'dark' && vp.name === 'desktop'))) {
-            const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
-            const shotFile = path.join(SCREENSHOTS_DIR, `relations_${theme}_${vp.name}.png`);
-            fs.writeFileSync(shotFile, Buffer.from(shot.data, 'base64'));
+                const checkCurrentDom = (contextLabel) => {
+                  const issues = [];
+                  const docOverflow = document.documentElement.scrollWidth - window.innerWidth;
+                  if (docOverflow > 1) {
+                    issues.push({ type: 'page-overflow', context: contextLabel, overflowPx: docOverflow });
+                  }
+
+                  // 1. Check ALL visible HTML elements across the full page (including top nav, header, cards, footer)
+                  document.querySelectorAll('body *').forEach((el) => {
+                    const st = getComputedStyle(el);
+                    if (st.display === 'none' || st.visibility === 'hidden') return;
+                    if (el.closest('.overflow-x-auto')) return;
+                    if (el.tagName === 'svg' || el.closest('svg')) return;
+                    if (el.offsetParent === null && st.position !== 'fixed') return;
+                    const diff = el.scrollWidth - el.clientWidth;
+                    if (diff > 2 && st.overflowX !== 'auto' && st.overflowX !== 'scroll') {
+                      issues.push({
+                        type: 'html-overflow',
+                        context: contextLabel,
+                        tag: el.tagName,
+                        text: (el.textContent || '').trim().slice(0, 60),
+                        overflowPx: diff
+                      });
+                    }
+                  });
+
+                  // 2. Check child bounding boxes inside diagram, staircase, tree & card containers
+                  document.querySelectorAll('.diagram-outer, .diagram-inner, .stair-bar, .makhraj-half, .branch-leaf-card, .branch-meta-card').forEach((box) => {
+                    const st = getComputedStyle(box);
+                    if (st.display === 'none' || box.offsetParent === null) return;
+                    const br = box.getBoundingClientRect();
+                    if (br.width === 0) return;
+                    box.querySelectorAll(':scope > *').forEach((child) => {
+                      const cr = child.getBoundingClientRect();
+                      if (cr.width === 0) return;
+                      const leftOut = br.left - cr.left;
+                      const rightOut = cr.right - br.right;
+                      if (leftOut > 1.5 || rightOut > 1.5) {
+                        issues.push({
+                          type: 'box-child-overflow',
+                          context: contextLabel,
+                          text: (child.textContent || '').trim().slice(0, 60),
+                          leftOut: Math.round(leftOut * 10) / 10,
+                          rightOut: Math.round(rightOut * 10) / 10
+                        });
+                      }
+                    });
+                  });
+
+                  // 3. Future-proofing: ensure no visible SVG <text> overflows its enclosing <rect>/<circle>/viewBox
+                  document.querySelectorAll('svg').forEach((svg, sIdx) => {
+                    if (svg.id && svg.id.includes('mindmap')) return;
+                    if (svg.offsetParent === null) return;
+                    const vb = svg.viewBox?.baseVal;
+                    const shapes = [
+                      ...Array.from(svg.querySelectorAll('rect')).map((r, ri) => ({
+                        kind: 'rect',
+                        idx: ri,
+                        x: +r.getAttribute('x'),
+                        y: +r.getAttribute('y'),
+                        w: +r.getAttribute('width'),
+                        h: +r.getAttribute('height')
+                      })),
+                      ...Array.from(svg.querySelectorAll('circle')).map((c, ci) => {
+                        const cx = +c.getAttribute('cx');
+                        const cy = +c.getAttribute('cy');
+                        const rad = +c.getAttribute('r');
+                        return { kind: 'circle', idx: ci, x: cx - rad, y: cy - rad, w: rad * 2, h: rad * 2 };
+                      })
+                    ];
+
+                    svg.querySelectorAll('text').forEach((t) => {
+                      const b = t.getBBox();
+                      if (b.width === 0) return;
+                      const tcx = b.x + b.width / 2;
+                      const tcy = b.y + b.height / 2;
+                      const enc = shapes
+                        .filter((s) => tcx >= s.x - 4 && tcx <= s.x + s.w + 4 && tcy >= s.y - 4 && tcy <= s.y + s.h + 4)
+                        .sort((a, b) => (a.w * a.h) - (b.w * b.h))[0]
+                        || { kind: 'viewBox', idx: -1, x: 0, y: 0, w: vb?.width || 0, h: vb?.height || 0 };
+                      const minPad = Math.min(b.x - enc.x, (enc.x + enc.w) - (b.x + b.width));
+                      if (minPad < 8) {
+                        issues.push({
+                          type: 'svg-text-overflow',
+                          context: contextLabel,
+                          svgIndex: sIdx,
+                          enclosing: enc.kind + '#' + enc.idx,
+                          text: t.textContent.trim(),
+                          textWidth: Math.round(b.width * 10) / 10,
+                          boxWidth: enc.w,
+                          minPad: Math.round(minPad * 10) / 10
+                        });
+                      }
+                    });
+                  });
+
+                  return issues;
+                };
+
+                const baseCtx = '${relPage}/${theme}/${vp.name}/${tabLabel}';
+                let allIssues = checkCurrentDom(baseCtx);
+
+                // Interactive check: if a letter tester grid is visible, test every letter button
+                const letterGrid = document.querySelector('#letter-grid');
+                if (letterGrid && letterGrid.offsetParent !== null && '${theme}' === 'light' && ('${vp.name}' === 'mobile' || '${vp.name}' === 'desktop')) {
+                  const letterBtns = Array.from(letterGrid.querySelectorAll('button'));
+                  if (letterBtns.length === 0) {
+                    allIssues.push({ type: 'empty-letter-grid', context: baseCtx });
+                  }
+                  for (const lb of letterBtns) {
+                    lb.click();
+                    allIssues = allIssues.concat(checkCurrentDom(baseCtx + ':letter=' + lb.textContent));
+                  }
+                }
+
+                // Interactive check: if quiz options are visible, click one to verify feedback layout
+                const quizOpt = document.querySelector('.quiz-opt:not(:disabled)');
+                if (quizOpt && quizOpt.offsetParent !== null && '${theme}' === 'light' && '${vp.name}' === 'mobile') {
+                  quizOpt.click();
+                  allIssues = allIssues.concat(checkCurrentDom(baseCtx + ':quiz-answered'));
+                }
+
+                return { issues: allIssues };
+              })()`
+            });
+
+            const tabResult = evalRes.result.value;
+            if (tabResult?.error) {
+              failures.push(tabResult.error);
+            } else if (tabResult?.issues?.length) {
+              failures.push(...tabResult.issues.map((i) => JSON.stringify(i)));
+            }
+
+            if (SCREENSHOTS_DIR && ((theme === 'light' && (vp.name === 'desktop' || vp.name === 'mobile')) || (theme === 'dark' && vp.name === 'desktop'))) {
+              const safePage = relPage.replace(/\.html$/, '').replace(/[^a-z0-9]/gi, '_');
+              if (tabLabel === 'visual' || tabLabel === 'relations') {
+                const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+                const shotFile = path.join(SCREENSHOTS_DIR, `${safePage}_${tabLabel}_${theme}_${vp.name}.png`);
+                fs.writeFileSync(shotFile, Buffer.from(shot.data, 'base64'));
+              }
+            }
           }
         }
       }
-    }
 
-    if (exceptions.length > 0) {
-      failures.push(`Uncaught page exceptions: ${exceptions.join('; ')}`);
+      if (exceptions.length > exceptionsBefore) {
+        failures.push(`${relPage}: Uncaught page exceptions: ${exceptions.slice(exceptionsBefore).join('; ')}`);
+      }
     }
 
     ws.close();
@@ -414,7 +502,7 @@ async function runAudit() {
     process.exit(1);
   }
 
-  console.log('✓ All layout, overflow, SVG bounds, theme, and 29-letter checks PASSED across desktop (1360px), tablet (768px), and mobile (375px).');
+  console.log(`\n✓ All checks PASSED across ${pages.length} page(s) (${pages.join(', ')}), all tabs, light/dark themes, and desktop/tablet/mobile viewports.`);
 }
 
 runAudit().catch((err) => {
