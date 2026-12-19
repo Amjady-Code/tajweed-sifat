@@ -256,6 +256,26 @@
       font-weight: 700;
     }
 
+    .quiz-opt {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--foreground);
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--content);
+      transform: translateY(-1px);
+    }
+    .quiz-correct {
+      background: color-mix(in srgb, var(--success) 16%, var(--card)) !important;
+      border-color: var(--success) !important;
+    }
+    .quiz-wrong {
+      background: color-mix(in srgb, var(--error) 14%, var(--card)) !important;
+      border-color: var(--error) !important;
+    }
+
     .mindmap-stage {
       position: relative;
     }
@@ -344,6 +364,9 @@
           </button>
           <button type="button" data-tab="tester" class="tab-btn tab-btn-idle text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border font-semibold transition cursor-pointer">
             مختبر الحروف
+          </button>
+          <button type="button" data-tab="quiz" class="tab-btn tab-btn-idle text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border font-semibold transition cursor-pointer">
+            اختبر نفسك
           </button>
         </nav>
       </div>
@@ -669,6 +692,26 @@
         <div id="letter-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-[repeat(15,minmax(0,1fr))] gap-2"></div>
 
         <div id="letter-result" class="bg-[var(--content)] border border-[var(--border)] rounded-2xl p-4 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: INTERACTIVE QUIZ ===================== -->
+    <section id="tab-quiz" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">اختبر نفسك في الصفات التي لها ضد (ص ٥٦–٦٥ و٧٩–٨٠)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">١٦ سؤالاً من التعريفات والقواعد والمراتب و«أبلغ وأخص» وفق نص كتاب هدي المجيد في أحكام التجويد.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="quiz-score" class="highlight-box px-3 py-1 rounded-full font-bold">النتيجة: ٠ / ١٦</span>
+            <button type="button" id="quiz-reset" class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition font-semibold">
+              إعادة الاختبار
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
       </div>
     </section>
 
@@ -1188,6 +1231,166 @@
       `;
     }
 
+    // ===================== TAB 4: INTERACTIVE QUIZ (Book pp. 56-65, 79-80) =====================
+    const QUIZ_ITEMS = [
+      {
+        q: 'ما الصفة التي تعريفها الاصطلاحي: «جريان النفس عند النطق بالحرف لضعفه الناتج عن ضعف الاعتماد على مخرجه»؟',
+        options: ['الهمس', 'الجهر', 'الرخاوة', 'الاستفال'],
+        answer: 0,
+        reason: 'هذا هو التعريف الاصطلاحي للهمس بنص الكتاب (ص ٥٧)، وحروفه «فحثه شخص سكت».'
+      },
+      {
+        q: 'ما الصفة الوحيدة التي لها ضدان في الصفات التي لها ضد؟',
+        options: ['الشدة', 'الرخاوة', 'الانفتاح', 'التوسط'],
+        answer: 1,
+        reason: 'الرخاوة هي الصفة الوحيدة التي لها ضدان (الشدة والتوسط — ص ٥٩).'
+      },
+      {
+        q: 'ما الترتيب الصحيح لزمن النطق بالحروف الساكنة في الكتاب؟',
+        options: ['الشديد > المتوسط > الرخو', 'المتوسط > الرخو > الشديد', 'الرخو > المتوسط > الشديد {س > ر > ب}', 'تتساوى أزمنة جميع السواكن'],
+        answer: 2,
+        reason: 'زمن الحرف الرخو الساكن أطول من المتوسط الساكن، والمتوسط أطول من الشديد {س > ر > ب} (ص ٦٠).'
+      },
+      {
+        q: 'ما قاعدة زمن النطق بالحروف المتحركة {ضَ، رَ، بَ}؟',
+        options: ['الرخو المتحرك أطول من الشديد المتحرك', 'الحركة تساوي بين أزمنة الحروف وإن اختلفت الصفة', 'المتوسط المتحرك أطول الجميع', 'الشديد المتحرك أقصر زمناً دائماً'],
+        answer: 1,
+        reason: 'نص الكتاب (ص ٦٠): «الحركة تساوي بين أزمنة الحروف وإن اختلفت الصفة {ضَ = رَ = بَ}».'
+      },
+      {
+        q: 'كيف تجتمع الشدة والهمس في حرفي الكاف والتاء (ص ٦٢)؟',
+        options: ['تحدثان معاً في اللحظة نفسها', 'الهمس أولاً ثم الشدة في آخره', 'الشدة في أوله والهمس في آخره (عمليتان متلاحقتان)', 'لا همس فيهما عند السكون'],
+        answer: 2,
+        reason: 'ينحبس الصوت والهواء أولاً لانغلاق المخرج ثم يتباعد المخرج فيمر النفس؛ فهما عمليتان متلاحقتان لا تحدثان في وقت واحد (ص ٦٢).'
+      },
+      {
+        q: 'ما علاقة حروف التوسط «لن عمر» بصفتي الجهر والهمس؟',
+        options: ['كلها مجهورة متوسطة', 'بعضها مهموس وبعضها مجهور', 'كلها مهموسة متوسطة', 'لا تتصف بجهر ولا همس'],
+        answer: 0,
+        reason: 'الفئة الخامسة في الكتاب (ص ٦٣): «حروف مجهورة متوسطة: لن عمر»، ولا يوجد حرف مهموس متوسط.'
+      },
+      {
+        q: 'لماذا لا تُعد الكاف من حروف الاستعلاء رغم ارتفاع أقصى اللسان معها؟',
+        options: ['لأنها حرف مهموس', 'لأن أقصى اللسان يستعلي فيها إلى المنطقة القاسية وليس الرخوة', 'لأن مخرجها من وسط اللسان', 'لأنها من حروف الذلاقة'],
+        answer: 1,
+        reason: 'تنبيه الكتاب (ص ٦٣): المعتبر في الاستعلاء ارتفاع أقصى اللسان إلى المنطقة الرخوة، والكاف يستعلي فيها إلى المنطقة القاسية.'
+      },
+      {
+        q: 'ما نص القاعدة الواردة في الكتاب تحت صفة الاستعلاء (ص ٦٣)؟',
+        options: ['كل مفخم مستعلٍ ولا عكس', 'كل مستعلٍ مفخم ولا عكس', 'كل مستعلٍ مطبق ولا عكس', 'كل مستعلٍ مرقق عند الكسر'],
+        answer: 1,
+        reason: 'قاعدة ص ٦٣: «كل مستعلٍ مفخم ولا عكس» (لأن هناك حروفاً مستفلة تُفخّم أحياناً كالألف واللام والراء).'
+      },
+      {
+        q: 'ما أشد حرف تسفلاً، وما القاعدة الواردة تحت صفة الاستفال (ص ٦٤)؟',
+        options: ['الألف — وكل مستفل مرقق', 'الياء — وكل مرقق مستفل وليس كل مستفل مرقق', 'الواو — وكل مستفل مفخم', 'الكاف — وكل مرقق مطبق'],
+        answer: 1,
+        reason: 'في ص ٦٤: أشد حرف تسفلاً هو حرف «الياء»، والقاعدة: «كل مرقق مستفل وليس كل مستفل مرقق».'
+      },
+      {
+        q: 'ما العلاقة بين الاستعلاء والإطباق بنص الكتاب (ص ٦٤)؟',
+        options: ['الاستعلاء أبلغ وأخص والإطباق أعم', 'الإطباق أبلغ وأخص والاستعلاء أعم', 'متساويان في الحروف والقوة', 'الإطباق أعم من الاستعلاء'],
+        answer: 1,
+        reason: 'نص الكتاب (ص ٦٤): «[الإطباق أبلغ وأخص والاستعلاء أعم]»؛ لأن اللسان يرتفع وينطبق في الإطباق، وحروفه ٤ مندرجة ضمن السبعة.'
+      },
+      {
+        q: 'أي عبارة تمثل القاعدة الهامة بين الإطباق والاستعلاء (ص ٦٤)؟',
+        options: ['كل مستعلٍ مطبق وليس كل مطبق مستعلياً', 'كل مطبق مستعلٍ وليس كل مستعلٍ مطبقاً', 'لا يجتمع الاستعلاء والإطباق في حرف واحد', 'كل منفتح مستعلٍ'],
+        answer: 1,
+        reason: 'قاعدة هامة (ص ٦٤): «كل مطبق مستعلٍ وليس كل مستعلٍ مطبقاً»؛ فـ(ق، غ، خ) مستعلية غير مطبقة.'
+      },
+      {
+        q: 'لماذا يُعد «الانفتاح أعم والاستفال أخص» في الكتاب (ص ٦٥)؟',
+        options: ['لأن الاستفال يشمل حروف الإطباق', 'لأن الانفتاح يشمل كل حروف الاستفال + (ق، غ، خ)', 'لأن الانفتاح يشمل كل حروف الهجاء بلا استثناء', 'لأن (ق، غ، خ) من حروف الاستفال'],
+        answer: 1,
+        reason: 'نص الكتاب (ص ٦٥): الاستفال أخص (كل مستفل منفتح ولا عكس)، والانفتاح أعم لأنه يشمل كل حروف الاستفال + (ق، غ، خ).'
+      },
+      {
+        q: 'ما حكم صفتي الذلاقة والإصمات من حيث القوة والأثر التجويدي؟',
+        options: ['الذلاقة قوية والإصمات ضعيفة ولهما أثر صوتي', 'متوسطتان (لا تتصفان بقوة أو ضعف) وليس لهما أثر صوتي تجويدي', 'كلتاهما ضعيفتان وتؤثران في زمن الحرف', 'الذلاقة فقط تؤثر في التجويد'],
+        answer: 1,
+        reason: 'في ص ٦٥ وص ٧٩: صفتا الذلاقة والإصمات متوسطتان (لا تتصفان بقوة أو ضعف)، ولا علاقة لهما بالتجويد بل هما من مباحث علم الصرف والمعاجم.'
+      },
+      {
+        q: 'لماذا ذكر الكتاب أن كلمتي «عسجد» و«أستاذ» ليستا عربيتين (ص ٦٥)؟',
+        options: ['لأنهما تبدآن بحروف الهمس', 'لأنهما رباعية وخماسية مصمتتان تخلو كل منهما من حروف «فر من لب»', 'لوجود حرف الإطباق فيهما', 'لأنهما تخلو كل منهما من حروف التوسط'],
+        answer: 1,
+        reason: 'فائدة ص ٦٥: أي كلمة عربية رباعية أو خماسية الأصول لا بد أن يدخل فيها على الأقل حرف من حروف الذلاقة «فر من لب».'
+      },
+      {
+        q: 'ما الصفات الثلاث المتوسطة (لا تتصف بقوة أو ضعف) في جدول ص ٧٩؟',
+        options: ['التوسط، الإصمات، الذلاقة', 'التوسط، اللين، الخفاء', 'الإصمات، الذلاقة، الانفتاح', 'التوسط، الهمس، الاستفال'],
+        answer: 0,
+        reason: 'في جدول القوة (ص ٧٩): الصفات المتوسطة ثلاث فقط هي: التوسط، الإصمات، الذلاقة.'
+      },
+      {
+        q: 'ما الحرف الوحيد الذي وُضع في خانة «الأقوى (كل صفاتها قوية)» في جدول ص ٨٠؟',
+        options: ['الضاد (ض)', 'القاف (ق)', 'الطاء (ط)', 'الصاد (ص)'],
+        answer: 2,
+        reason: 'في جدول تقسيم الحروف من حيث القوة والضعف (ص ٨٠): الطاء (ط) هي الحرف الوحيد في خانة «الأقوى» لاجتماع صفات القوة فيها جميعاً.'
+      }
+    ];
+
+    const quizAnswers = new Map();
+    const toArabicDigits = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      box.innerHTML = '';
+
+      let correctCount = 0;
+      quizAnswers.forEach((choice, idx) => {
+        if (choice === QUIZ_ITEMS[idx].answer) correctCount++;
+      });
+      document.getElementById('quiz-score').textContent = `النتيجة: ${toArabicDigits(correctCount)} / ${toArabicDigits(QUIZ_ITEMS.length)}`;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+
+      QUIZ_ITEMS.forEach((item, idx) => {
+        const chosen = quizAnswers.get(idx);
+        const answered = chosen !== undefined;
+        const isCorrect = chosen === item.answer;
+
+        const card = document.createElement('div');
+        card.className = 'bg-[var(--content)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">${toArabicDigits(idx + 1)}. ${item.q}</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${item.options.map((opt, oIdx) => {
+              let extra = '';
+              if (answered) {
+                if (oIdx === item.answer) extra = 'quiz-correct font-bold';
+                else if (oIdx === chosen) extra = 'quiz-wrong';
+              }
+              return `
+                <button type="button" data-q="${idx}" data-opt="${oIdx}" ${answered ? 'disabled' : ''} class="quiz-opt ${extra} text-xs px-2.5 py-2 rounded-xl text-right cursor-pointer disabled:cursor-default">
+                  ${opt}
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${answered ? `
+            <div class="text-xs rounded-xl p-2 ${isCorrect ? 'badge-strong' : 'badge-weak'}">
+              <strong>${isCorrect ? 'إجابة صحيحة:' : 'الصواب:'}</strong> ${item.reason}
+            </div>
+          ` : ''}
+        `;
+        grid.appendChild(card);
+      });
+
+      box.appendChild(grid);
+
+      box.querySelectorAll('button[data-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          quizAnswers.set(Number(btn.dataset.q), Number(btn.dataset.opt));
+          renderQuiz();
+        });
+      });
+    }
+
     // ===================== CONTROLS & EVENTS =====================
     function updateToggleAllLabel() {
       const btn = document.getElementById('toggle-all-btn');
@@ -1205,7 +1408,7 @@
           b.classList.toggle('tab-btn-active', active);
           b.classList.toggle('tab-btn-idle', !active);
         });
-        ['mindmap', 'relations', 'tester'].forEach((id) => {
+        ['mindmap', 'relations', 'tester', 'quiz'].forEach((id) => {
           document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
         });
         const isMap = target === 'mindmap';
@@ -1213,6 +1416,11 @@
         toggleAllBtn.classList.toggle('hidden', !isMap);
         if (isMap) requestAnimationFrame(drawMindMapLines);
       });
+    });
+
+    document.getElementById('quiz-reset').addEventListener('click', () => {
+      quizAnswers.clear();
+      renderQuiz();
     });
 
     document.querySelectorAll('.filter-pill').forEach((pill) => {
@@ -1267,6 +1475,7 @@
 
     renderMindMap();
     renderLetterTester();
+    renderQuiz();
     stageObserver.observe(document.getElementById('mindmap-stage'));
   </script>
 </body>

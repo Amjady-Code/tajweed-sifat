@@ -232,6 +232,26 @@
       font-weight: 700;
     }
 
+    .quiz-opt {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--foreground);
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--content);
+      transform: translateY(-1px);
+    }
+    .quiz-correct {
+      background: color-mix(in srgb, var(--success) 16%, var(--card)) !important;
+      border-color: var(--success) !important;
+    }
+    .quiz-wrong {
+      background: color-mix(in srgb, var(--error) 14%, var(--card)) !important;
+      border-color: var(--error) !important;
+    }
+
     .mindmap-stage { position: relative; }
     .mindmap-svg {
       position: absolute;
@@ -314,6 +334,9 @@
           </button>
           <button type="button" data-tab="tester" class="tab-btn tab-btn-idle text-xs sm:text-sm px-3 py-2 rounded-xl border font-semibold transition cursor-pointer">
             مختبر الحروف (١٨)
+          </button>
+          <button type="button" data-tab="quiz" class="tab-btn tab-btn-idle text-xs sm:text-sm px-3 py-2 rounded-xl border font-semibold transition cursor-pointer">
+            اختبر نفسك
           </button>
         </nav>
       </div>
@@ -563,6 +586,26 @@
 
         <div id="letter-grid" class="grid grid-cols-6 sm:grid-cols-9 gap-2"></div>
         <div id="letter-result" class="bg-[var(--content)] border border-[var(--border)] rounded-2xl p-4 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: INTERACTIVE QUIZ ===================== -->
+    <section id="tab-quiz" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">اختبر نفسك في الصفات التي ليس لها ضد والقلقلة (ص ٦٦–٧٩)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">١٦ سؤالاً من التعريفات والمراتب والفروق الدقيقة وموانع وتنبيهات القلقلة وفق نص كتاب هدي المجيد.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="quiz-score" class="highlight-box px-3 py-1 rounded-full font-bold">النتيجة: ٠ / ١٦</span>
+            <button type="button" id="quiz-reset" class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition font-semibold">
+              إعادة الاختبار
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
       </div>
     </section>
 
@@ -1057,6 +1100,166 @@
       `;
     }
 
+    // ===================== TAB 4: INTERACTIVE QUIZ (Book pp. 56-57, 66-79) =====================
+    const QUIZ_ITEMS = [
+      {
+        q: 'ما الترتيب الصحيح لمراتب حروف الصفير في الكتاب (ص ٦٦)؟',
+        options: ['سين ثم زاي ثم صاد', 'صاد ثم زاي ثم سين', 'زاي ثم صاد ثم سين', 'صاد ثم سين ثم زاي'],
+        answer: 1,
+        reason: 'مراتب الصفير في الكتاب (ص ٦٦): «صاد ثم زاي ثم سين».'
+      },
+      {
+        q: 'كيف يختلف اتجاه انحراف الصوت بين اللام والراء وفق الرأي الراجح (ص ٦٦)؟',
+        options: ['في كليهما إلى جانبي طرف اللسان', 'في اللام إلى جانبي طرف اللسان، وفي الراء من جانبي الطرف إلى وسطه', 'في اللام إلى الوسط وفي الراء إلى الجانبين', 'تنحرف اللام جهة النون والراء جهة اللام'],
+        answer: 1,
+        reason: 'في ص ٦٦: ينحرف صوت اللام إلى جانبي طرف اللسان يميناً ويساراً، أما الراء فينحرف صوتها من جانبي الطرف إلى وسطه بتقعّر اللسان.'
+      },
+      {
+        q: 'ما الطريقة الصحيحة لإخفاء التكرير في الراء حسب ص ٦٧؟',
+        options: ['إلصاق رأس اللسان باللثة بإحكام تام', 'إلصاق طرف اللسان باللثة بخفة مع تقعيره وترك فرجة بسيطة جداً', 'ترك فرجة واسعة أمام اللسان', 'إعدام التكرير بالكلية دون أي ارتعاد'],
+        answer: 1,
+        reason: 'نص ص ٦٧: الإلصاق بإحكام غير صحيح؛ والصحيح إلصاق طرف اللسان بخفة مع تقعيره وترك فرجة بسيطة جداً، ويرتعد اللسان مرة في المخفف ومرتين في المشدد.'
+      },
+      {
+        q: 'أي مثال من الكتاب يمثّل أعلى درجات التفشي (الشين المشددة — ص ٦٨)؟',
+        options: ['{يغشى} و{تخشى}', '{اشترى} و{الرشد}', '{الشيطان} و{الشاكرين}', '{خوف} و{بيت}'],
+        answer: 2,
+        reason: 'درجات التفشي في الكتاب (ص ٦٨): ١- المشددة نحو {الشيطان} و{الشاكرين}، ٢- الساكنة نحو {اشترى} و{الرشد}، ٣- المتحركة نحو {يغشى} و{تخشى}.'
+      },
+      {
+        q: 'ما قوة صفة اللين، وما مثالا الكتاب لها (ص ٦٨)؟',
+        options: ['صفة قوية — {قال} و{قيل}', 'صفة ضعيفة — {خوف} و{بيت}', 'صفة متوسطة — {نوح} و{يقول}', 'صفة قوية — {الأنثى} و{من بعد}'],
+        answer: 1,
+        reason: 'في ص ٦٨: اللين صفة ضعيفة، وحروفه الواو والياء الساكنتان المفتوح ما قبلهما، ومثالاه في الكتاب: «خوف» و«بيت».'
+      },
+      {
+        q: 'ما الحروف المجموعة في «هاوي» المتصفة بالخفاء، وكيف يُعالج خفاء الهاء الضمير (ص ٦٩)؟',
+        options: ['الهاء والواو والياء فقط — بالقلقلة', 'الهاء وحروف المد الثلاثة — بمد الصلة إذا كانت ضميراً', 'الهاء والهمزة وحروف اللين — بالتسهيل', 'الهاء والنون والميم — بالغنة'],
+        answer: 1,
+        reason: 'في ص ٦٩: حروف الخفاء هي الهاء وحروف المد الثلاثة [هاوي]، وعلاج خفاء الهاء بمد الصلة إذا كانت ضميراً.'
+      },
+      {
+        q: 'ما الفرق الدقيق في الضاد بين الاستطالة والرخاوة وفق ملحوظة ص ٦٩؟',
+        options: ['كلاهما بمعنى امتداد الصوت فقط', 'الاستطالة امتداد اللسان، والرخاوة امتداد الصوت', 'الاستطالة امتداد الصوت، والرخاوة امتداد اللسان', 'الضاد ليس فيها رخاوة'],
+        answer: 1,
+        reason: 'ملحوظة ص ٦٩: «١- امتداد اللسان هو الاستطالة، ٢- امتداد الصوت من أول حافتي اللسان إلى آخرها هو الرخاوة».'
+      },
+      {
+        q: 'ما الفرق بين الحرف المستطيل (الضاد) والحرف الممدود (حروف المد) في ص ٧٠؟',
+        options: ['المستطيل مخرجه مقدّر والممدود مخرجه محقق', 'المستطيل يجري الصوت في مخرجه المحقق بقدر طوله، والممدود ينتهي بانقطاع الهواء لأن مخرجه مقدّر', 'كلاهما يتجاوز مخرجه', 'المستطيل أطول زمناً من الممدود دائماً'],
+        answer: 1,
+        reason: 'نص ص ٧٠: المستطيل يجري الصوت في مخرجه المحقق بقدر طوله دون أن يتجاوزه، أما الممدود فيجري الصوت في ذاته وينتهي بانقطاع الهواء لأن المخرج مقدّر.'
+      },
+      {
+        q: 'بمَ تمتاز صفة الغنة عن باقي الصفات (ص ٧٢)؟',
+        options: ['بأنها صفة ضعيفة', 'بوجود مخرج خاص بها وهو الخيشوم', 'بأنها لا تكون إلا في الساكن', 'بأن زمنها ثابت لا يتغير بالمرتبة'],
+        answer: 1,
+        reason: 'تنبيه ص ٧٢: «١- تمتاز الغنة عن باقي الصفات بوجود مخرج خاص بها»، وهو الخيشوم (المخرج العام الخامس — ص ١٣٣).'
+      },
+      {
+        q: 'ما الحرف الوحيد الذي له ٧ صفات إجمالاً في الكتاب (ص ٧٩)؟',
+        options: ['الطاء (ط)', 'الضاد (ض)', 'الراء (ر)', 'الشين (ش)'],
+        answer: 2,
+        reason: 'في ص ٧٩: كل حرف لا تنقص صفاته عن ٥ ولا تزيد عن ٦ صفات إلا الراء فلها ٧ صفات (٥ متضادة + الانحراف + التكرير).'
+      },
+      {
+        q: 'ما الرأي الأرجح الذي يتبعه كتاب «هدي المجيد» في تصنيف القلقلة (ص ٥٧، ٧٧، ٧٩)؟',
+        options: ['صفة أصلية بالإجماع', 'صفة عرضية لأنها لا تكون إلا في الساكن (وتُحتسب في جدول القوة لملازمتها الساكن)', 'صفة ضعيفة لا تُحتسب في جدول القوة', 'صفة متوسطة كالتوسط'],
+        answer: 1,
+        reason: 'في ص ٧٧ وص ٧٩: الرأي الأرجح في الكتاب أنها صفة عرضية لأنها لا تكون إلا في الساكن فقط، ووضعها الشيخ المرصفي ضمن الأصلية، ووُضعت في جدول القوة لملازمتها الحرف حال سكونه.'
+      },
+      {
+        q: 'ما سبب حدوث القلقلة في حروف «قطب جد» (ص ٧٥)؟',
+        options: ['اجتماع الهمس والرخاوة', 'اجتماع صفتي الشدة والجهر في حالة السكون', 'اجتماع الاستعلاء والإطباق', 'اتساع مخرج هذه الحروف'],
+        answer: 1,
+        reason: 'في ص ٧٥: سبب القلقلة اجتماع صفتي الشدة والجهر في حالة السكون، فيحدث انزعاج في جهاز النطق تخلصت العرب منه بالقلقلة.'
+      },
+      {
+        q: 'لماذا لم تُقلقل الهمزة رغم اجتماع صفتي الشدة والجهر فيها (ص ٧٤)؟',
+        options: ['لأنها من حروف اللين', 'لأنها إذا تقلقلت خرجت مثل التقيؤ والسعلة، فلجأت العرب للتغيير (إبدال وحذف ونقل وتسهيل)', 'لأنها حرف رخو', 'لأن مخرجها من الشفتين'],
+        answer: 1,
+        reason: 'نص ص ٧٤: اتفق العلماء على عدم قلقلة الهمزة لأنها إذا تقلقلت خرجت مثل التقيؤ والسعلة، فأخرجتها العرب بلطف ولجأت للإبدال والحذف والنقل والتسهيل.'
+      },
+      {
+        q: 'أي مما يلي يمثل «مرتبة القلقلة الصغرى» بأمثلة الكتاب (ص ٧٦)؟',
+        options: ['الوقف على الدال من {لم يلد}', 'الوقف على المشدد في {الحقُّ} و{حقٌّ}', 'الساكن غير الموقوف عليه نحو {يقطعون} والدال الأولى من {لم يلدْ ولم يولد}', 'الوقف على {وتبّ}'],
+        answer: 2,
+        reason: 'جدول ص ٧٦: القلقلة الصغرى في الساكن غير الموقوف عليه وسط الكلمة نحو {يقطعون} أو وسط الكلام نحو الدال الأولى من {لم يلدْ ولم يولد}.'
+      },
+      {
+        q: 'أي مثال من الكتاب تمتنع فيه القلقلة بسبب «التقاء الساكنين» (ص ٧٧)؟',
+        options: ['{قد تبين}', '{ولقدِ اصطفيناه}', '{الكتابُ} عند الوقف بالروم', '{وقد دّخلوا}'],
+        answer: 1,
+        reason: 'في ص ٧٧: تمتنع القلقلة عند التقاء الساكنين نحو {ولقدِ اصطفيناه} لتحرك الدال بالكسر، بينما {قد تبين} للإدغام، و{الكتابُ} للروم.'
+      },
+      {
+        q: 'لماذا حذّر الكتاب من إمالة القلقلة للفتح في قوله تعالى {لقد خلقْنا الإنسان} (ص ٧٧–٧٨)؟',
+        options: ['لأن ذلك يطيل زمن المد', 'لأنه قد يفسد المعنى فتصبح {لقد خلقَنا الإنسان}', 'لأن القاف تصبح همزة', 'لأن القلقلة تمال دائماً إلى الكسر'],
+        answer: 1,
+        reason: 'في ص ٧٧–٧٨: لا تُمال القلقلة إلى أي حركة؛ فإمالتها للفتح في {لقد خلقْنا الإنسان} يفسد المعنى فتصبح {لقد خلقَنا الإنسان}.'
+      }
+    ];
+
+    const quizAnswers = new Map();
+    const toArabicDigits = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      box.innerHTML = '';
+
+      let correctCount = 0;
+      quizAnswers.forEach((choice, idx) => {
+        if (choice === QUIZ_ITEMS[idx].answer) correctCount++;
+      });
+      document.getElementById('quiz-score').textContent = `النتيجة: ${toArabicDigits(correctCount)} / ${toArabicDigits(QUIZ_ITEMS.length)}`;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+
+      QUIZ_ITEMS.forEach((item, idx) => {
+        const chosen = quizAnswers.get(idx);
+        const answered = chosen !== undefined;
+        const isCorrect = chosen === item.answer;
+
+        const card = document.createElement('div');
+        card.className = 'bg-[var(--content)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">${toArabicDigits(idx + 1)}. ${item.q}</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${item.options.map((opt, oIdx) => {
+              let extra = '';
+              if (answered) {
+                if (oIdx === item.answer) extra = 'quiz-correct font-bold';
+                else if (oIdx === chosen) extra = 'quiz-wrong';
+              }
+              return `
+                <button type="button" data-q="${idx}" data-opt="${oIdx}" ${answered ? 'disabled' : ''} class="quiz-opt ${extra} text-xs px-2.5 py-2 rounded-xl text-right cursor-pointer disabled:cursor-default">
+                  ${opt}
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${answered ? `
+            <div class="text-xs rounded-xl p-2 ${isCorrect ? 'badge-strong' : 'badge-weak'}">
+              <strong>${isCorrect ? 'إجابة صحيحة:' : 'الصواب:'}</strong> ${item.reason}
+            </div>
+          ` : ''}
+        `;
+        grid.appendChild(card);
+      });
+
+      box.appendChild(grid);
+
+      box.querySelectorAll('button[data-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          quizAnswers.set(Number(btn.dataset.q), Number(btn.dataset.opt));
+          renderQuiz();
+        });
+      });
+    }
+
     // ===================== CONTROLS & EVENTS =====================
     function updateToggleAllLabel() {
       const btn = document.getElementById('toggle-all-btn');
@@ -1074,7 +1277,7 @@
           b.classList.toggle('tab-btn-active', active);
           b.classList.toggle('tab-btn-idle', !active);
         });
-        ['mindmap', 'compare', 'tester'].forEach((id) => {
+        ['mindmap', 'compare', 'tester', 'quiz'].forEach((id) => {
           document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
         });
         const isMap = target === 'mindmap';
@@ -1082,6 +1285,11 @@
         toggleAllBtn.classList.toggle('hidden', !isMap);
         if (isMap) requestAnimationFrame(drawMindMapLines);
       });
+    });
+
+    document.getElementById('quiz-reset').addEventListener('click', () => {
+      quizAnswers.clear();
+      renderQuiz();
     });
 
     document.querySelectorAll('.filter-pill').forEach((pill) => {
@@ -1129,6 +1337,7 @@
     renderMindMap();
     renderSummaryTable();
     renderLetterTester();
+    renderQuiz();
     stageObserver.observe(document.getElementById('mindmap-stage'));
   </script>
 </body>
