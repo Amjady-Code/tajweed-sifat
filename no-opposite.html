@@ -252,6 +252,54 @@
       border-color: var(--error) !important;
     }
 
+    .verse-strip {
+      background: color-mix(in srgb, var(--branch) 8%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--branch) 38%, var(--border));
+      border-right: 4px solid var(--branch);
+    }
+    .verse-notice {
+      background: var(--content);
+      border: 1px dashed var(--border);
+      border-right: 4px solid var(--muted-foreground);
+    }
+    .verse-mark {
+      background: color-mix(in srgb, var(--branch) 22%, transparent);
+      color: var(--foreground);
+      padding: 0 5px;
+      border-radius: 6px;
+      font-weight: 800;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .poem-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 0.75rem;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+    }
+    @media (min-width: 640px) {
+      .poem-row {
+        grid-template-columns: auto 1fr auto 1fr;
+        align-items: center;
+        gap: 0.85rem;
+      }
+    }
+    .poem-shatr {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.95;
+      color: var(--foreground);
+    }
+    .poem-sep {
+      color: var(--primary);
+      font-weight: 800;
+      text-align: center;
+      opacity: 0.7;
+    }
+
     .mindmap-stage { position: relative; }
     .mindmap-svg {
       position: absolute;
@@ -514,7 +562,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base font-bold text-[var(--foreground)] m-0">٣. خلاصة مبحث القلقلة: المراتب والموانع والتنبيهات (ص ٧٦–٧٨)</h2>
-          <span class="badge-strong text-xs px-2.5 py-0.5 rounded-full font-bold">الشاهد: وبيّنن مقلقلاً إن سكنا ... وإن يكن في الوقف كان أبينا</span>
+          <span class="badge-strong text-xs px-2.5 py-0.5 rounded-full font-bold">شاهد الجزرية (البيت ٥٣): وَبَيِّنَنْ مُقَلْقَلاً إِنْ سَكَنَا ۞ وَإِنْ يَكُنْ فِي الوَقْفِ كَانَ أَبْيَنَا</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
@@ -572,6 +620,51 @@
           </table>
         </div>
       </div>
+
+      <!-- Row 4: Jazariyyah Verses Summary Card (Book pp. 55, 76) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-[var(--foreground)] m-0">
+            ٥. شواهد منظومة الجزرية للصفات التي ليس لها ضد والقلقلة (الأبيات ٢٤–٢٦ و١٩ و٥٣ • ص ٥٥، ٧٦)
+          </h2>
+          <span class="highlight-box text-xs px-2.5 py-0.5 rounded-full font-bold">متن المقدمة الجزرية بالتشكيل الكامل</span>
+        </div>
+        <div class="space-y-2">
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٢٤</span>
+            <span class="poem-shatr accent-1"><span class="verse-mark">صَفِيرُهَا صَادٌ وَزَايٌ سِينُ</span></span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr"><span class="accent-4"><span class="verse-mark">قَلْقَلَةٌ (قُطْبُ جَدٍّ)</span></span> <span class="accent-5"><span class="verse-mark">وَاللِّينُ</span></span></span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٢٥</span>
+            <span class="poem-shatr accent-5"><span class="verse-mark">وَاوٌ وَيَاءٌ سُكِّنَا وَانْفَتَحَا</span></span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr"><span class="accent-5"><span class="verse-mark">قَبْلَهُمَا</span></span>، <span class="accent-2"><span class="verse-mark">وَالانْحِرَافُ صُحِّحَا</span></span></span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٢٦</span>
+            <span class="poem-shatr"><span class="accent-2"><span class="verse-mark">فِي اللامِ وَالرَّا</span></span> <span class="accent-3"><span class="verse-mark">وَبِتَكْرِيرٍ جُعِلْ</span></span></span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr"><span class="accent-4"><span class="verse-mark">وَلِلتَّفَشِّي الشِّينُ</span></span>، <span class="accent-1"><span class="verse-mark">ضَادًا اسْتَطِلْ</span></span></span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">١٩</span>
+            <span class="poem-shatr">لِلشَّفَتَيْنِ الوَاوُ بَاءٌ مِيمُ</span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr accent-2"><span class="verse-mark">وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ</span></span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٥٣</span>
+            <span class="poem-shatr accent-4"><span class="verse-mark">وَبَيِّنَنْ مُقَلْقَلاً إِنْ سَكَنَا</span></span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr accent-4"><span class="verse-mark">وَإِنْ يَكُنْ فِي الوَقْفِ كَانَ أَبْيَنَا</span></span>
+          </div>
+        </div>
+        <div class="verse-notice rounded-xl px-3 py-2 text-xs text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">تنبيه علمي حول صفة الخفاء:</strong> لم يرد لصفة الخفاء شاهد مباشر في منظومة المقدمة الجزرية؛ فقد نظم الإمام ابن الجزري سبع صفات لا ضد لها في الأبيات (٢٤–٢٦)، وذكر الغنة ومخرجها في باب المخارج (البيت ١٩)، وبيّن القلقلة ومرتبتها في البيت (٥٣)، بينما أدرج كتاب «هدي المجيد» صفة الخفاء ضمن الصفات الثماني التي لا ضد لها (ص ٥٦، ٦٩).
+        </div>
+      </div>
     </section>
 
     <!-- ===================== TAB 3: INTERACTIVE LETTER TESTER (18 LETTERS) ===================== -->
@@ -594,11 +687,11 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-[var(--foreground)] m-0">اختبر نفسك في الصفات التي ليس لها ضد والقلقلة (ص ٦٦–٧٩)</h2>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">١٢ سؤالاً في كل جولة تغطي الصفات الثماني ومبحث القلقلة جميعها (من بنك ٤٥ سؤالاً وفق كتاب هدي المجيد).</p>
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">اختبر نفسك في الصفات التي ليس لها ضد والقلقلة (ص ٥٥، ٦٦–٧٩)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">١٤ سؤالاً في كل جولة تغطي الصفات الثماني ومبحث القلقلة ومحور شواهد الجزرية (من بنك ٥١ سؤالاً وفق كتاب هدي المجيد).</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span id="quiz-score" class="highlight-box px-3 py-1 rounded-full font-bold">النتيجة: ٠ / ١٢</span>
+            <span id="quiz-score" class="highlight-box px-3 py-1 rounded-full font-bold">النتيجة: ٠ / ١٤</span>
             <button type="button" id="quiz-reset" class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition font-semibold">
               إعادة الاختبار
             </button>
@@ -637,7 +730,9 @@
           { word: 'الزكاة • يُزجي', tag: 'مثال تطبيقي — ز' },
           { word: 'المستقيم • السّماء', tag: 'مثال تطبيقي — س' }
         ],
-        note: 'يظهر صوت الصفير بوضوح أكبر عند سكون الحرف وتشديده، مع تمييز كل حرف بمخرجه وصفاته المتضادة.'
+        note: 'يظهر صوت الصفير بوضوح أكبر عند سكون الحرف وتشديده، مع تمييز كل حرف بمخرجه وصفاته المتضادة.',
+        verseRef: 'الجزرية (البيت ٢٤)',
+        verseHtml: '<span class="verse-mark">صَفِيرُهَا صَادٌ وَزَايٌ سِينُ</span> ۞ قَلْقَلَةٌ (قُطْبُ جَدٍّ) وَاللِّينُ'
       },
       {
         id: 'inhiraf',
@@ -658,7 +753,9 @@
           { word: 'جعلنا ← جعنا', tag: 'مثال الكتاب للرأي المرجوح (ص ٦٧)' },
           { word: 'الحمد • الرحمن', tag: 'مثال تطبيقي — ل، ر' }
         ],
-        note: 'ملحوظة الكتاب (ص ٦٧): رأي انحراف اللام جهة النون والراء جهة اللام (الألثغ) قول لبعض العلماء، ولكن انحراف الصوت نفسه هو الرأي الراجح والصحيح.'
+        note: 'ملحوظة الكتاب (ص ٦٧): رأي انحراف اللام جهة النون والراء جهة اللام (الألثغ) قول لبعض العلماء، ولكن انحراف الصوت نفسه هو الرأي الراجح والصحيح.',
+        verseRef: 'الجزرية (البيتان ٢٥–٢٦)',
+        verseHtml: 'وَاوٌ وَيَاءٌ سُكِّنَا وَانْفَتَحَا قَبْلَهُمَا، <span class="verse-mark">وَالانْحِرَافُ صُحِّحَا ۞ فِي اللامِ وَالرَّا</span> وَبِتَكْرِيرٍ جُعِلْ'
       },
       {
         id: 'takreer',
@@ -679,7 +776,9 @@
           { word: 'يرْزق • فرْق', tag: 'مثال تطبيقي — مخفف (ارتعادة واحدة)' },
           { word: 'الرّحمن • مرّتين', tag: 'مثال تطبيقي — مشدد (ارتعادتان)' }
         ],
-        note: 'تنبيه ص ٦٧: عدم توسيع الفرجة حتى لا يضيع مخرج الراء؛ ولاجتماع التكرير والانحراف في الراء أصبحت الحرف الوحيد بـ ٧ صفات إجمالاً (ص ٧٩).'
+        note: 'تنبيه ص ٦٧: عدم توسيع الفرجة حتى لا يضيع مخرج الراء؛ ولاجتماع التكرير والانحراف في الراء أصبحت الحرف الوحيد بـ ٧ صفات إجمالاً (ص ٧٩).',
+        verseRef: 'الجزرية (البيت ٢٦)',
+        verseHtml: 'فِي اللامِ وَالرَّا <span class="verse-mark">وَبِتَكْرِيرٍ جُعِلْ</span> ۞ وَلِلتَّفَشِّي الشِّينُ، ضَادًا اسْتَطِلْ'
       },
       {
         id: 'tafashshi',
@@ -701,7 +800,9 @@
           { word: 'اشترى • الرشد', tag: 'ساكنة — نص الكتاب (ص ٦٨)' },
           { word: 'يغشى • تخشى', tag: 'متحركة — نص الكتاب (ص ٦٨)' }
         ],
-        note: 'فائدة (ص ٦٨): سميت الشين بالحرف المتفشي لانتشار الريح في الفم عند النطق به حتى تتصل بمخرج الظاء.'
+        note: 'فائدة (ص ٦٨): سميت الشين بالحرف المتفشي لانتشار الريح في الفم عند النطق به حتى تتصل بمخرج الظاء.',
+        verseRef: 'الجزرية (البيت ٢٦)',
+        verseHtml: 'فِي اللامِ وَالرَّا وَبِتَكْرِيرٍ جُعِلْ ۞ <span class="verse-mark">وَلِلتَّفَشِّي الشِّينُ</span>، ضَادًا اسْتَطِلْ'
       },
       {
         id: 'leen',
@@ -722,7 +823,9 @@
           { word: 'خوف', tag: 'واو لينة — نص الكتاب (ص ٦٨)' },
           { word: 'بيت', tag: 'ياء لينة — نص الكتاب (ص ٦٨)' }
         ],
-        note: 'فائدة (ص ٦٨): سمي هذان الحرفان بحرفي اللين لخروجهما بسهولة ولين.'
+        note: 'فائدة (ص ٦٨): سمي هذان الحرفان بحرفي اللين لخروجهما بسهولة ولين.',
+        verseRef: 'الجزرية (البيتان ٢٤–٢٥)',
+        verseHtml: 'قَلْقَلَةٌ (قُطْبُ جَدٍّ) <span class="verse-mark">وَاللِّينُ ۞ وَاوٌ وَيَاءٌ سُكِّنَا وَانْفَتَحَا قَبْلَهُمَا</span>، وَالانْحِرَافُ صُحِّحَا'
       },
       {
         id: 'khafaa',
@@ -743,7 +846,10 @@
           { word: 'فسقى لهما ← فسقَ لهما', tag: 'فساد المعنى بنقص المد — نص الكتاب (ص ٦٩)' },
           { word: 'بِهِ بصيراً • جاءَ', tag: 'مثال تطبيقي — صلة الهاء والمد قبل الهمز' }
         ],
-        note: 'قال المرعشي (ص ٦٩): «إذا وقع الأصعب بعد الأسهل يهتم القارئ بالأصعب فيسقط منه الأسهل لذلك يجب الاهتمام ببيان الأسهل».'
+        note: 'قال المرعشي (ص ٦٩): «إذا وقع الأصعب بعد الأسهل يهتم القارئ بالأصعب فيسقط منه الأسهل لذلك يجب الاهتمام ببيان الأسهل».',
+        verseNotice: true,
+        verseRef: 'تنبيه في الجزرية',
+        verseHtml: 'لم يرد لصفة الخفاء شاهد مباشر في منظومة الجزرية؛ فقد نظم ابن الجزري ٧ صفات لا ضد لها في الأبيات (٢٤–٢٦) وذكر الغنة في باب المخارج (البيت ١٩).'
       },
       {
         id: 'istitalah',
@@ -764,7 +870,9 @@
           { word: 'الأرض • يضرب', tag: 'مثال تطبيقي — ساكنة' },
           { word: 'ولا الضّالّين', tag: 'مثال تطبيقي — مشددة' }
         ],
-        note: 'الفرق بين المستطيل والممدود (ص ٧٠): المستطيل يجري الصوت في مخرجه المحقق بقدر طوله دون تجاوزه، والممدود يجري الصوت في ذاته وينتهي بانقطاع الهواء لأن المخرج مقدّر.'
+        note: 'الفرق بين المستطيل والممدود (ص ٧٠): المستطيل يجري الصوت في مخرجه المحقق بقدر طوله دون تجاوزه، والممدود يجري الصوت في ذاته وينتهي بانقطاع الهواء لأن المخرج مقدّر.',
+        verseRef: 'الجزرية (البيت ٢٦)',
+        verseHtml: 'فِي اللامِ وَالرَّا وَبِتَكْرِيرٍ جُعِلْ ۞ وَلِلتَّفَشِّي الشِّينُ، <span class="verse-mark">ضَادًا اسْتَطِلْ</span>'
       },
       {
         id: 'ghunnah',
@@ -787,7 +895,9 @@
           { word: 'أنعمت • العالمين (وقفاً)', tag: 'ناقصة (ص ٧١)' },
           { word: 'المؤمنين • نصير', tag: 'أنقص ما تكون (ص ٧٢)' }
         ],
-        note: 'ينقسم مخرج النون إلى نصف لساني (شديد) وخيشومي (رخو)، والميم إلى شفوي (شديد) وخيشومي (رخو)؛ والدليل في المتحرك أن إغلاق الخيشوم يُخل بالصوت (ص ٧٠–٧٢). ويمكنك استعراض تفاصيلها كاملة في صفحة «مراتب الغنة» بالأعلى.'
+        note: 'ينقسم مخرج النون إلى نصف لساني (شديد) وخيشومي (رخو)، والميم إلى شفوي (شديد) وخيشومي (رخو)؛ والدليل في المتحرك أن إغلاق الخيشوم يُخل بالصوت (ص ٧٠–٧٢). ويمكنك استعراض تفاصيلها كاملة في صفحة «مراتب الغنة» بالأعلى.',
+        verseRef: 'الجزرية (البيت ١٩ — باب المخارج)',
+        verseHtml: 'لِلشَّفَتَيْنِ الوَاوُ بَاءٌ مِيمُ ۞ <span class="verse-mark">وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ</span>'
       },
       {
         id: 'qalqalah',
@@ -809,7 +919,9 @@
           { word: 'يقطعون • لم يلدْ ولم يولد', tag: 'صغرى — نص الكتاب (ص ٧٦)' },
           { word: 'قد تبين • ولقدِ اصطفيناه • الكتابُ', tag: 'موانع القلقلة — نص الكتاب (ص ٧٧)' }
         ],
-        note: 'تنبيه التصنيف (ص ٥٧، ٧٧، ٧٩): الراجح في الكتاب أنها صفة عرضية لأنها لا تكون إلا في الساكن، ورأى الشيخ المرصفي أنها أصلية، وتُحتسب مع صفات القوة لملازمتها الساكن.'
+        note: 'تنبيه التصنيف (ص ٥٧، ٧٧، ٧٩): الراجح في الكتاب أنها صفة عرضية لأنها لا تكون إلا في الساكن، ورأى الشيخ المرصفي أنها أصلية، وتُحتسب مع صفات القوة لملازمتها الساكن.',
+        verseRef: 'الجزرية (البيتان ٢٤ و٥٣ • ص ٥٥، ٧٦)',
+        verseHtml: '<span class="verse-mark">قَلْقَلَةٌ (قُطْبُ جَدٍّ)</span> وَاللِّينُ <span class="text-[var(--muted-foreground)] mx-1">|</span> <span class="verse-mark">وَبَيِّنَنْ مُقَلْقَلاً إِنْ سَكَنَا ۞ وَإِنْ يَكُنْ فِي الوَقْفِ كَانَ أَبْيَنَا</span>'
       }
     ];
 
@@ -916,6 +1028,21 @@
             <span class="text-[var(--muted-foreground)]">${a.note}</span>
           `;
           leavesWrap.appendChild(metaCard);
+
+          if (a.verseHtml) {
+            const verseCard = document.createElement('div');
+            verseCard.className = `${a.verseNotice ? 'verse-notice' : 'verse-strip'} rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs`;
+            verseCard.innerHTML = a.verseNotice
+              ? `
+                <span class="px-2 py-0.5 rounded-full font-bold shrink-0 bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${a.verseRef}</span>
+                <div class="text-xs text-[var(--muted-foreground)] leading-relaxed flex-1">${a.verseHtml}</div>
+              `
+              : `
+                <span class="branch-badge px-2 py-0.5 rounded-full font-bold shrink-0">شاهد ${a.verseRef}</span>
+                <div class="font-bold text-sm text-[var(--foreground)] leading-relaxed flex-1">${a.verseHtml}</div>
+              `;
+            leavesWrap.appendChild(verseCard);
+          }
 
           row.appendChild(leavesWrap);
         }
@@ -1103,7 +1230,7 @@
       `;
     }
 
-    // ===================== TAB 4: STRATIFIED QUIZ ENGINE (45 Qs across 9 Topics -> 12 per round) =====================
+    // ===================== TAB 4: STRATIFIED QUIZ ENGINE (51 Qs across 10 Topics -> 14 per round) =====================
     const QUIZ_BANK = [
       {
         topic: 'safeer',
@@ -1471,6 +1598,84 @@
             options: ['الطاء (ط)', 'الضاد (ض)', 'الراء (ر)', 'الشين (ش)'],
             answer: 2,
             reason: 'في ص ٧٩: كل حرف لا تنقص صفاته عن ٥ ولا تزيد عن ٦ صفات إلا الراء فلها ٧ صفات (٥ متضادة + الانحراف + التكرير).'
+          }
+        ]
+      },
+      {
+        topic: 'jazariyyah',
+        count: 2,
+        items: [
+          {
+            id: 'jz1',
+            q: 'أكمل قول ابن الجزري (البيت ٢٤ • ص ٥٥): «صَفِيرُهَا صَادٌ وَزَايٌ سِينُ ۞ .....»',
+            options: [
+              'قَلْقَلَةٌ (قُطْبُ جَدٍّ) وَاللِّينُ',
+              'وَاوٌ وَيَاءٌ سُكِّنَا وَانْفَتَحَا',
+              'فِي اللامِ وَالرَّا وَبِتَكْرِيرٍ جُعِلْ',
+              'وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ'
+            ],
+            answer: 0,
+            reason: 'تمام البيت (٢٤) في منظومة الجزرية: «صَفِيرُهَا صَادٌ وَزَايٌ سِينُ ۞ قَلْقَلَةٌ (قُطْبُ جَدٍّ) وَاللِّينُ».'
+          },
+          {
+            id: 'jz2',
+            q: 'أي صفتين يجمعهما البيت (٢٥) في الجزرية: «وَاوٌ وَيَاءٌ سُكِّنَا وَانْفَتَحَا ۞ قَبْلَهُمَا، وَالانْحِرَافُ صُحِّحَا»؟',
+            options: [
+              'الصفير والقلقلة',
+              'اللين والانحراف',
+              'التكرير والتفشي',
+              'الخفاء والاستطالة'
+            ],
+            answer: 1,
+            reason: 'صدر البيت يبيّن شرط حرفي اللين (الواو والياء الساكنتين المفتوح ما قبلهما)، وعجزه يذكر صفة الانحراف التي يكتمل بيان حرفيها في البيت التالي (فِي اللامِ وَالرَّا).'
+          },
+          {
+            id: 'jz3',
+            q: 'أكمل الشطر الثاني من البيت (٢٦) في الجزرية: «فِي اللامِ وَالرَّا وَبِتَكْرِيرٍ جُعِلْ ۞ .....»',
+            options: [
+              'قَبْلَهُمَا، وَالانْحِرَافُ صُحِّحَا',
+              'وَلِلتَّفَشِّي الشِّينُ، ضَادًا اسْتَطِلْ',
+              'وَإِنْ يَكُنْ فِي الوَقْفِ كَانَ أَبْيَنَا',
+              'قَلْقَلَةٌ (قُطْبُ جَدٍّ) وَاللِّينُ'
+            ],
+            answer: 1,
+            reason: 'تمام البيت (٢٦): «فِي اللامِ وَالرَّا وَبِتَكْرِيرٍ جُعِلْ ۞ وَلِلتَّفَشِّي الشِّينُ، ضَادًا اسْتَطِلْ».'
+          },
+          {
+            id: 'jz4',
+            q: 'علامَ يستدل الكتاب بقول ابن الجزري (البيت ٥٣ • ص ٧٦): «وَبَيِّنَنْ مُقَلْقَلاً إِنْ سَكَنَا ۞ وَإِنْ يَكُنْ فِي الوَقْفِ كَانَ أَبْيَنَا»؟',
+            options: [
+              'أن القلقلة تكون في المتحرك والساكن على السواء',
+              'أن القلقلة لا تكون إلا في الساكن، وهي عند الوقف أبين وأقوى (الكبرى مقابل الصغرى)',
+              'أن القلقلة تمتنع عند الوقف تماماً',
+              'أن حروف القلقلة هي حروف الصفير الثلاثة'
+            ],
+            answer: 1,
+            reason: 'أورد الكتاب هذا البيت (ص ٧٦) دليلاً على أن القلقلة في الساكن، وأنها تكون أبين عند الوقف (القلقلة الكبرى) منها في الساكن غير الموقوف عليه (الصغرى).'
+          },
+          {
+            id: 'jz5',
+            q: 'ما الشاهد الذي ذُكرت فيه الغنة ومخرجها في منظومة الجزرية (البيت ١٩)؟',
+            options: [
+              'صِفَاتُهَا جَهْرٌ وَرِخْوٌ مُسْتَفِلْ ۞ مُنْفَتِحٌ مُصْمَتَةٌ وَالضِّدَّ قُلْ',
+              'لِلشَّفَتَيْنِ الوَاوُ بَاءٌ مِيمُ ۞ وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ',
+              'وَبَيِّنَنْ مُقَلْقَلاً إِنْ سَكَنَا ۞ وَإِنْ يَكُنْ فِي الوَقْفِ كَانَ أَبْيَنَا',
+              'وَلِلتَّفَشِّي الشِّينُ، ضَادًا اسْتَطِلْ'
+            ],
+            answer: 1,
+            reason: 'ذكر الإمام ابن الجزري الغنة ومخرجها في ختام باب المخارج (البيت ١٩): «لِلشَّفَتَيْنِ الوَاوُ بَاءٌ مِيمُ ۞ وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ».'
+          },
+          {
+            id: 'jz6',
+            q: 'أي صفة من الصفات الثماني التي لا ضد لها في جدول الكتاب (ص ٥٦) لم يرد لها شاهد مباشر في منظومة الجزرية؟',
+            options: [
+              'الاستطالة',
+              'التفشي',
+              'الخفاء',
+              'اللين'
+            ],
+            answer: 2,
+            reason: 'نظم ابن الجزري سبع صفات لا ضد لها في الأبيات (٢٤–٢٦) وذكر الغنة في البيت (١٩)، ولم يرد لصفة الخفاء شاهد مباشر في المقدمة الجزرية.'
           }
         ]
       }

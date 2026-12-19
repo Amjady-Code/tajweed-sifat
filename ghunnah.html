@@ -216,6 +216,54 @@
       border-color: var(--error) !important;
     }
 
+    .verse-strip {
+      background: color-mix(in srgb, var(--branch) 8%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--branch) 38%, var(--border));
+      border-right: 4px solid var(--branch);
+    }
+    .verse-notice {
+      background: var(--content);
+      border: 1px dashed var(--border);
+      border-right: 4px solid var(--muted-foreground);
+    }
+    .verse-mark {
+      background: color-mix(in srgb, var(--branch) 22%, transparent);
+      color: var(--foreground);
+      padding: 0 5px;
+      border-radius: 6px;
+      font-weight: 800;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .poem-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 0.75rem;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+    }
+    @media (min-width: 640px) {
+      .poem-row {
+        grid-template-columns: auto 1fr auto 1fr;
+        align-items: center;
+        gap: 0.85rem;
+      }
+    }
+    .poem-shatr {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.95;
+      color: var(--foreground);
+    }
+    .poem-sep {
+      color: var(--primary);
+      font-weight: 800;
+      text-align: center;
+      opacity: 0.7;
+    }
+
     .mindmap-stage { position: relative; }
     .mindmap-svg {
       position: absolute;
@@ -375,6 +423,13 @@
                 <div>• <strong class="font-bold">المخرج الخاص:</strong> الخيشوم.</div>
                 <div>• <strong class="font-bold">القسم:</strong> من الصفات التي ليس لها ضد (قوية).</div>
               </div>
+              <div class="pt-2 border-t border-[var(--card-border)] text-right space-y-1">
+                <div class="text-xs font-bold text-[var(--primary)]">شاهد مخرج الغنة (البيت ١٩):</div>
+                <div class="text-xs font-bold text-[var(--foreground)] leading-relaxed">
+                  لِلشَّفَتَيْنِ الوَاوُ بَاءٌ مِيمُ<br />
+                  وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ
+                </div>
+              </div>
             </div>
           </div>
 
@@ -526,6 +581,69 @@
           </table>
         </div>
       </div>
+
+      <!-- Jazariyyah Verses Summary Card (Book p. 157 & Ghunnah Positions) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-[var(--foreground)] m-0">
+            ٤. شواهد منظومة الجزرية لمخرج الغنة ومواضعها (الأبيات ١٩ و٥٤–٥٦ و٦٢–٦٥ • ص ١٥٧)
+          </h2>
+          <span class="highlight-box text-xs px-2.5 py-0.5 rounded-full font-bold">متن المقدمة الجزرية بالتشكيل الكامل</span>
+        </div>
+        <div class="space-y-2">
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">١٩</span>
+            <span class="poem-shatr">لِلشَّفَتَيْنِ الوَاوُ بَاءٌ مِيمُ</span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr accent-5"><span class="verse-mark">وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ</span></span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٥٤</span>
+            <span class="poem-shatr accent-1"><span class="verse-mark">وَأَظْهِرِ الغُنَّةَ مِنْ نُونٍ وَمِنْ</span></span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr"><span class="accent-1"><span class="verse-mark">مِيمٍ إِذَا مَا شُدِّدَا</span></span>، <span class="accent-2"><span class="verse-mark">وَأَخْفِيَنْ</span></span></span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٥٥</span>
+            <span class="poem-shatr accent-2"><span class="verse-mark">المِيمَ إِنْ تَسْكُنْ بِغُنَّةٍ لَدَى</span></span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr accent-2"><span class="verse-mark">بَاءٍ عَلَى المُخْتَارِ مِنْ أَهْلِ الأَدَا</span></span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٥٦</span>
+            <span class="poem-shatr accent-3"><span class="verse-mark">وَأَظْهِرَنْهَا عِنْدَ بَاقِي الأَحْرُفِ</span></span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr accent-3"><span class="verse-mark">وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي</span></span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٦٢</span>
+            <span class="poem-shatr">وَحُكْمُ تَنْوِينٍ وَنُونٍ يُلْفَى</span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr">إِظْهَارٌ ادْغَامٌ وَقَلْبٌ إِخْفَا</span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٦٣</span>
+            <span class="poem-shatr"><span class="accent-3"><span class="verse-mark">فَعِنْدَ حَرْفِ الحَلْقِ أَظْهِرْ</span></span> وَادَّغِمْ</span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr">فِي اللاَّمِ وَالرَّا لاَ بِغُنَّةٍ لَزِمْ</span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٦٤</span>
+            <span class="poem-shatr accent-1"><span class="verse-mark">وَأَدْغِمَنْ بِغُنَّةٍ فِي يُومِنُ</span></span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr accent-1"><span class="verse-mark">إِلاَّ بِكِلْمَةٍ كَـدُنْيَا عَنْوَنُوا</span></span>
+          </div>
+          <div class="poem-row">
+            <span class="text-xs font-bold text-[var(--muted-foreground)]">٦٥</span>
+            <span class="poem-shatr accent-2"><span class="verse-mark">وَالقَلْبُ عِنْدَ البَا بِغُنَّةٍ كَذَا</span></span>
+            <span class="poem-sep hidden sm:inline">۞</span>
+            <span class="poem-shatr accent-2"><span class="verse-mark">الإِخْفَا لَدَى بَاقِي الحُرُوفِ أُخِذَا</span></span>
+          </div>
+        </div>
+        <div class="verse-notice rounded-xl px-3 py-2 text-xs text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">تنبيه علمي حول مراتب الغنة في الجزرية:</strong> لم يرد في منظومة المقدمة الجزرية بيت يرتّب مراتب الغنة الأربع في موضع واحد، كما لم يرد شاهد مباشر للمرتبة الرابعة (النون والميم المتحركتين)؛ وإنما أورد الإمام ابن الجزري شاهد المخرج الخاص للغنة (البيت ١٩) وشواهد مواضعها في المشدد والإدغام والإخفاء والقلب والإظهار (الأبيات ٥٤–٥٦ و٦٢–٦٥).
+        </div>
+      </div>
     </section>
 
     <!-- ===================== TAB 3: INTERACTIVE QUIZ ===================== -->
@@ -533,11 +651,11 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-[var(--foreground)] m-0">اختبر نفسك في مراتب الغنة وضوابطها (ص ٧٠–٧٢ وص ١٣٣ وص ١٧٦)</h2>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">١٠ أسئلة في كل جولة تغطي المراتب الأربع وضوابط الغنة (من بنك ٤٠ سؤالاً بأمثلة الكتاب وأمثلة قرآنية واضحة).</p>
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">اختبر نفسك في مراتب الغنة وضوابطها (ص ٧٠–٧٢ وص ١٣٣ وص ١٥٧ وص ١٧٦)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">١٢ سؤالاً في كل جولة تغطي المراتب الأربع وضوابط الغنة ومحور شواهد الجزرية (من بنك ٤٦ سؤالاً بأمثلة الكتاب وأمثلة قرآنية واضحة).</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span id="quiz-score" class="highlight-box px-3 py-1 rounded-full font-bold">النتيجة: ٠ / ١٠</span>
+            <span id="quiz-score" class="highlight-box px-3 py-1 rounded-full font-bold">النتيجة: ٠ / ١٢</span>
             <button type="button" id="quiz-reset" class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition font-semibold">
               إعادة الاختبار
             </button>
@@ -578,7 +696,9 @@
           { word: 'أنَّ • ثمَّ', tag: 'مشددتان في الحروف (ص ١٧٦)' }
         ],
         noteTitle: 'قاعدة المرتبة الأولى',
-        noteBody: 'تجمع بين المشدد والمدغم بغنة (الكامل كالنون في النون والميم في الميم، والناقص كالنون في الواو والياء)، وتظهر فيها الغنة بأعلى مراتبها.'
+        noteBody: 'تجمع بين المشدد والمدغم بغنة (الكامل كالنون في النون والميم في الميم، والناقص كالنون في الواو والياء)، وتظهر فيها الغنة بأعلى مراتبها.',
+        verseRef: 'الجزرية (البيتان ٥٤ و٦٤ • ص ١٥٧)',
+        verseHtml: '<span class="verse-mark">وَأَظْهِرِ الغُنَّةَ مِنْ نُونٍ وَمِنْ ۞ مِيمٍ إِذَا مَا شُدِّدَا</span> <span class="text-[var(--muted-foreground)] mx-1">|</span> <span class="verse-mark">وَأَدْغِمَنْ بِغُنَّةٍ فِي يُومِنُ ۞ إِلاَّ بِكِلْمَةٍ كَـدُنْيَا عَنْوَنُوا</span>'
       },
       {
         id: 'rank2',
@@ -597,7 +717,9 @@
           { word: 'من بعد', tag: 'قلب النون ميماً مخفاة (ص ٧١)' }
         ],
         noteTitle: 'تنبيه التفخيم والترقيق هنا (ص ٧٢)',
-        noteBody: 'تتبع الغنة ما بعدها تفخيماً وترقيقاً مع مراعاة مراتب التفخيم (يظهر أثره بوضوح عند إخفاء النون الساكنة أو التنوين قبل حروف الاستعلاء مقابل الاستفال).'
+        noteBody: 'تتبع الغنة ما بعدها تفخيماً وترقيقاً مع مراعاة مراتب التفخيم (يظهر أثره بوضوح عند إخفاء النون الساكنة أو التنوين قبل حروف الاستعلاء مقابل الاستفال).',
+        verseRef: 'الجزرية (الأبيات ٥٤–٥٥ و٦٥ • ص ١٥٧)',
+        verseHtml: '<span class="verse-mark">وَأَخْفِيَنْ المِيمَ إِنْ تَسْكُنْ بِغُنَّةٍ لَدَى ۞ بَاءٍ عَلَى المُخْتَارِ مِنْ أَهْلِ الأَدَا</span> <span class="text-[var(--muted-foreground)] mx-1">|</span> <span class="verse-mark">وَالقَلْبُ عِنْدَ البَا بِغُنَّةٍ كَذَا ۞ الإِخْفَا لَدَى بَاقِي الحُرُوفِ أُخِذَا</span>'
       },
       {
         id: 'rank3',
@@ -615,7 +737,9 @@
           { word: 'العالمين (وقفاً)', tag: 'غنة النون عند الوقف عليها بالسكون العارض (ص ٧١)' }
         ],
         noteTitle: 'قاعدة الشرطين (ص ٧١)',
-        noteBody: 'لو فُقد شرط الإظهار (بإدغام أو إخفاء) انتقلت الغنة إلى مرتبة أعلى، ولو فُقد شرط السكون (بالتحريك) نزلت إلى المرتبة الرابعة.'
+        noteBody: 'لو فُقد شرط الإظهار (بإدغام أو إخفاء) انتقلت الغنة إلى مرتبة أعلى، ولو فُقد شرط السكون (بالتحريك) نزلت إلى المرتبة الرابعة.',
+        verseRef: 'الجزرية (البيتان ٥٦ و٦٣ • ص ١٥٧)',
+        verseHtml: '<span class="verse-mark">فَعِنْدَ حَرْفِ الحَلْقِ أَظْهِرْ</span> وَادَّغِمْ فِي اللاَّمِ وَالرَّا لاَ بِغُنَّةٍ لَزِمْ <span class="text-[var(--muted-foreground)] mx-1">|</span> <span class="verse-mark">وَأَظْهِرَنْهَا عِنْدَ بَاقِي الأَحْرُفِ ۞ وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي</span>'
       },
       {
         id: 'rank4',
@@ -633,7 +757,10 @@
           { word: 'نصير', tag: 'النون المفتوحة المتحركة (ص ٧٢)' }
         ],
         noteTitle: 'الدليل العملي على وجودها (ص ٧٢)',
-        noteBody: '«الدليل على وجود الغنة في النون والميم المتحركتين أننا لو أغلقنا الخيشوم لاختلّ الصوت».'
+        noteBody: '«الدليل على وجود الغنة في النون والميم المتحركتين أننا لو أغلقنا الخيشوم لاختلّ الصوت».',
+        verseNotice: true,
+        verseRef: 'تنبيه في الجزرية',
+        verseHtml: 'لم يرد للمرتبة الرابعة (النون والميم المتحركتين) شاهد مباشر في منظومة الجزرية، كما لم ترتّب الجزرية مراتب الغنة الأربع في بيت واحد؛ وإنما وردت فيها شواهد المخرج (الخيشوم) ومواضع المشدد والإدغام والإخفاء والقلب والإظهار.'
       },
       {
         id: 'rules',
@@ -650,7 +777,9 @@
           { head: '٢. التفخيم والترقيق', body: 'تتبع الغنة ما بعدها تفخيماً وترقيقاً مع مراعاة مراتب التفخيم (ص ٧٢).' },
           { head: '٣. مقدار الغنة', body: 'قال البعض إن مقدارها حركتان، ولكن الصواب أن زمن الغنة يتناسب مع سرعة القارئ ويُضبط بالمشافهة ويختلف زمنها حسب مرتبتها (ص ٧٢).' },
           { head: '٤. كيفية أداء الغنة', body: 'تؤدى سلسة بدون تمطيط أو تطنين أو زيادة أو نقص عن مرتبتها (ص ٧٢).' }
-        ]
+        ],
+        verseRef: 'الجزرية (البيت ١٩ — باب المخارج)',
+        verseHtml: 'لِلشَّفَتَيْنِ الوَاوُ بَاءٌ مِيمُ ۞ <span class="verse-mark">وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ</span>'
       }
     ];
 
@@ -755,6 +884,21 @@
             leavesWrap.appendChild(metaCard);
           }
 
+          if (b.verseHtml) {
+            const verseCard = document.createElement('div');
+            verseCard.className = `${b.verseNotice ? 'verse-notice' : 'verse-strip'} rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs`;
+            verseCard.innerHTML = b.verseNotice
+              ? `
+                <span class="px-2 py-0.5 rounded-full font-bold shrink-0 bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${b.verseRef}</span>
+                <div class="text-xs text-[var(--muted-foreground)] leading-relaxed flex-1">${b.verseHtml}</div>
+              `
+              : `
+                <span class="branch-badge px-2 py-0.5 rounded-full font-bold shrink-0">شاهد ${b.verseRef}</span>
+                <div class="font-bold text-sm text-[var(--foreground)] leading-relaxed flex-1">${b.verseHtml}</div>
+              `;
+            leavesWrap.appendChild(verseCard);
+          }
+
           row.appendChild(leavesWrap);
         }
 
@@ -844,7 +988,7 @@
       });
     }
 
-    // ===================== TAB 3: STRATIFIED QUIZ ENGINE (40 Qs across 5 Topics -> 10 per round) =====================
+    // ===================== TAB 3: STRATIFIED QUIZ ENGINE (46 Qs across 6 Topics -> 12 per round) =====================
     const RANK_OPTIONS = [
       '١. أكمل ما تكون',
       '٢. غنة كاملة',
@@ -1019,6 +1163,84 @@
             ],
             answer: 0,
             reason: 'ملاحظة ص ١٣٣ رقم ١: «الباء أخت الميم في المخرج فلولا الغنة التي في الميم مع جريان بعض الصوت لكانت باءً».'
+          }
+        ]
+      },
+      {
+        topic: 'jazariyyah',
+        count: 2,
+        items: [
+          {
+            id: 'jz1',
+            q: 'أكمل قول ابن الجزري في مخرج الغنة (البيت ١٩): «لِلشَّفَتَيْنِ الوَاوُ بَاءٌ مِيمُ ۞ .....»',
+            options: [
+              'وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ',
+              'وَأَظْهِرِ الغُنَّةَ مِنْ نُونٍ وَمِنْ',
+              'قَلْقَلَةٌ (قُطْبُ جَدٍّ) وَاللِّينُ',
+              'إِظْهَارٌ ادْغَامٌ وَقَلْبٌ إِخْفَا'
+            ],
+            answer: 0,
+            reason: 'تمام البيت (١٩) في ختام باب المخارج من الجزرية: «لِلشَّفَتَيْنِ الوَاوُ بَاءٌ مِيمُ ۞ وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ».'
+          },
+          {
+            id: 'jz2',
+            q: 'أي مرتبة من مراتب الغنة يشهد لها قول ابن الجزري (البيت ٥٤): «وَأَظْهِرِ الغُنَّةَ مِنْ نُونٍ وَمِنْ ۞ مِيمٍ إِذَا مَا شُدِّدَا»؟',
+            options: [
+              '١. أكمل ما تكون الغنة (المشددتان)',
+              '٢. غنة كاملة (المخفاتان)',
+              '٣. غنة ناقصة (الساكنتان المظهرتان)',
+              '٤. أنقص ما تكون الغنة (المتحركتان)'
+            ],
+            answer: 0,
+            reason: 'النون والميم المشددتان من مواضع المرتبة الأولى «أكمل ما تكون الغنة» (ص ٧١، ١٧٦).'
+          },
+          {
+            id: 'jz3',
+            q: 'ما الحكم والمرتبة والاستثناء في قول ابن الجزري (البيت ٦٤ • ص ١٥٧): «وَأَدْغِمَنْ بِغُنَّةٍ فِي يُومِنُ ۞ إِلاَّ بِكِلْمَةٍ كَـدُنْيَا عَنْوَنُوا»؟',
+            options: [
+              'الإدغام بغنة (أكمل ما تكون) في حروف «ينمو» إلا إذا اجتمعا في كلمة واحدة نحو «دنيا» فيُظهر',
+              'الإخفاء الحقيقي (غنة كاملة) عند جميع الحروف',
+              'الإظهار الحلقي (غنة ناقصة) عند حروف الحلق الستة',
+              'الإدغام بغير غنة في اللام والراء'
+            ],
+            answer: 0,
+            reason: 'يشهد البيت (٦٤) للإدغام بغنة في حروف «يومن/ينمو» (وهو في المرتبة الأولى: أكمل ما تكون) ويستثني اجتماع النون وحرف الإدغام في كلمة واحدة نحو «دنيا».'
+          },
+          {
+            id: 'jz4',
+            q: 'علامَ يدل قول ابن الجزري (البيتان ٥٤–٥٥): «وَأَخْفِيَنْ المِيمَ إِنْ تَسْكُنْ بِغُنَّةٍ لَدَى ۞ بَاءٍ عَلَى المُخْتَارِ مِنْ أَهْلِ الأَدَا»؟',
+            options: [
+              'الإخفاء الشفوي للميم الساكنة عند الباء، وغنته في المرتبة الثانية (غنة كاملة)',
+              'الإظهار الشفوي للميم عند الواو والفاء (غنة ناقصة)',
+              'إدغام الميم في الميم (أكمل ما تكون)',
+              'غنة الميم المتحركة (أنقص ما تكون)'
+            ],
+            answer: 0,
+            reason: 'هذا شاهد الإخفاء الشفوي للميم الساكنة قبل الباء نحو {ترميهم بحجارة}، وهو في المرتبة الثانية «غنة كاملة» (ص ٧١).'
+          },
+          {
+            id: 'jz5',
+            q: 'أكمل قول ابن الجزري في القلب والإخفاء الحقيقي (البيت ٦٥ • ص ١٥٧): «وَالقَلْبُ عِنْدَ البَا بِغُنَّةٍ كَذَا ۞ .....»',
+            options: [
+              'الإِخْفَا لَدَى بَاقِي الحُرُوفِ أُخِذَا',
+              'فِي اللاَّمِ وَالرَّا لاَ بِغُنَّةٍ لَزِمْ',
+              'إِلاَّ بِكِلْمَةٍ كَـدُنْيَا عَنْوَنُوا',
+              'وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي'
+            ],
+            answer: 0,
+            reason: 'تمام البيت (٦٥) ص ١٥٧: «وَالقَلْبُ عِنْدَ البَا بِغُنَّةٍ كَذَا ۞ الإِخْفَا لَدَى بَاقِي الحُرُوفِ أُخِذَا»، وكلاهما في المرتبة الثانية «غنة كاملة».'
+          },
+          {
+            id: 'jz6',
+            q: 'ما العبارة الأدق علمياً حول ورود «مراتب الغنة الأربع» في منظومة المقدمة الجزرية؟',
+            options: [
+              'وردت فيها شواهد المخرج ومواضع المشدد والإدغام والإخفاء والقلب والإظهار، ولم يرد بيت يرتّب المراتب الأربع ولا شاهد مباشر للمتحرك',
+              'خصّص ابن الجزري بيتاً يرتّب المراتب الأربع من الأكمل إلى الأنقص',
+              'ذكر ابن الجزري غنة المتحرك فقط ولم يذكر الخيشوم',
+              'لم يرد ذكر للغنة مطلقاً في منظومة الجزرية'
+            ],
+            answer: 0,
+            reason: 'نظم ابن الجزري مخرج الغنة (البيت ١٩) ومواضعها في المشدد والإدغام والإخفاء والقلب والإظهار (الأبيات ٥٤–٥٦ و٦٢–٦٥)، ولم يرتّب المراتب الأربع في بيت واحد ولم يذكر شاهداً مباشراً للمتحرك.'
           }
         ]
       }
