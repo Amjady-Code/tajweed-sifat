@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الخريطة الذهنية لمراتب الغنة — هدي المجيد في أحكام التجويد</title>
+  <meta name="description" content="خريطة ذهنية تفاعلية لمراتب الغنة الأربع مع الأمثلة القرآنية وفق كتاب هدي المجيد في أحكام التجويد (الباب الرابع: ص ٧٠–٧٢ وص ١٣٣ وص ١٧٦)." />
+  <meta name="theme-color" content="#1d4ed8" />
+
+  <!-- Open Graph / WhatsApp & Telegram Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:title" content="الخريطة الذهنية لمراتب الغنة — هدي المجيد في أحكام التجويد" />
+  <meta property="og:description" content="ملخص تفاعلي شامل لمراتب الغنة الأربع (أكمل ما تكون، كاملة، ناقصة، أنقص ما تكون) مع أمثلة الكتاب، والسلم البصري، واختبار تفاعلي." />
+  <meta property="og:url" content="https://amjady-code.github.io/tajweed-sifat/ghunnah.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="الخريطة الذهنية لمراتب الغنة — هدي المجيد في أحكام التجويد" />
+  <meta name="twitter:description" content="ملخص تفاعلي لمراتب الغنة الأربع مع الأمثلة وفق كتاب هدي المجيد في أحكام التجويد." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-size='34' font-weight='700' font-family='sans-serif'%3E%D9%86%3C/text%3E%3C/svg%3E" />
+
+  <!-- Cairo Arabic Web Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --background: #f4f6f9;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --sidebar: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #64748b;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #eff6ff;
+      --link: #1d4ed8;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #be123c;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #db2777;
+      --chart-6: #0284c7;
+    }
+
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --content: #1e293b;
+      --sidebar: #0f172a;
+      --border: #334155;
+      --card-border: #263244;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1120;
+      --secondary: #1e293b;
+      --secondary-foreground: #f1f5f9;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #fb7185;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --chart-5: #f472b6;
+      --chart-6: #38bdf8;
+    }
+
+    body, button, input, select, textarea, svg text {
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+
+    .accent-1 { --branch: var(--chart-1); }
+    .accent-2 { --branch: var(--chart-2); }
+    .accent-3 { --branch: var(--chart-3); }
+    .accent-4 { --branch: var(--chart-4); }
+    .accent-5 { --branch: var(--chart-5); }
+
+    .branch-node {
+      border-color: color-mix(in srgb, var(--branch) 55%, var(--border));
+      background: color-mix(in srgb, var(--branch) 12%, var(--card));
+    }
+    .branch-leaf-card {
+      border-color: color-mix(in srgb, var(--branch) 30%, var(--border));
+      border-right-width: 4px;
+      border-right-color: var(--branch);
+    }
+    .branch-meta-card {
+      border-color: color-mix(in srgb, var(--branch) 48%, var(--border));
+      background: color-mix(in srgb, var(--branch) 5%, var(--card));
+    }
+    .branch-badge {
+      background: color-mix(in srgb, var(--branch) 16%, transparent);
+      color: var(--foreground);
+      border: 1px solid color-mix(in srgb, var(--branch) 48%, transparent);
+    }
+    .branch-rail {
+      border-right: 3px solid color-mix(in srgb, var(--branch) 65%, transparent);
+    }
+    .branch-accent-dot { background: var(--branch); }
+    .branch-bar-fill { background: var(--branch); }
+    .branch-bar-track { background: color-mix(in srgb, var(--branch) 16%, var(--card-border)); }
+
+    .badge-strong {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 48%, transparent);
+      color: var(--foreground);
+    }
+    .badge-weak {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--foreground);
+    }
+    .badge-neutral {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warning) 48%, transparent);
+      color: var(--foreground);
+    }
+
+    .highlight-box {
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+    }
+
+    .tab-btn-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-btn-idle {
+      background: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .tab-btn-idle:hover { background: var(--content); }
+
+    .site-link-active {
+      background: color-mix(in srgb, var(--primary) 14%, var(--card));
+      border-color: var(--primary);
+      color: var(--foreground);
+      font-weight: 700;
+    }
+    .site-link-idle {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted-foreground);
+    }
+    .site-link-idle:hover {
+      background: var(--content);
+      color: var(--foreground);
+    }
+
+    .example-chip {
+      background: color-mix(in srgb, var(--branch) 10%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--branch) 38%, var(--border));
+    }
+
+    .quiz-opt {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--foreground);
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--content);
+      transform: translateY(-1px);
+    }
+    .quiz-correct {
+      background: color-mix(in srgb, var(--success) 16%, var(--card)) !important;
+      border-color: var(--success) !important;
+    }
+    .quiz-wrong {
+      background: color-mix(in srgb, var(--error) 14%, var(--card)) !important;
+      border-color: var(--error) !important;
+    }
+
+    .mindmap-stage { position: relative; }
+    .mindmap-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .mindmap-content { position: relative; z-index: 1; }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      body { background: var(--background); }
+    }
+  </style>
+  <script>
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('tajweed-sifat-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="antialiased">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+
+    <!-- Site-wide Mind Maps Switcher -->
+    <nav class="no-print flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2" aria-label="خرائط التجويد">
+      <div class="flex items-center gap-2 text-xs font-bold text-[var(--muted-foreground)]">
+        <span class="w-2 h-2 rounded-full bg-[var(--primary)] inline-block"></span>
+        خرائط هدي المجيد في أحكام التجويد
+      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+        <a href="./" class="site-link-idle text-xs sm:text-sm px-3 py-1.5 rounded-xl border transition no-underline">
+          الصفات التي لها ضد
+        </a>
+        <a href="./ghunnah.html" aria-current="page" class="site-link-active text-xs sm:text-sm px-3 py-1.5 rounded-xl border transition no-underline">
+          مراتب الغنة
+        </a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-bold highlight-box">المصدر: هدي المجيد في أحكام التجويد — م. هدى العمروسي</span>
+            <span class="text-xs text-[var(--muted-foreground)]">الباب الرابع (ص ٧٠–٧٢) • ص ١٣٣ • ص ١٧٦</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[var(--foreground)] tracking-tight">
+            الخريطة الذهنية لمراتب الغنة
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            ملخص مطابق لنص الكتاب: تعريف الغنة ومخرجها، سبب توسط النون والميم وقابلية المطّ، المراتب الأربع مع أمثلتها القرآنية، والتنبيهات والضوابط.
+          </p>
+        </div>
+
+        <nav class="no-print shrink-0 flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="طرق العرض">
+          <button type="button" data-tab="mindmap" class="tab-btn tab-btn-active text-xs sm:text-sm px-3.5 py-2 rounded-xl border font-semibold transition cursor-pointer">
+            الخريطة الذهنية
+          </button>
+          <button type="button" data-tab="visual" class="tab-btn tab-btn-idle text-xs sm:text-sm px-3.5 py-2 rounded-xl border font-semibold transition cursor-pointer">
+            السلم البصري والمخرج
+          </button>
+          <button type="button" data-tab="quiz" class="tab-btn tab-btn-idle text-xs sm:text-sm px-3.5 py-2 rounded-xl border font-semibold transition cursor-pointer">
+            اختبر نفسك بالأمثلة
+          </button>
+        </nav>
+      </div>
+
+      <!-- Core Foundations Strip (Book pp. 70-72, 79) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-[var(--card-border)] text-xs">
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[var(--foreground)]">تعريف الغنة ومخرجها (ص ٧٠)</span>
+            <span class="badge-strong px-2 py-0.5 rounded-full font-bold">صفة قوية</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] m-0">
+            <strong class="text-[var(--foreground)]">اصطلاحاً:</strong> صوت أغنّ مركّب في جسم النون ولو تنويناً والميم مطلقاً.
+            <strong class="text-[var(--foreground)]">لغةً:</strong> صوت يخرج من الخيشوم لا عمل للسان فيه.
+            <strong class="text-[var(--foreground)]">مخرجها:</strong> الخيشوم (وحروفها: الميم والنون).
+          </p>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">سرّ قابلية المطّ والزيادة (ص ٧٠–٧١)</div>
+          <p class="text-[var(--muted-foreground)] m-0">
+            تتألف النون من <strong class="text-[var(--foreground)]">نصف لساني (شديد)</strong> و<strong class="text-[var(--foreground)]">نصف خيشومي (رخو)</strong>، والميم من <strong class="text-[var(--foreground)]">نصف شفوي (شديد)</strong> و<strong class="text-[var(--foreground)]">نصف خيشومي (رخو)</strong>؛ وما دام فيهما نصف رخو فصوتهما قابل للمطّ والزيادة حسب المرتبة.
+          </p>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+          <div class="font-bold text-[var(--foreground)]">مقدار الغنة وأداؤها (ص ٧٢)</div>
+          <p class="text-[var(--muted-foreground)] m-0">
+            <strong class="text-[var(--foreground)]">الصواب:</strong> أن زمن الغنة يتناسب مع سرعة القارئ ويُضبط بالمشافهة ويختلف حسب مرتبتها (لا تقييدها بحركتين دائماً)، وتؤدى سلسة بدون تمطيط أو تطنين أو زيادة أو نقص.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Utility Bar -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-2.5 bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5">
+      <div class="text-xs text-[var(--muted-foreground)]">
+        الترتيب التنازلي للمراتب الأربع:
+        <strong class="text-[var(--foreground)]">١. أكمل ما تكون</strong> ⟵
+        <strong class="text-[var(--foreground)]">٢. كاملة</strong> ⟵
+        <strong class="text-[var(--foreground)]">٣. ناقصة</strong> ⟵
+        <strong class="text-[var(--foreground)]">٤. أنقص ما تكون</strong>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mr-auto">
+        <button type="button" id="theme-toggle-btn" class="text-xs font-semibold px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+          الوضع الداكن
+        </button>
+        <button type="button" id="toggle-all-btn" class="text-xs font-semibold px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+          طيّ الفروع
+        </button>
+        <button type="button" id="print-btn" class="text-xs font-semibold px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+          طباعة / حفظ
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== TAB 1: INTERACTIVE MIND MAP ===================== -->
+    <section id="tab-mindmap" class="space-y-4">
+      <div id="mindmap-stage" class="mindmap-stage bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-5 overflow-hidden">
+        <svg id="mindmap-svg" class="mindmap-svg" aria-hidden="true"></svg>
+
+        <div class="mindmap-content flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
+          <!-- LEVEL 1: CENTRAL ROOT NODE -->
+          <div class="lg:w-52 shrink-0 flex flex-col items-stretch">
+            <div id="mm-root" class="highlight-box rounded-2xl p-4 text-center space-y-2 shadow-sm">
+              <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm mx-auto">
+                ٤
+              </div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">
+                مراتب الغنة
+              </h2>
+              <p class="text-xs text-[var(--muted-foreground)] m-0">
+                لا تخلو ميم من غنة ولا نون من غنة مطلقاً، لكنها تتفاوت في الكمال والزمن على ٤ مراتب
+              </p>
+              <div class="pt-2 border-t border-[var(--card-border)] text-xs text-[var(--foreground)] space-y-1 text-right">
+                <div>• <strong class="font-bold">الحروف:</strong> النون (ولو تنويناً) والميم.</div>
+                <div>• <strong class="font-bold">المخرج الخاص:</strong> الخيشوم.</div>
+                <div>• <strong class="font-bold">القسم:</strong> من الصفات التي ليس لها ضد (قوية).</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEVEL 2 & 3: 4 LEVELS + NOTES BRANCH -->
+          <div id="mindmap-branches" class="flex-1 space-y-5 min-w-0"></div>
+        </div>
+      </div>
+
+      <p class="text-xs text-[var(--muted-foreground)] text-center">
+        جميع المراتب والأمثلة والضوابط مطابقة لنص كتاب <strong class="text-[var(--foreground)]">«هدي المجيد في أحكام التجويد»</strong> (الطبعة السادسة ١٤٣١هـ — ٢٠١٠م، ص ٧٠–٧٢ وص ١٣٣ وص ١٧٦).
+      </p>
+    </section>
+
+    <!-- ===================== TAB 2: VISUAL LADDER & KHAISHOUM DIAGRAM ===================== -->
+    <section id="tab-visual" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- Staircase SVG of the 4 Levels -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">١. السلم التنازلي لمراتب الغنة (ص ٧١–٧٢)</h2>
+            <span class="highlight-box text-xs px-2.5 py-0.5 rounded-full font-bold">من الأكمل إلى الأنقص</span>
+          </div>
+
+          <svg viewBox="0 0 430 248" class="w-full h-auto max-w-[460px] mx-auto block" role="img" aria-label="السلم التنازلي لمراتب الغنة الأربع">
+            <!-- Level 1 -->
+            <rect x="12" y="12" width="406" height="48" rx="12" style="fill: color-mix(in srgb, var(--chart-1) 18%, var(--card)); stroke: var(--chart-1); stroke-width: 2;" />
+            <text x="404" y="33" text-anchor="start" style="fill: var(--foreground);" font-size="13.5" font-weight="700">١. أكمل ما تكون — المشدد والمدغم (كامل وناقص)</text>
+            <text x="404" y="51" text-anchor="start" style="fill: var(--muted-foreground);" font-size="12">إنَّ • عمَّ • من ولي • من نذير • لكم ما كسبتم</text>
+
+            <!-- Level 2 -->
+            <rect x="64" y="72" width="354" height="48" rx="12" style="fill: color-mix(in srgb, var(--chart-2) 18%, var(--card)); stroke: var(--chart-2); stroke-width: 2;" />
+            <text x="404" y="93" text-anchor="start" style="fill: var(--foreground);" font-size="13.5" font-weight="700">٢. كاملة — المخفى (حقيقي وشفوي وقلب)</text>
+            <text x="404" y="111" text-anchor="start" style="fill: var(--muted-foreground);" font-size="12">الأنثى • ترميهم بحجارة • من بعد</text>
+
+            <!-- Level 3 -->
+            <rect x="116" y="132" width="302" height="48" rx="12" style="fill: color-mix(in srgb, var(--chart-3) 18%, var(--card)); stroke: var(--chart-3); stroke-width: 2;" />
+            <text x="404" y="153" text-anchor="start" style="fill: var(--foreground);" font-size="13.5" font-weight="700">٣. ناقصة — الساكن المظهر (سكون وإظهار)</text>
+            <text x="404" y="171" text-anchor="start" style="fill: var(--muted-foreground);" font-size="12">أنعمت • العالمين (غنة النون وقفاً)</text>
+
+            <!-- Level 4 -->
+            <rect x="176" y="192" width="242" height="48" rx="12" style="fill: color-mix(in srgb, var(--chart-4) 18%, var(--card)); stroke: var(--chart-4); stroke-width: 2;" />
+            <text x="404" y="213" text-anchor="start" style="fill: var(--foreground);" font-size="13.5" font-weight="700">٤. أنقص ما تكون — المتحرك</text>
+            <text x="404" y="231" text-anchor="start" style="fill: var(--muted-foreground);" font-size="12">المؤمنين • نصير</text>
+          </svg>
+        </div>
+
+        <!-- Book p. 70 Diagram: Dual Makhraj of Noon & Meem -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">٢. انقسام مخرج النون والميم (رسم ص ٧٠)</h2>
+            <span class="highlight-box text-xs px-2.5 py-0.5 rounded-full font-bold">ملازمة الغنة وسبب التوسط</span>
+          </div>
+
+          <svg viewBox="0 0 380 185" class="w-full h-auto max-w-[420px] mx-auto block" role="img" aria-label="انقسام مخرج النون والميم إلى نصف شديد ونصف خيشومي رخو">
+            <!-- Noon -->
+            <circle cx="285" cy="36" r="26" style="fill: color-mix(in srgb, var(--chart-1) 18%, var(--card)); stroke: var(--chart-1); stroke-width: 2.2;" />
+            <text x="285" y="41" text-anchor="middle" style="fill: var(--foreground);" font-size="15" font-weight="700">النون</text>
+            <path d="M 285 62 C 285 84, 330 82, 330 104" fill="none" style="stroke: var(--chart-1); stroke-width: 2;" />
+            <path d="M 285 62 C 285 84, 240 82, 240 104" fill="none" style="stroke: var(--chart-2); stroke-width: 2;" />
+
+            <rect x="292" y="104" width="78" height="58" rx="12" style="fill: color-mix(in srgb, var(--chart-1) 12%, var(--card)); stroke: var(--chart-1); stroke-width: 1.8;" />
+            <text x="331" y="128" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">نصف لساني</text>
+            <text x="331" y="148" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12">( شديد )</text>
+
+            <rect x="200" y="104" width="82" height="58" rx="12" style="fill: color-mix(in srgb, var(--chart-2) 16%, var(--card)); stroke: var(--chart-2); stroke-width: 2;" />
+            <text x="241" y="128" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">نصف خيشومي</text>
+            <text x="241" y="148" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12">( رخو )</text>
+
+            <!-- Meem -->
+            <circle cx="95" cy="36" r="26" style="fill: color-mix(in srgb, var(--chart-4) 18%, var(--card)); stroke: var(--chart-4); stroke-width: 2.2;" />
+            <text x="95" y="41" text-anchor="middle" style="fill: var(--foreground);" font-size="15" font-weight="700">الميم</text>
+            <path d="M 95 62 C 95 84, 140 82, 140 104" fill="none" style="stroke: var(--chart-4); stroke-width: 2;" />
+            <path d="M 95 62 C 95 84, 50 82, 50 104" fill="none" style="stroke: var(--chart-2); stroke-width: 2;" />
+
+            <rect x="102" y="104" width="78" height="58" rx="12" style="fill: color-mix(in srgb, var(--chart-4) 12%, var(--card)); stroke: var(--chart-4); stroke-width: 1.8;" />
+            <text x="141" y="128" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">نصف شفوي</text>
+            <text x="141" y="148" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12">( شديد )</text>
+
+            <rect x="10" y="104" width="82" height="58" rx="12" style="fill: color-mix(in srgb, var(--chart-2) 16%, var(--card)); stroke: var(--chart-2); stroke-width: 2;" />
+            <text x="51" y="128" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">نصف خيشومي</text>
+            <text x="51" y="148" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12">( رخو )</text>
+          </svg>
+
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 text-xs space-y-1.5 text-[var(--muted-foreground)]">
+            <div><strong class="text-[var(--foreground)]">ملاحظة ص ١٣٣ (الباء والميم):</strong> الباء أخت الميم في المخرج، فلولا الغنة التي في الميم مع جريان بعض الصوت لكانت باءً.</div>
+            <div><strong class="text-[var(--foreground)]">ملاحظة ص ١٣٣ (الميم والنون):</strong> الميم أخت النون في الغنة التي تخرج من الخيشوم والجهر، ولذلك أبدلت العرب إحداهما من الأخرى {الندى والمدى}.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Reference Comparison Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <h2 class="text-base font-bold text-[var(--foreground)] m-0">٣. جدول المقارنة السريع لمراتب الغنة (ص ٧١–٧٢ وص ١٧٦)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[600px]">
+            <thead>
+              <tr class="bg-[var(--content)] text-[var(--foreground)]">
+                <th class="border border-[var(--border)] p-2.5 text-right w-36">المرتبة</th>
+                <th class="border border-[var(--border)] p-2.5 text-right">الموضع في النون والميم</th>
+                <th class="border border-[var(--border)] p-2.5 text-right">التفصيل / الشرط</th>
+                <th class="border border-[var(--border)] p-2.5 text-right">أمثلة الكتاب</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border border-[var(--border)] p-2.5 font-bold">١. أكمل ما تكون</td>
+                <td class="border border-[var(--border)] p-2.5">المشددتان والمدغمتان</td>
+                <td class="border border-[var(--border)] p-2.5 text-[var(--muted-foreground)]">سواء كان إدغاماً كاملاً أو ناقصاً، وتقع المشددتان في الأسماء والأفعال والحروف (ص ١٧٦)</td>
+                <td class="border border-[var(--border)] p-2.5 font-bold">إنَّ — عمَّ — من ولي — من نذير — لكم ما كسبتم — الجنَّة — أمَّتكم — دمَّر — ثمَّ</td>
+              </tr>
+              <tr>
+                <td class="border border-[var(--border)] p-2.5 font-bold">٢. غنة كاملة</td>
+                <td class="border border-[var(--border)] p-2.5">المخفاتان</td>
+                <td class="border border-[var(--border)] p-2.5 text-[var(--muted-foreground)]">تشمل: الإخفاء الحقيقي، والإخفاء الشفوي، والقلب (الإقلاب)</td>
+                <td class="border border-[var(--border)] p-2.5 font-bold">الأنثى — ترميهم بحجارة — من بعد</td>
+              </tr>
+              <tr>
+                <td class="border border-[var(--border)] p-2.5 font-bold">٣. غنة ناقصة</td>
+                <td class="border border-[var(--border)] p-2.5">الساكنتان المظهرتان</td>
+                <td class="border border-[var(--border)] p-2.5 text-[var(--muted-foreground)]">لا بد من توافر الشرطين معاً: شرط السكون وشرط الإظهار (ومنها النون الساكنة وقفاً)</td>
+                <td class="border border-[var(--border)] p-2.5 font-bold">أنعمت — العالمين (غنة النون وقفاً)</td>
+              </tr>
+              <tr>
+                <td class="border border-[var(--border)] p-2.5 font-bold">٤. أنقص ما تكون</td>
+                <td class="border border-[var(--border)] p-2.5">المتحركتان</td>
+                <td class="border border-[var(--border)] p-2.5 text-[var(--muted-foreground)]">الدليل على وجود الغنة فيهما أننا لو أغلقنا الخيشوم لاختلّ الصوت</td>
+                <td class="border border-[var(--border)] p-2.5 font-bold">المؤمنين — نصير</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: INTERACTIVE EXAMPLES QUIZ ===================== -->
+    <section id="tab-quiz" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">اختبر نفسك في أمثلة الكتاب (ص ٧١–٧٢ وص ١٧٦)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">حدد مرتبة الغنة الصحيحة لكل مثال من أمثلة «هدي المجيد في أحكام التجويد».</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="quiz-score" class="highlight-box px-3 py-1 rounded-full font-bold">النتيجة: ٠ / ١٣</span>
+            <button type="button" id="quiz-reset" class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition font-semibold">
+              إعادة الاختبار
+            </button>
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ===================== VERBATIM DATA FROM "HADY AL-MAJID" (pp. 70-72, 133, 176) =====================
+    const BRANCHES = [
+      {
+        id: 'rank1',
+        num: '١',
+        pages: 'ص ٧١ و١٧٦',
+        accentClass: 'accent-1',
+        colorVar: '--chart-1',
+        title: 'أكمل ما تكون الغنة',
+        meterPct: 100,
+        meterLabel: 'أطول زمن وأكمل غنة',
+        positionTitle: 'الموضع والقاعدة',
+        positionBody: 'تكون في النون والميم <strong>المشددتين والمدغمتين</strong>، سواء كان الإدغام <strong>كاملاً أو ناقصاً</strong>. والحرف المشدد أصله حرفان أولهما ساكن وثانيهما متحرك أُدغم الأول في الثاني، وتقع المشددتان متوسطتين أو متطرفتين في الأسماء والأفعال والحروف (ص ١٧٦).',
+        examples: [
+          { word: 'إنَّ', tag: 'نون مشددة (ص ٧١)' },
+          { word: 'عمَّ', tag: 'ميم مشددة (ص ٧١)' },
+          { word: 'من ولي', tag: 'إدغام ناقص بغنة (ص ٧١)' },
+          { word: 'من نذير', tag: 'إدغام كامل بغنة (ص ٧١)' },
+          { word: 'لكم ما كسبتم', tag: 'إدغام الميم في الميم (ص ٧١)' },
+          { word: 'الجنَّة • أمَّتكم', tag: 'مشددتان في الأسماء (ص ١٧٦)' },
+          { word: 'دمَّر • يمنِّيهم • تعضلوهنَّ', tag: 'مشددتان في الأفعال (ص ١٧٦)' },
+          { word: 'أنَّ • ثمَّ', tag: 'مشددتان في الحروف (ص ١٧٦)' }
+        ],
+        noteTitle: 'قاعدة المرتبة الأولى',
+        noteBody: 'تجمع بين المشدد والمدغم بغنة (الكامل كالنون في النون والميم في الميم، والناقص كالنون في الواو والياء)، وتظهر فيها الغنة بأعلى مراتبها.'
+      },
+      {
+        id: 'rank2',
+        num: '٢',
+        pages: 'ص ٧١',
+        accentClass: 'accent-2',
+        colorVar: '--chart-2',
+        title: 'غنة كاملة',
+        meterPct: 75,
+        meterLabel: 'مرتبة تالية في الطول والكمال',
+        positionTitle: 'الموضع والقاعدة',
+        positionBody: 'تكون في النون والميم <strong>المخفاتين</strong>، ويدخل تحتها في نص الكتاب ثلاثة أحكام: <strong>الإخفاء الحقيقي</strong>، و<strong>الإخفاء الشفوي</strong>، و<strong>القلب (الإقلاب)</strong>.',
+        examples: [
+          { word: 'الأنثى', tag: 'إخفاء حقيقي للنون (ص ٧١)' },
+          { word: 'ترميهم بحجارة', tag: 'إخفاء شفوي للميم عند الباء (ص ٧١)' },
+          { word: 'من بعد', tag: 'قلب النون ميماً مخفاة (ص ٧١)' }
+        ],
+        noteTitle: 'تنبيه التفخيم والترقيق هنا (ص ٧٢)',
+        noteBody: 'تتبع الغنة ما بعدها تفخيماً وترقيقاً مع مراعاة مراتب التفخيم (يظهر أثره بوضوح عند إخفاء النون الساكنة أو التنوين قبل حروف الاستعلاء مقابل الاستفال).'
+      },
+      {
+        id: 'rank3',
+        num: '٣',
+        pages: 'ص ٧١',
+        accentClass: 'accent-3',
+        colorVar: '--chart-3',
+        title: 'غنة ناقصة',
+        meterPct: 48,
+        meterLabel: 'زمن توسط الساكن المظهر',
+        positionTitle: 'الموضع والقاعدة',
+        positionBody: 'تكون في النون والميم <strong>الساكنتين المظهرتين</strong>، ويؤكد الكتاب أنه <strong>«لا بد من توافر هذين الشرطين: [شرط السكون وشرط الإظهار]»</strong> (ويدخل فيها الوقف على النون أو الميم بالسكون العارض).',
+        examples: [
+          { word: 'أنعمت', tag: 'نون ساكنة مظهرة حلقياً، وميم ساكنة مظهرة شفوياً (ص ٧١)' },
+          { word: 'العالمين (وقفاً)', tag: 'غنة النون عند الوقف عليها بالسكون العارض (ص ٧١)' }
+        ],
+        noteTitle: 'قاعدة الشرطين (ص ٧١)',
+        noteBody: 'لو فُقد شرط الإظهار (بإدغام أو إخفاء) انتقلت الغنة إلى مرتبة أعلى، ولو فُقد شرط السكون (بالتحريك) نزلت إلى المرتبة الرابعة.'
+      },
+      {
+        id: 'rank4',
+        num: '٤',
+        pages: 'ص ٧٢',
+        accentClass: 'accent-4',
+        colorVar: '--chart-4',
+        title: 'غنة أنقص ما تكون',
+        meterPct: 24,
+        meterLabel: 'أصل الغنة الملازمة دون مطّ',
+        positionTitle: 'الموضع والقاعدة',
+        positionBody: 'تكون في النون والميم <strong>المتحركتين</strong> (سواء بالفتح أو الضم أو الكسر)، ويبقى فيها أصل الغنة لملازمتها جسم الحرف.',
+        examples: [
+          { word: 'المؤمنين', tag: 'الميم والنون المتحركتان (ص ٧٢)' },
+          { word: 'نصير', tag: 'النون المفتوحة المتحركة (ص ٧٢)' }
+        ],
+        noteTitle: 'الدليل العملي على وجودها (ص ٧٢)',
+        noteBody: '«الدليل على وجود الغنة في النون والميم المتحركتين أننا لو أغلقنا الخيشوم لاختلّ الصوت».'
+      },
+      {
+        id: 'rules',
+        num: '٥',
+        pages: 'ص ٧٢',
+        accentClass: 'accent-5',
+        colorVar: '--chart-5',
+        title: 'تنبيهات وضوابط الغنة',
+        meterPct: 0,
+        meterLabel: 'أربعة ضوابط ختامية في الكتاب',
+        isRulesBranch: true,
+        rulesList: [
+          { head: '١. ميزة الغنة عن باقي الصفات', body: 'تمتاز الغنة عن باقي الصفات بوجود مخرج خاص بها (الخيشوم، وهو المخرج العام الخامس — ص ٧٢ وص ١٣٣).' },
+          { head: '٢. التفخيم والترقيق', body: 'تتبع الغنة ما بعدها تفخيماً وترقيقاً مع مراعاة مراتب التفخيم (ص ٧٢).' },
+          { head: '٣. مقدار الغنة', body: 'قال البعض إن مقدارها حركتان، ولكن الصواب أن زمن الغنة يتناسب مع سرعة القارئ ويُضبط بالمشافهة ويختلف زمنها حسب مرتبتها (ص ٧٢).' },
+          { head: '٤. كيفية أداء الغنة', body: 'تؤدى سلسة بدون تمطيط أو تطنين أو زيادة أو نقص عن مرتبتها (ص ٧٢).' }
+        ]
+      }
+    ];
+
+    const collapsed = new Set();
+
+    function renderMindMap() {
+      const container = document.getElementById('mindmap-branches');
+      container.innerHTML = '';
+
+      BRANCHES.forEach((b) => {
+        const isCollapsed = collapsed.has(b.id);
+        const row = document.createElement('div');
+        row.className = `${b.accentClass} flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-8`;
+
+        const secNode = document.createElement('button');
+        secNode.type = 'button';
+        secNode.id = `mm-sec-${b.id}`;
+        secNode.className = 'branch-node lg:w-52 shrink-0 text-right rounded-2xl border-2 p-3.5 cursor-pointer transition hover:shadow-sm space-y-2';
+        secNode.setAttribute('aria-expanded', String(!isCollapsed));
+        secNode.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="branch-badge text-xs font-bold px-2 py-0.5 rounded-full">${b.isRulesBranch ? 'ضوابط' : 'المرتبة ' + b.num} • ${b.pages}</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-bold" aria-hidden="true">${isCollapsed ? '＋' : '−'}</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">${b.title}</div>
+          ${b.meterPct > 0 ? `
+            <div class="space-y-1 min-w-0">
+              <div class="w-full h-2 rounded-full branch-bar-track overflow-hidden">
+                <div class="h-full rounded-full branch-bar-fill" style="width: ${b.meterPct}%"></div>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${b.meterLabel}</div>
+            </div>
+          ` : `<div class="text-xs text-[var(--muted-foreground)]">${b.meterLabel}</div>`}
+        `;
+        secNode.addEventListener('click', () => {
+          if (collapsed.has(b.id)) collapsed.delete(b.id);
+          else collapsed.add(b.id);
+          renderMindMap();
+          updateToggleAllLabel();
+        });
+        row.appendChild(secNode);
+
+        if (!isCollapsed) {
+          const leavesWrap = document.createElement('div');
+          leavesWrap.className = 'flex-1 min-w-0 space-y-2.5 pr-3 lg:pr-0 branch-rail lg:border-r-0';
+          leavesWrap.dataset.leavesFor = b.id;
+
+          if (b.isRulesBranch) {
+            const rulesGrid = document.createElement('div');
+            rulesGrid.id = `mm-leaf-${b.id}-0`;
+            rulesGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-2.5';
+            b.rulesList.forEach((r) => {
+              const card = document.createElement('div');
+              card.className = 'branch-leaf-card rounded-xl border bg-[var(--content)] p-3 text-xs space-y-1';
+              card.innerHTML = `
+                <div class="font-bold text-[var(--foreground)]">${r.head}</div>
+                <p class="text-[var(--muted-foreground)] m-0">${r.body}</p>
+              `;
+              rulesGrid.appendChild(card);
+            });
+            leavesWrap.appendChild(rulesGrid);
+          } else {
+            const topGrid = document.createElement('div');
+            topGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-2.5';
+
+            const posCard = document.createElement('div');
+            posCard.id = `mm-leaf-${b.id}-0`;
+            posCard.className = 'branch-leaf-card rounded-xl border bg-[var(--content)] p-3 space-y-1.5 text-xs';
+            posCard.innerHTML = `
+              <div class="font-bold text-sm text-[var(--foreground)]">${b.positionTitle}</div>
+              <p class="text-[var(--foreground)] m-0">${b.positionBody}</p>
+            `;
+            topGrid.appendChild(posCard);
+
+            const exCard = document.createElement('div');
+            exCard.className = 'branch-leaf-card rounded-xl border bg-[var(--content)] p-3 space-y-2 text-xs';
+            exCard.innerHTML = `
+              <div class="font-bold text-sm text-[var(--foreground)]">أمثلة الكتاب</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${b.examples.map((ex) => `
+                  <div class="example-chip rounded-lg px-2.5 py-1">
+                    <span class="font-bold text-[var(--foreground)] text-sm">${ex.word}</span>
+                    <span class="text-[var(--muted-foreground)] mr-1">— ${ex.tag}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+            topGrid.appendChild(exCard);
+
+            leavesWrap.appendChild(topGrid);
+
+            const metaCard = document.createElement('div');
+            metaCard.id = `mm-meta-${b.id}`;
+            metaCard.className = 'branch-meta-card rounded-xl border border-dashed p-3 text-xs flex items-start gap-2';
+            metaCard.innerHTML = `
+              <span class="w-2 h-2 rounded-full branch-accent-dot inline-block shrink-0 mt-1.5"></span>
+              <div>
+                <strong class="text-[var(--foreground)]">${b.noteTitle}:</strong>
+                <span class="text-[var(--muted-foreground)]">${b.noteBody}</span>
+              </div>
+            `;
+            leavesWrap.appendChild(metaCard);
+          }
+
+          row.appendChild(leavesWrap);
+        }
+
+        container.appendChild(row);
+      });
+
+      requestAnimationFrame(drawMindMapLines);
+    }
+
+    function drawMindMapLines() {
+      const stage = document.getElementById('mindmap-stage');
+      const svg = document.getElementById('mindmap-svg');
+      if (!stage || !svg) return;
+
+      if (window.innerWidth < 1024 || stage.offsetParent === null) {
+        svg.innerHTML = '';
+        return;
+      }
+
+      const stageRect = stage.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
+      svg.innerHTML = '';
+
+      const rootEl = document.getElementById('mm-root');
+      if (!rootEl) return;
+      const rootRect = rootEl.getBoundingClientRect();
+      const rx = rootRect.left - stageRect.left;
+      const ry = rootRect.top - stageRect.top + rootRect.height / 2;
+
+      const ns = 'http://www.w3.org/2000/svg';
+
+      BRANCHES.forEach((b) => {
+        const secEl = document.getElementById(`mm-sec-${b.id}`);
+        if (!secEl) return;
+        const secRect = secEl.getBoundingClientRect();
+        const sxIn = secRect.right - stageRect.left;
+        const sxOut = secRect.left - stageRect.left;
+        const sy = secRect.top - stageRect.top + secRect.height / 2;
+
+        const midX1 = (rx + sxIn) / 2;
+        const p1 = document.createElementNS(ns, 'path');
+        p1.setAttribute('d', `M ${rx} ${ry} C ${midX1} ${ry}, ${midX1} ${sy}, ${sxIn} ${sy}`);
+        p1.setAttribute('fill', 'none');
+        p1.style.stroke = `var(${b.colorVar})`;
+        p1.setAttribute('stroke-width', '2.5');
+        p1.setAttribute('stroke-opacity', '0.72');
+        svg.appendChild(p1);
+
+        const dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('cx', sxIn);
+        dot.setAttribute('cy', sy);
+        dot.setAttribute('r', '4');
+        dot.style.fill = `var(${b.colorVar})`;
+        svg.appendChild(dot);
+
+        const firstLeaf = document.getElementById(`mm-leaf-${b.id}-0`);
+        const metaCard = document.getElementById(`mm-meta-${b.id}`);
+
+        if (firstLeaf) {
+          const aRect = firstLeaf.getBoundingClientRect();
+          const ax = aRect.right - stageRect.left;
+          const ay = aRect.top - stageRect.top + aRect.height / 2;
+          const midX2 = (sxOut + ax) / 2;
+          const p2 = document.createElementNS(ns, 'path');
+          p2.setAttribute('d', `M ${sxOut} ${sy} C ${midX2} ${sy}, ${midX2} ${ay}, ${ax} ${ay}`);
+          p2.setAttribute('fill', 'none');
+          p2.style.stroke = `var(${b.colorVar})`;
+          p2.setAttribute('stroke-width', '2.2');
+          p2.setAttribute('stroke-opacity', '0.68');
+          svg.appendChild(p2);
+        }
+
+        if (metaCard) {
+          const mRect = metaCard.getBoundingClientRect();
+          const mx = mRect.right - stageRect.left;
+          const my = mRect.top - stageRect.top + mRect.height / 2;
+          const midX3 = (sxOut + mx) / 2;
+          const p3 = document.createElementNS(ns, 'path');
+          p3.setAttribute('d', `M ${sxOut} ${sy} C ${midX3} ${sy}, ${midX3} ${my}, ${mx} ${my}`);
+          p3.setAttribute('fill', 'none');
+          p3.style.stroke = `var(${b.colorVar})`;
+          p3.setAttribute('stroke-width', '1.85');
+          p3.setAttribute('stroke-dasharray', '5 4');
+          p3.setAttribute('stroke-opacity', '0.65');
+          svg.appendChild(p3);
+        }
+      });
+    }
+
+    // ===================== TAB 3: INTERACTIVE EXAMPLES QUIZ =====================
+    const QUIZ_ITEMS = [
+      { word: 'إنَّ', focus: 'النون المشددة', answer: 1, reason: 'نون مشددة — أكمل ما تكون الغنة (ص ٧١).' },
+      { word: 'عمَّ', focus: 'الميم المشددة', answer: 1, reason: 'ميم مشددة — أكمل ما تكون الغنة (ص ٧١).' },
+      { word: 'من ولي', focus: 'النون الساكنة قبل الواو', answer: 1, reason: 'إدغام ناقص بغنة — يدخل في «أكمل ما تكون» بنص الكتاب (ص ٧١).' },
+      { word: 'من نذير', focus: 'النون الساكنة في النون', answer: 1, reason: 'إدغام كامل بغنة — أكمل ما تكون الغنة (ص ٧١).' },
+      { word: 'لكم ما كسبتم', focus: 'الميم الساكنة في الميم', answer: 1, reason: 'ميم مدغمة في ميم — أكمل ما تكون الغنة (ص ٧١).' },
+      { word: 'الأنثى', focus: 'النون الساكنة قبل الثاء', answer: 2, reason: 'إخفاء حقيقي — غنة كاملة (ص ٧١).' },
+      { word: 'ترميهم بحجارة', focus: 'الميم الساكنة قبل الباء', answer: 2, reason: 'إخفاء شفوي — غنة كاملة (ص ٧١).' },
+      { word: 'من بعد', focus: 'النون الساكنة قبل الباء', answer: 2, reason: 'قلب (إقلاب) — يدخل في «غنة كاملة» بنص الكتاب (ص ٧١).' },
+      { word: 'أنعمت', focus: 'النون الساكنة قبل العين (وكذا الميم الساكنة)', answer: 3, reason: 'ساكنة مظهرة (توافر شرطا السكون والإظهار) — غنة ناقصة (ص ٧١).' },
+      { word: 'العالمين (وقفاً)', focus: 'النون الأخيرة عند الوقف', answer: 3, reason: 'غنة النون وقفاً (ساكنة مظهرة) — غنة ناقصة (ص ٧١).' },
+      { word: 'المؤمنين', focus: 'الميم والنون المتحركتان', answer: 4, reason: 'نون وميم متحركتان — غنة أنقص ما تكون (ص ٧٢).' },
+      { word: 'نصير', focus: 'النون المفتوحة', answer: 4, reason: 'نون متحركة — غنة أنقص ما تكون، والدليل أن إغلاق الخيشوم يُخل بالصوت (ص ٧٢).' },
+      { word: 'ثمَّ', focus: 'الميم المشددة في الحرف', answer: 1, reason: 'ميم مشددة في الحروف — تظهر فيها الغنة بأعلى مراتبها (ص ١٧٦).' }
+    ];
+
+    const RANK_LABELS = [
+      { id: 1, label: '١. أكمل ما تكون' },
+      { id: 2, label: '٢. غنة كاملة' },
+      { id: 3, label: '٣. غنة ناقصة' },
+      { id: 4, label: '٤. أنقص ما تكون' }
+    ];
+
+    const quizAnswers = new Map();
+    const toArabicDigits = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      box.innerHTML = '';
+
+      let correctCount = 0;
+      quizAnswers.forEach((choice, idx) => {
+        if (choice === QUIZ_ITEMS[idx].answer) correctCount++;
+      });
+      document.getElementById('quiz-score').textContent = `النتيجة: ${toArabicDigits(correctCount)} / ${toArabicDigits(QUIZ_ITEMS.length)}`;
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+
+      QUIZ_ITEMS.forEach((item, idx) => {
+        const chosen = quizAnswers.get(idx);
+        const answered = chosen !== undefined;
+        const isCorrect = chosen === item.answer;
+
+        const card = document.createElement('div');
+        card.className = 'bg-[var(--content)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-base font-bold text-[var(--foreground)]">${item.word}</span>
+              <span class="text-xs text-[var(--muted-foreground)] mr-2">(${item.focus})</span>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)]">#${toArabicDigits(idx + 1)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${RANK_LABELS.map((opt) => {
+              let extra = '';
+              if (answered) {
+                if (opt.id === item.answer) extra = 'quiz-correct font-bold';
+                else if (opt.id === chosen) extra = 'quiz-wrong';
+              }
+              return `
+                <button type="button" data-q="${idx}" data-opt="${opt.id}" ${answered ? 'disabled' : ''} class="quiz-opt ${extra} text-xs px-2.5 py-2 rounded-xl text-right cursor-pointer disabled:cursor-default">
+                  ${opt.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${answered ? `
+            <div class="text-xs rounded-xl p-2 ${isCorrect ? 'badge-strong' : 'badge-weak'}">
+              <strong>${isCorrect ? 'إجابة صحيحة:' : 'الصواب هو المرتبة ' + toArabicDigits(item.answer) + ':'}</strong> ${item.reason}
+            </div>
+          ` : ''}
+        `;
+        grid.appendChild(card);
+      });
+
+      box.appendChild(grid);
+
+      box.querySelectorAll('button[data-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.dataset.q);
+          const optId = Number(btn.dataset.opt);
+          quizAnswers.set(qIdx, optId);
+          renderQuiz();
+        });
+      });
+    }
+
+    // ===================== CONTROLS & EVENTS =====================
+    function updateToggleAllLabel() {
+      const btn = document.getElementById('toggle-all-btn');
+      btn.textContent = collapsed.size === BRANCHES.length ? 'توسيع الكل' : 'طيّ الفروع';
+    }
+
+    const toggleAllBtn = document.getElementById('toggle-all-btn');
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const active = b.dataset.tab === target;
+          b.classList.toggle('tab-btn-active', active);
+          b.classList.toggle('tab-btn-idle', !active);
+        });
+        ['mindmap', 'visual', 'quiz'].forEach((id) => {
+          document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
+        });
+        toggleAllBtn.classList.toggle('hidden', target !== 'mindmap');
+        if (target === 'mindmap') requestAnimationFrame(drawMindMapLines);
+      });
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      if (collapsed.size === BRANCHES.length) collapsed.clear();
+      else BRANCHES.forEach((b) => collapsed.add(b.id));
+      renderMindMap();
+      updateToggleAllLabel();
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+    document.getElementById('quiz-reset').addEventListener('click', () => {
+      quizAnswers.clear();
+      renderQuiz();
+    });
+
+    // Light / Dark Mode Toggle synced across pages
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    function syncThemeButton() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeToggleBtn.textContent = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('tajweed-sifat-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      syncThemeButton();
+      requestAnimationFrame(drawMindMapLines);
+    });
+    syncThemeButton();
+
+    const stageObserver = new ResizeObserver(() => requestAnimationFrame(drawMindMapLines));
+    window.addEventListener('load', () => requestAnimationFrame(drawMindMapLines));
+    window.addEventListener('resize', () => requestAnimationFrame(drawMindMapLines));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(drawMindMapLines));
+    }
+
+    renderMindMap();
+    renderQuiz();
+    stageObserver.observe(document.getElementById('mindmap-stage'));
+  </script>
+</body>
+</html>

@@ -206,6 +206,22 @@
       background: var(--content);
     }
 
+    .site-link-active {
+      background: color-mix(in srgb, var(--primary) 14%, var(--card));
+      border-color: var(--primary);
+      color: var(--foreground);
+      font-weight: 700;
+    }
+    .site-link-idle {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted-foreground);
+    }
+    .site-link-idle:hover {
+      background: var(--content);
+      color: var(--foreground);
+    }
+
     .pill-active {
       background: color-mix(in srgb, var(--primary) 18%, var(--card));
       border-color: var(--primary);
@@ -281,12 +297,28 @@
   </script>
 </head>
 <body class="antialiased">
-  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+
+    <!-- Site-wide Mind Maps Switcher -->
+    <nav class="no-print flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2" aria-label="خرائط التجويد">
+      <div class="flex items-center gap-2 text-xs font-bold text-[var(--muted-foreground)]">
+        <span class="w-2 h-2 rounded-full bg-[var(--primary)] inline-block"></span>
+        خرائط هدي المجيد في أحكام التجويد
+      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+        <a href="./" aria-current="page" class="site-link-active text-xs sm:text-sm px-3 py-1.5 rounded-xl border transition no-underline">
+          الصفات التي لها ضد
+        </a>
+        <a href="./ghunnah.html" class="site-link-idle text-xs sm:text-sm px-3 py-1.5 rounded-xl border transition no-underline">
+          مراتب الغنة
+        </a>
+      </div>
+    </nav>
 
     <!-- Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div class="space-y-1">
+        <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs px-2.5 py-0.5 rounded-full font-bold highlight-box">المصدر: هدي المجيد في أحكام التجويد — م. هدى العمروسي</span>
             <span class="text-xs text-[var(--muted-foreground)]">الباب الرابع • ص ٥٦–٦٥ وص ٧٩–٨٠</span>
@@ -300,7 +332,7 @@
         </div>
 
         <!-- Primary Navigation Tabs -->
-        <nav class="no-print flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="طرق العرض">
+        <nav class="no-print shrink-0 flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="طرق العرض">
           <button type="button" data-tab="mindmap" class="tab-btn tab-btn-active text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border font-semibold transition cursor-pointer">
             الخريطة الذهنية
           </button>
