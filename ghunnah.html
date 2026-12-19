@@ -297,7 +297,7 @@
             السلم البصري والمخرج
           </button>
           <button type="button" data-tab="quiz" class="tab-btn tab-btn-idle text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border font-semibold transition cursor-pointer">
-            اختبر نفسك بالأمثلة
+            اختبر نفسك
           </button>
         </nav>
       </div>
@@ -528,18 +528,21 @@
       </div>
     </section>
 
-    <!-- ===================== TAB 3: INTERACTIVE EXAMPLES QUIZ ===================== -->
+    <!-- ===================== TAB 3: INTERACTIVE QUIZ ===================== -->
     <section id="tab-quiz" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-[var(--foreground)] m-0">اختبر نفسك في أمثلة الكتاب (ص ٧١–٧٢ وص ١٧٦)</h2>
-            <p class="text-xs text-[var(--muted-foreground)] m-0">حدد مرتبة الغنة الصحيحة لكل مثال من أمثلة «هدي المجيد في أحكام التجويد».</p>
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">اختبر نفسك في مراتب الغنة وضوابطها (ص ٧٠–٧٢ وص ١٣٣ وص ١٧٦)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">١٠ أسئلة في كل جولة تغطي المراتب الأربع وضوابط الغنة (من بنك ٤٠ سؤالاً بأمثلة الكتاب وأمثلة قرآنية واضحة).</p>
           </div>
-          <div class="flex items-center gap-2 text-xs">
-            <span id="quiz-score" class="highlight-box px-3 py-1 rounded-full font-bold">النتيجة: ٠ / ١٣</span>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="quiz-score" class="highlight-box px-3 py-1 rounded-full font-bold">النتيجة: ٠ / ١٠</span>
             <button type="button" id="quiz-reset" class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition font-semibold">
               إعادة الاختبار
+            </button>
+            <button type="button" id="quiz-new" class="px-3 py-1 rounded-lg border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer transition font-semibold">
+              أسئلة جديدة
             </button>
           </div>
         </div>
@@ -841,32 +844,251 @@
       });
     }
 
-    // ===================== TAB 3: INTERACTIVE EXAMPLES QUIZ =====================
-    const QUIZ_ITEMS = [
-      { word: 'إنَّ', focus: 'النون المشددة', answer: 1, reason: 'نون مشددة — أكمل ما تكون الغنة (ص ٧١).' },
-      { word: 'عمَّ', focus: 'الميم المشددة', answer: 1, reason: 'ميم مشددة — أكمل ما تكون الغنة (ص ٧١).' },
-      { word: 'من ولي', focus: 'النون الساكنة قبل الواو', answer: 1, reason: 'إدغام ناقص بغنة — يدخل في «أكمل ما تكون» بنص الكتاب (ص ٧١).' },
-      { word: 'من نذير', focus: 'النون الساكنة في النون', answer: 1, reason: 'إدغام كامل بغنة — أكمل ما تكون الغنة (ص ٧١).' },
-      { word: 'لكم ما كسبتم', focus: 'الميم الساكنة في الميم', answer: 1, reason: 'ميم مدغمة في ميم — أكمل ما تكون الغنة (ص ٧١).' },
-      { word: 'الأنثى', focus: 'النون الساكنة قبل الثاء', answer: 2, reason: 'إخفاء حقيقي — غنة كاملة (ص ٧١).' },
-      { word: 'ترميهم بحجارة', focus: 'الميم الساكنة قبل الباء', answer: 2, reason: 'إخفاء شفوي — غنة كاملة (ص ٧١).' },
-      { word: 'من بعد', focus: 'النون الساكنة قبل الباء', answer: 2, reason: 'قلب (إقلاب) — يدخل في «غنة كاملة» بنص الكتاب (ص ٧١).' },
-      { word: 'أنعمت', focus: 'النون الساكنة قبل العين (وكذا الميم الساكنة)', answer: 3, reason: 'ساكنة مظهرة (توافر شرطا السكون والإظهار) — غنة ناقصة (ص ٧١).' },
-      { word: 'العالمين (وقفاً)', focus: 'النون الأخيرة عند الوقف', answer: 3, reason: 'غنة النون وقفاً (ساكنة مظهرة) — غنة ناقصة (ص ٧١).' },
-      { word: 'المؤمنين', focus: 'الميم والنون المتحركتان', answer: 4, reason: 'نون وميم متحركتان — غنة أنقص ما تكون (ص ٧٢).' },
-      { word: 'نصير', focus: 'النون المفتوحة', answer: 4, reason: 'نون متحركة — غنة أنقص ما تكون، والدليل أن إغلاق الخيشوم يُخل بالصوت (ص ٧٢).' },
-      { word: 'ثمَّ', focus: 'الميم المشددة في الحرف', answer: 1, reason: 'ميم مشددة في الحروف — تظهر فيها الغنة بأعلى مراتبها (ص ١٧٦).' }
+    // ===================== TAB 3: STRATIFIED QUIZ ENGINE (40 Qs across 5 Topics -> 10 per round) =====================
+    const RANK_OPTIONS = [
+      '١. أكمل ما تكون',
+      '٢. غنة كاملة',
+      '٣. غنة ناقصة',
+      '٤. أنقص ما تكون'
     ];
 
-    const RANK_LABELS = [
-      { id: 1, label: '١. أكمل ما تكون' },
-      { id: 2, label: '٢. غنة كاملة' },
-      { id: 3, label: '٣. غنة ناقصة' },
-      { id: 4, label: '٤. أنقص ما تكون' }
+    function makeRankQuestion(id, word, focus, rankIndex, reason) {
+      return {
+        id,
+        keepOrder: true,
+        q: `ما مرتبة الغنة في «${word}» (${focus})؟`,
+        options: RANK_OPTIONS,
+        answer: rankIndex,
+        reason
+      };
+    }
+
+    const QUIZ_BANK = [
+      {
+        topic: 'rank1',
+        count: 2,
+        items: [
+          makeRankQuestion('r1_1', 'إنَّ', 'النون المشددة', 0, 'نون مشددة — أكمل ما تكون الغنة (مثال الكتاب ص ٧١).'),
+          makeRankQuestion('r1_2', 'عمَّ', 'الميم المشددة', 0, 'ميم مشددة — أكمل ما تكون الغنة (مثال الكتاب ص ٧١).'),
+          makeRankQuestion('r1_3', 'من ولي', 'النون الساكنة قبل الواو', 0, 'إدغام ناقص بغنة — يدخل في «أكمل ما تكون» بنص الكتاب (ص ٧١).'),
+          makeRankQuestion('r1_4', 'من نذير', 'النون الساكنة في النون', 0, 'إدغام كامل بغنة — أكمل ما تكون الغنة (مثال الكتاب ص ٧١).'),
+          makeRankQuestion('r1_5', 'لكم ما كسبتم', 'الميم الساكنة في الميم', 0, 'إدغام الميم الساكنة في الميم — أكمل ما تكون الغنة (مثال الكتاب ص ٧١).'),
+          makeRankQuestion('r1_6', 'الجنَّة', 'النون المشددة في الاسم', 0, 'نون مشددة في الأسماء — تظهر فيها الغنة بأعلى مراتبها (مثال الكتاب ص ١٧٦).'),
+          makeRankQuestion('r1_7', 'ثمَّ', 'الميم المشددة في الحرف', 0, 'ميم مشددة في الحروف — أكمل ما تكون الغنة (مثال الكتاب ص ١٧٦).'),
+          makeRankQuestion('r1_8', 'فمن يعمل', 'النون الساكنة قبل الياء', 0, 'إدغام ناقص بغنة — أكمل ما تكون الغنة (مثال قرآني تطبيقي على ص ٧١).')
+        ]
+      },
+      {
+        topic: 'rank2',
+        count: 2,
+        items: [
+          makeRankQuestion('r2_1', 'الأنثى', 'النون الساكنة قبل الثاء', 1, 'إخفاء حقيقي — غنة كاملة (مثال الكتاب ص ٧١).'),
+          makeRankQuestion('r2_2', 'ترميهم بحجارة', 'الميم الساكنة قبل الباء', 1, 'إخفاء شفوي — غنة كاملة (مثال الكتاب ص ٧١).'),
+          makeRankQuestion('r2_3', 'من بعد', 'النون الساكنة قبل الباء', 1, 'قلب (إقلاب) — يدخل في «غنة كاملة» بنص الكتاب (ص ٧١).'),
+          makeRankQuestion('r2_4', 'الإنسان', 'النون الساكنة قبل السين', 1, 'إخفاء حقيقي للنون الساكنة — غنة كاملة (مثال قرآني تطبيقي على ص ٧١).'),
+          makeRankQuestion('r2_5', 'من قبل', 'النون الساكنة قبل القاف', 1, 'إخفاء حقيقي مع تفخيم الغنة — غنة كاملة (مثال قرآني تطبيقي على ص ٧١–٧٢).'),
+          makeRankQuestion('r2_6', 'وهم بالآخرة', 'الميم الساكنة قبل الباء', 1, 'إخفاء شفوي للميم الساكنة عند الباء — غنة كاملة (مثال قرآني تطبيقي على ص ٧١).'),
+          makeRankQuestion('r2_7', 'سميعٌ بصير', 'التنوين قبل الباء', 1, 'قلب (إقلاب) التنوين ميماً مخفاة عند الباء — غنة كاملة (مثال قرآني تطبيقي على ص ٧١).'),
+          makeRankQuestion('r2_8', 'كنتم', 'النون الساكنة قبل التاء', 1, 'إخفاء حقيقي للنون الساكنة عند التاء — غنة كاملة (مثال قرآني تطبيقي على ص ٧١).')
+        ]
+      },
+      {
+        topic: 'rank3',
+        count: 2,
+        items: [
+          makeRankQuestion('r3_1', 'أنعمت', 'النون الساكنة قبل العين', 2, 'نون ساكنة مظهرة حلقياً (توافر شرطا السكون والإظهار) — غنة ناقصة (مثال الكتاب ص ٧١).'),
+          makeRankQuestion('r3_2', 'العالمين (وقفاً)', 'النون الأخيرة عند الوقف', 2, 'غنة النون عند الوقف عليها بالسكون العارض المظهر — غنة ناقصة (مثال الكتاب ص ٧١).'),
+          makeRankQuestion('r3_3', 'من خوف', 'النون الساكنة قبل الخاء', 2, 'نون ساكنة مظهرة إظهاراً حلقياً — غنة ناقصة (مثال قرآني تطبيقي على ص ٧١).'),
+          makeRankQuestion('r3_4', 'منهم', 'النون الساكنة قبل الهاء', 2, 'نون ساكنة مظهرة إظهاراً حلقياً — غنة ناقصة (مثال قرآني تطبيقي على ص ٧١).'),
+          makeRankQuestion('r3_5', 'عليهم غير', 'الميم الساكنة قبل الغين', 2, 'ميم ساكنة مظهرة إظهاراً شفوياً — غنة ناقصة (مثال قرآني تطبيقي على ص ٧١).'),
+          makeRankQuestion('r3_6', 'الحمدُ', 'الميم الساكنة قبل الدال', 2, 'ميم ساكنة مظهرة إظهاراً شفوياً — غنة ناقصة (مثال قرآني تطبيقي على ص ٧١).'),
+          makeRankQuestion('r3_7', 'الرحيم (وقفاً)', 'الميم الأخيرة عند الوقف', 2, 'ميم ساكنة مظهرة عند الوقف بالسكون العارض — غنة ناقصة (مثال قرآني تطبيقي على ص ٧١).'),
+          makeRankQuestion('r3_8', 'من آمن', 'النون الساكنة قبل الهمزة', 2, 'نون ساكنة مظهرة إظهاراً حلقياً عند الهمزة — غنة ناقصة (مثال قرآني تطبيقي على ص ٧١).')
+        ]
+      },
+      {
+        topic: 'rank4',
+        count: 2,
+        items: [
+          makeRankQuestion('r4_1', 'المؤمنين', 'الميم والنون المتحركتان', 3, 'نون وميم متحركتان — غنة أنقص ما تكون (مثال الكتاب ص ٧٢).'),
+          makeRankQuestion('r4_2', 'نصير', 'النون المفتوحة المتحركة', 3, 'نون متحركة — غنة أنقص ما تكون، والدليل أن إغلاق الخيشوم يُخل بالصوت (مثال الكتاب ص ٧٢).'),
+          makeRankQuestion('r4_3', 'مَلِكِ', 'الميم المفتوحة المتحركة', 3, 'ميم متحركة بالفتح — غنة أنقص ما تكون (مثال قرآني تطبيقي على ص ٧٢).'),
+          makeRankQuestion('r4_4', 'نَعْبُدُ', 'النون المفتوحة المتحركة', 3, 'نون متحركة بالفتح — غنة أنقص ما تكون (مثال قرآني تطبيقي على ص ٧٢).'),
+          makeRankQuestion('r4_5', 'مُوسَى', 'الميم المضمومة المتحركة', 3, 'ميم متحركة بالضم — غنة أنقص ما تكون (مثال قرآني تطبيقي على ص ٧٢).'),
+          makeRankQuestion('r4_6', 'نِعْمَةَ', 'النون المكسورة والميم المفتوحة', 3, 'نون وميم متحركتان — غنة أنقص ما تكون (مثال قرآني تطبيقي على ص ٧٢).'),
+          makeRankQuestion('r4_7', 'مَرْيَمَ', 'الميم المفتوحة في أول الكلمة وآخرها', 3, 'ميم متحركة بالفتح — غنة أنقص ما تكون (مثال قرآني تطبيقي على ص ٧٢).'),
+          makeRankQuestion('r4_8', 'نَصْرُ', 'النون المفتوحة المتحركة', 3, 'نون متحركة بالفتح — غنة أنقص ما تكون (مثال قرآني تطبيقي على ص ٧٢).')
+        ]
+      },
+      {
+        topic: 'rules',
+        count: 2,
+        items: [
+          {
+            id: 'gr1',
+            q: 'ما التعريف الاصطلاحي للغنة في كتاب هدي المجيد (ص ٧٠)؟',
+            options: [
+              'صوت أغنّ مركّب في جسم النون ولو تنويناً والميم مطلقاً',
+              'صوت خاص بالنون والميم المشددتين فقط',
+              'صوت زائد يخرج من بين الثنايا وطرف اللسان',
+              'انحباس الصوت في الشفتين عند السكون'
+            ],
+            answer: 0,
+            reason: 'التعريف الاصطلاحي بنص ص ٧٠: «صوت أغنّ مركّب في جسم النون ولو تنويناً والميم مطلقاً».'
+          },
+          {
+            id: 'gr2',
+            q: 'بمَ تمتاز الغنة عن باقي الصفات، وما مخرجها الخاص (ص ٧٠، ٧٢، ١٣٣)؟',
+            options: [
+              'بوجود مخرج خاص بها هو الخيشوم (المخرج العام الخامس)',
+              'بأنها صفة ضعيفة لا تظهر إلا في الوقف',
+              'بأنها تخرج من الجوف كحروف المد',
+              'بأنها تنفرد بالميم دون النون'
+            ],
+            answer: 0,
+            reason: 'في ص ٧٢ وص ١٣٣: تمتاز الغنة عن باقي الصفات بوجود مخرج خاص بها هو الخيشوم (المخرج العام الخامس).'
+          },
+          {
+            id: 'gr3',
+            q: 'لماذا كان صوت النون والميم قابلاً للمطّ والزيادة (ص ٧٠–٧١)؟',
+            options: [
+              'لأن مخرجهما ينقسم إلى نصف شديد (لساني/شفوي) ونصف خيشومي رخو',
+              'لأنهما من حروف الرخاوة الخالصة',
+              'لأنهما من حروف المد واللين',
+              'لأنهما من حروف الهمس'
+            ],
+            answer: 0,
+            reason: 'في ص ٧٠–٧١: ما دام في النون والميم نصف خيشومي رخو فصوتهما قابل للمطّ والزيادة، ويتضح قدر المطّ من مراتب الغنة.'
+          },
+          {
+            id: 'gr4',
+            q: 'ما الشرطان اللذان شدّد الكتاب على وجوب توافرهما في «الغنة الناقصة» (ص ٧١)؟',
+            options: [
+              'شرط السكون وشرط الإظهار',
+              'شرط التشديد وشرط الإدغام',
+              'شرط الحركة وشرط الإخفاء',
+              'شرط الوقف فقط دون الوصل'
+            ],
+            answer: 0,
+            reason: 'نص ص ٧١ في الغنة الناقصة: «في النون والميم الساكنتين المظهرتين ولا بد من توافر هذين الشرطين [شرط السكون وشرط الإظهار]».'
+          },
+          {
+            id: 'gr5',
+            q: 'ما الدليل العملي الذي ذكره الكتاب على وجود الغنة في النون والميم المتحركتين (ص ٧٢)؟',
+            options: [
+              'أننا لو أغلقنا الخيشوم لاختلّ الصوت',
+              'أننا نمدّهما حركتين كاملتين',
+              'أنهما تُقلقلان عند الوقف',
+              'أنهما تخرجان من أقصى الحلق'
+            ],
+            answer: 0,
+            reason: 'نص ص ٧٢: «الدليل على وجود الغنة في النون والميم المتحركتين أننا لو أغلقنا الخيشوم لاختلّ الصوت».'
+          },
+          {
+            id: 'gr6',
+            q: 'ما حكم الغنة من حيث التفخيم والترقيق وفق تنبيه ص ٧٢؟',
+            options: [
+              'تتبع ما بعدها تفخيماً وترقيقاً مع مراعاة مراتب التفخيم',
+              'تتبع ما قبلها تفخيماً وترقيقاً كالألف',
+              'مرققة دائماً مهما كان الحرف بعدها',
+              'مفخمة دائماً في كل المراتب'
+            ],
+            answer: 0,
+            reason: 'تنبيه ص ٧٢ رقم ٢: «تتبع الغنة ما بعدها تفخيماً وترقيقاً مع مراعاة مراتب التفخيم».'
+          },
+          {
+            id: 'gr7',
+            q: 'ما الصواب الذي رجّحه الكتاب في مقدار زمن الغنة وكيفية أدائها (ص ٧٢)؟',
+            options: [
+              'يتناسب زمنها مع سرعة القارئ ويُضبط بالمشافهة وحسب مرتبتها، وتؤدى سلسة بلا تمطيط أو تطنين',
+              'مقدارها حركتان ثابتتان في جميع المراتب دائماً',
+              'تؤدى بتمطيط وتطنين لتوضيح صوت الخيشوم',
+              'لا فرق في الزمن بين المشدد والمخفى'
+            ],
+            answer: 0,
+            reason: 'في ص ٧٢: الصواب أن زمن الغنة يتناسب مع سرعة القارئ ويُضبط بالمشافهة ويختلف حسب مرتبتها، وتؤدى سلسة بدون تمطيط أو تطنين أو زيادة أو نقص.'
+          },
+          {
+            id: 'gr8',
+            q: 'ماذا ذكر الكتاب في ملاحظة ص ١٣٣ حول علاقة الميم بالباء؟',
+            options: [
+              'الباء أخت الميم في المخرج، فلولا الغنة في الميم مع جريان بعض الصوت لكانت باءً',
+              'الميم والباء لا يشتركان في المخرج',
+              'الباء فيها غنة أشد من الميم',
+              'الميم حرف قلقلة مثل الباء'
+            ],
+            answer: 0,
+            reason: 'ملاحظة ص ١٣٣ رقم ١: «الباء أخت الميم في المخرج فلولا الغنة التي في الميم مع جريان بعض الصوت لكانت باءً».'
+          }
+        ]
+      }
     ];
 
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const usedQuizIds = new Set();
+    let lastRoundIds = new Set();
+    let currentQuiz = [];
     const quizAnswers = new Map();
     const toArabicDigits = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+    function generateQuizRound() {
+      const round = [];
+      const nextRoundIds = new Set();
+
+      QUIZ_BANK.forEach((bucket) => {
+        const fresh = shuffleArr(bucket.items.filter((it) => !usedQuizIds.has(it.id)));
+        const chosen = fresh.slice(0, bucket.count);
+
+        if (chosen.length < bucket.count) {
+          const chosenIds = new Set(chosen.map((c) => c.id));
+          bucket.items.forEach((it) => {
+            if (!chosenIds.has(it.id)) usedQuizIds.delete(it.id);
+          });
+          const notLast = shuffleArr(bucket.items.filter((it) => !chosenIds.has(it.id) && !lastRoundIds.has(it.id)));
+          const fromLast = shuffleArr(bucket.items.filter((it) => !chosenIds.has(it.id) && lastRoundIds.has(it.id)));
+          const refill = [...notLast, ...fromLast];
+          chosen.push(...refill.slice(0, bucket.count - chosen.length));
+        }
+
+        chosen.forEach((item) => {
+          usedQuizIds.add(item.id);
+          nextRoundIds.add(item.id);
+          if (item.keepOrder) {
+            round.push({
+              id: item.id,
+              topic: bucket.topic,
+              q: item.q,
+              options: item.options.slice(),
+              answer: item.answer,
+              reason: item.reason
+            });
+          } else {
+            const indexedOpts = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+            const mixedOpts = shuffleArr(indexedOpts);
+            round.push({
+              id: item.id,
+              topic: bucket.topic,
+              q: item.q,
+              options: mixedOpts.map((o) => o.text),
+              answer: mixedOpts.findIndex((o) => o.isCorrect),
+              reason: item.reason
+            });
+          }
+        });
+      });
+
+      lastRoundIds = nextRoundIds;
+      currentQuiz = shuffleArr(round);
+      quizAnswers.clear();
+    }
 
     function renderQuiz() {
       const box = document.getElementById('quiz-container');
@@ -874,14 +1096,14 @@
 
       let correctCount = 0;
       quizAnswers.forEach((choice, idx) => {
-        if (choice === QUIZ_ITEMS[idx].answer) correctCount++;
+        if (currentQuiz[idx] && choice === currentQuiz[idx].answer) correctCount++;
       });
-      document.getElementById('quiz-score').textContent = `النتيجة: ${toArabicDigits(correctCount)} / ${toArabicDigits(QUIZ_ITEMS.length)}`;
+      document.getElementById('quiz-score').textContent = `النتيجة: ${toArabicDigits(correctCount)} / ${toArabicDigits(currentQuiz.length)}`;
 
       const grid = document.createElement('div');
       grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
 
-      QUIZ_ITEMS.forEach((item, idx) => {
+      currentQuiz.forEach((item, idx) => {
         const chosen = quizAnswers.get(idx);
         const answered = chosen !== undefined;
         const isCorrect = chosen === item.answer;
@@ -889,30 +1111,26 @@
         const card = document.createElement('div');
         card.className = 'bg-[var(--content)] border border-[var(--border)] rounded-2xl p-3.5 space-y-2.5';
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="text-base font-bold text-[var(--foreground)]">${item.word}</span>
-              <span class="text-xs text-[var(--muted-foreground)] mr-2">(${item.focus})</span>
-            </div>
-            <span class="text-xs text-[var(--muted-foreground)]">#${toArabicDigits(idx + 1)}</span>
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">${toArabicDigits(idx + 1)}. ${item.q}</div>
           </div>
-          <div class="grid grid-cols-2 gap-1.5">
-            ${RANK_LABELS.map((opt) => {
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${item.options.map((opt, oIdx) => {
               let extra = '';
               if (answered) {
-                if (opt.id === item.answer) extra = 'quiz-correct font-bold';
-                else if (opt.id === chosen) extra = 'quiz-wrong';
+                if (oIdx === item.answer) extra = 'quiz-correct font-bold';
+                else if (oIdx === chosen) extra = 'quiz-wrong';
               }
               return `
-                <button type="button" data-q="${idx}" data-opt="${opt.id}" ${answered ? 'disabled' : ''} class="quiz-opt ${extra} text-xs px-2.5 py-2 rounded-xl text-right cursor-pointer disabled:cursor-default">
-                  ${opt.label}
+                <button type="button" data-q="${idx}" data-opt="${oIdx}" ${answered ? 'disabled' : ''} class="quiz-opt ${extra} text-xs px-2.5 py-2 rounded-xl text-right cursor-pointer disabled:cursor-default">
+                  ${opt}
                 </button>
               `;
             }).join('')}
           </div>
           ${answered ? `
             <div class="text-xs rounded-xl p-2 ${isCorrect ? 'badge-strong' : 'badge-weak'}">
-              <strong>${isCorrect ? 'إجابة صحيحة:' : 'الصواب هو المرتبة ' + toArabicDigits(item.answer) + ':'}</strong> ${item.reason}
+              <strong>${isCorrect ? 'إجابة صحيحة:' : 'الصواب:'}</strong> ${item.reason}
             </div>
           ` : ''}
         `;
@@ -923,9 +1141,7 @@
 
       box.querySelectorAll('button[data-q]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const qIdx = Number(btn.dataset.q);
-          const optId = Number(btn.dataset.opt);
-          quizAnswers.set(qIdx, optId);
+          quizAnswers.set(Number(btn.dataset.q), Number(btn.dataset.opt));
           renderQuiz();
         });
       });
@@ -967,6 +1183,11 @@
       renderQuiz();
     });
 
+    document.getElementById('quiz-new').addEventListener('click', () => {
+      generateQuizRound();
+      renderQuiz();
+    });
+
     // Light / Dark Mode Toggle synced across pages
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
     function syncThemeButton() {
@@ -989,6 +1210,7 @@
     }
 
     renderMindMap();
+    generateQuizRound();
     renderQuiz();
     stageObserver.observe(document.getElementById('mindmap-stage'));
   </script>
