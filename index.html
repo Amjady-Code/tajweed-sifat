@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الخريطة الذهنية للصفات التي لها ضد — هدي المجيد في أحكام التجويد</title>
+  <meta name="description" content="خريطة ذهنية تفاعلية للصفات التي لها ضد في علم التجويد وفق كتاب هدي المجيد في أحكام التجويد (الباب الرابع: ص ٥٦–٦٥ و٧٩–٨٠): التعريف الاصطلاحي، القوة، الحروف، القاعدة، العلاقة بينهم، وما هو أبلغ وما هو أخص." />
+  <meta name="theme-color" content="#1d4ed8" />
+
+  <!-- Open Graph / WhatsApp & Telegram Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:title" content="الخريطة الذهنية للصفات التي لها ضد — هدي المجيد في أحكام التجويد" />
+  <meta property="og:description" content="ملخص تفاعلي شامل للصفات المتضادة (١١ صفة في ٥ أقسام): التعريف الاصطلاحي، القوة، الحروف والمراتب، القواعد، العلاقات، أبلغ وأخص، ومختبر الحروف." />
+  <meta property="og:url" content="https://amjady-code.github.io/tajweed-sifat/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="الخريطة الذهنية للصفات التي لها ضد — هدي المجيد في أحكام التجويد" />
+  <meta name="twitter:description" content="ملخص تفاعلي شامل للصفات المتضادة وفق كتاب هدي المجيد في أحكام التجويد." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-size='34' font-weight='700' font-family='sans-serif'%3E%D8%B7%3C/text%3E%3C/svg%3E" />
+
+  <!-- Cairo Arabic Web Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --background: #f4f6f9;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --sidebar: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #64748b;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #eff6ff;
+      --link: #1d4ed8;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #be123c;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #db2777;
+      --chart-6: #0284c7;
+    }
+
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --content: #1e293b;
+      --sidebar: #0f172a;
+      --border: #334155;
+      --card-border: #263244;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1120;
+      --secondary: #1e293b;
+      --secondary-foreground: #f1f5f9;
+      --accent: #1e3a5f;
+      --link: #60a5fa;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #fb7185;
+      --chart-1: #60a5fa;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+      --chart-5: #f472b6;
+      --chart-6: #38bdf8;
+    }
+
+    body, button, input, select, textarea, svg text {
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+
+    /* Adaptive accent surface mixes */
+    .accent-1 { --branch: var(--chart-1); }
+    .accent-2 { --branch: var(--chart-2); }
+    .accent-3 { --branch: var(--chart-3); }
+    .accent-4 { --branch: var(--chart-4); }
+    .accent-5 { --branch: var(--chart-5); }
+
+    .branch-node {
+      border-color: color-mix(in srgb, var(--branch) 55%, var(--border));
+      background: color-mix(in srgb, var(--branch) 12%, var(--card));
+    }
+    .branch-leaf-card {
+      border-color: color-mix(in srgb, var(--branch) 30%, var(--border));
+      border-right-width: 4px;
+      border-right-color: var(--branch);
+    }
+    .branch-meta-card {
+      border-color: color-mix(in srgb, var(--branch) 48%, var(--border));
+      background: color-mix(in srgb, var(--branch) 5%, var(--card));
+    }
+    .branch-badge {
+      background: color-mix(in srgb, var(--branch) 16%, transparent);
+      color: var(--foreground);
+      border: 1px solid color-mix(in srgb, var(--branch) 48%, transparent);
+    }
+    .branch-rail {
+      border-right: 3px solid color-mix(in srgb, var(--branch) 65%, transparent);
+    }
+    .branch-accent-dot {
+      background: var(--branch);
+    }
+
+    /* Strength badges */
+    .badge-strong {
+      background: color-mix(in srgb, var(--success) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 48%, transparent);
+      color: var(--foreground);
+    }
+    .badge-weak {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--foreground);
+    }
+    .badge-neutral {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warning) 48%, transparent);
+      color: var(--foreground);
+    }
+
+    .dot-strong { background: var(--success); }
+    .dot-weak { background: var(--error); }
+    .dot-neutral { background: var(--warning); }
+
+    .highlight-box {
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--primary) 42%, var(--border));
+    }
+    .cell-tint-1 {
+      background: color-mix(in srgb, var(--chart-1) 9%, transparent);
+    }
+    .cell-tint-2 {
+      background: color-mix(in srgb, var(--chart-2) 9%, transparent);
+    }
+
+    .dimmed-card {
+      opacity: 0.28;
+      filter: grayscale(0.45);
+      transition: opacity 180ms ease, filter 180ms ease, transform 180ms ease;
+    }
+    .active-card {
+      opacity: 1;
+      transition: opacity 180ms ease, filter 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+    .matched-ring {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .tab-btn-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-btn-idle {
+      background: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .tab-btn-idle:hover {
+      background: var(--content);
+    }
+
+    .pill-active {
+      background: color-mix(in srgb, var(--primary) 18%, var(--card));
+      border-color: var(--primary);
+      color: var(--foreground);
+      font-weight: 700;
+    }
+    .pill-idle {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--muted-foreground);
+    }
+    .pill-idle:hover {
+      color: var(--foreground);
+      background: var(--content);
+    }
+
+    .letter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+    .letter-btn:hover {
+      background: var(--content);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .letter-btn-selected {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .mindmap-stage {
+      position: relative;
+    }
+    .mindmap-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .mindmap-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      body { background: var(--background); }
+    }
+  </style>
+  <script>
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('tajweed-sifat-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body class="antialiased">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-bold highlight-box">المصدر: هدي المجيد في أحكام التجويد — م. هدى العمروسي</span>
+            <span class="text-xs text-[var(--muted-foreground)]">الباب الرابع • ص ٥٦–٦٥ وص ٧٩–٨٠</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-[var(--foreground)] tracking-tight">
+            الخريطة الذهنية للصفات التي لها ضد
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            ملخص مطابق لنص الكتاب: التعريف الاصطلاحي، القوة، الحروف والمراتب، القاعدة، العلاقة بين الصفات، وما هو أبلغ وما هو أخص.
+          </p>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="no-print flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 md:pb-0" aria-label="طرق العرض">
+          <button type="button" data-tab="mindmap" class="tab-btn tab-btn-active text-xs sm:text-sm px-3.5 py-2 rounded-xl border font-semibold transition cursor-pointer">
+            الخريطة الذهنية
+          </button>
+          <button type="button" data-tab="relations" class="tab-btn tab-btn-idle text-xs sm:text-sm px-3.5 py-2 rounded-xl border font-semibold transition cursor-pointer">
+            العلاقات وأبلغ وأخص
+          </button>
+          <button type="button" data-tab="tester" class="tab-btn tab-btn-idle text-xs sm:text-sm px-3.5 py-2 rounded-xl border font-semibold transition cursor-pointer">
+            مختبر الحروف
+          </button>
+        </nav>
+      </div>
+
+      <!-- Universal Book Rules Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-[var(--card-border)] text-xs">
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
+          <div class="font-bold text-[var(--foreground)] mb-1">قاعدة استخراج الصفات (ص ٧٩)</div>
+          <p class="text-[var(--muted-foreground)] m-0">
+            لكل حرف <strong class="text-[var(--foreground)]">خمس صفات</strong> من الصفات التي لها ضد (صفة من كل قسم)، وإجمالاً مع غير المتضادة لا تنقص صفات الحرف عن ٥ ولا تزيد عن ٦ إلا <strong class="text-[var(--foreground)]">الراء فلها ٧ صفات</strong>.
+          </p>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
+          <div class="font-bold text-[var(--foreground)] mb-1">تصنيف القوة في الكتاب (ص ٧٩)</div>
+          <div class="flex flex-wrap gap-1.5 mt-1">
+            <span class="badge-strong px-2 py-0.5 rounded-full text-xs">قوية (٤): الجهر، الشدة، الاستعلاء، الإطباق</span>
+            <span class="badge-weak px-2 py-0.5 rounded-full text-xs">ضعيفة (٤): الهمس، الرخاوة، الاستفال، الانفتاح</span>
+            <span class="badge-neutral px-2 py-0.5 rounded-full text-xs">متوسطة لا تتصف بقوة أو ضعف (٣): التوسط، الإصمات، الذلاقة</span>
+          </div>
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
+          <div class="font-bold text-[var(--foreground)] mb-1">قاعدة «أبلغ وأخص» في الكتاب (ص ٦٤–٦٥)</div>
+          <p class="text-[var(--muted-foreground)] m-0">
+            <strong class="text-[var(--foreground)]">الإطباق أبلغ وأخص والاستعلاء أعم</strong> (كل مطبق مستعلٍ وليس كل مستعلٍ مطبقاً)، و<strong class="text-[var(--foreground)]">الاستفال أخص والانفتاح أعم</strong> (كل مستفل منفتح ولا عكس).
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Utility Bar (Theme + Print + Mind Map Filters) -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-2.5 bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 py-2.5">
+      <div id="mindmap-filters" class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-bold text-[var(--muted-foreground)] ml-1">تصفية حسب القوة:</span>
+        <button type="button" data-filter="all" class="filter-pill pill-active text-xs px-3 py-1 rounded-full border cursor-pointer transition">
+          الكل (١١)
+        </button>
+        <button type="button" data-filter="strong" class="filter-pill pill-idle text-xs px-3 py-1 rounded-full border cursor-pointer transition inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-strong inline-block"></span>
+          قوية (٤)
+        </button>
+        <button type="button" data-filter="weak" class="filter-pill pill-idle text-xs px-3 py-1 rounded-full border cursor-pointer transition inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-weak inline-block"></span>
+          ضعيفة (٤)
+        </button>
+        <button type="button" data-filter="neutral" class="filter-pill pill-idle text-xs px-3 py-1 rounded-full border cursor-pointer transition inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full dot-neutral inline-block"></span>
+          متوسطة (٣)
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mr-auto">
+        <button type="button" id="theme-toggle-btn" class="text-xs font-semibold px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+          الوضع الداكن
+        </button>
+        <button type="button" id="toggle-all-btn" class="text-xs font-semibold px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+          طيّ الفروع
+        </button>
+        <button type="button" id="print-btn" class="text-xs font-semibold px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer transition">
+          طباعة / حفظ
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== TAB 1: INTERACTIVE MIND MAP ===================== -->
+    <section id="tab-mindmap" class="space-y-4">
+      <div id="mindmap-stage" class="mindmap-stage bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-5 overflow-hidden">
+        <svg id="mindmap-svg" class="mindmap-svg" aria-hidden="true"></svg>
+
+        <div class="mindmap-content flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
+          <!-- LEVEL 1: CENTRAL ROOT NODE (Right side in RTL) -->
+          <div class="lg:w-52 shrink-0 flex flex-col items-stretch">
+            <div id="mm-root" class="highlight-box rounded-2xl p-4 text-center space-y-2 shadow-sm">
+              <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm mx-auto">
+                ١١
+              </div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[var(--foreground)] m-0">
+                الصفات التي لها ضد
+              </h2>
+              <p class="text-xs text-[var(--muted-foreground)] m-0">
+                من الصفات الأصلية (اللازمة) في كتاب «هدي المجيد» — ٥ أقسام (١١ صفة)
+              </p>
+              <div class="pt-2 border-t border-[var(--card-border)] text-xs text-[var(--foreground)] space-y-1 text-right">
+                <div>• <strong class="font-bold">٤ أقسام صوتية:</strong> الهمس/الجهر، الشدة والتوسط/الرخاوة، الاستعلاء/الاستفال، الإطباق/الانفتاح.</div>
+                <div>• <strong class="font-bold">قسم صرفي (١):</strong> الذلاقة (الإذلاق) والإصمات.</div>
+                <div>• <strong class="font-bold">تنبيه هام:</strong> الرخاوة هي الصفة الوحيدة التي لها ضدان (ص ٥٩).</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEVEL 2 & LEVEL 3: 5 BRANCHES -->
+          <div id="mindmap-branches" class="flex-1 space-y-5 min-w-0"></div>
+        </div>
+      </div>
+
+      <p class="text-xs text-[var(--muted-foreground)] text-center">
+        جميع التعريفات الاصطلاحية والقواعد والمراتب مطابقة حرفياً لكتاب <strong class="text-[var(--foreground)]">«هدي المجيد في أحكام التجويد»</strong> (الطبعة السادسة ١٤٣١هـ — ٢٠١٠م، الباب الرابع، ص ٥٦–٦٥ و٧٩–٨٠).
+      </p>
+    </section>
+
+    <!-- ===================== TAB 2: RELATIONS & ABLAGH / AKHASS ===================== -->
+    <section id="tab-relations" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- Diagram 1: Itbaq inside Istilaa (Book p. 64) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">
+              ١. العلاقة بين الاستعلاء والإطباق (ص ٦٤)
+            </h2>
+            <span class="highlight-box text-xs px-2.5 py-0.5 rounded-full font-bold">الإطباق أبلغ وأخص والاستعلاء أعم</span>
+          </div>
+
+          <svg viewBox="0 0 360 225" class="w-full h-auto max-w-[380px] mx-auto block" role="img" aria-label="دائرة الاستعلاء تحتوي داخلها دائرة الإطباق">
+            <rect x="10" y="10" width="340" height="205" rx="28" style="fill: color-mix(in srgb, var(--chart-3) 12%, transparent); stroke: var(--chart-3); stroke-width: 2;" />
+            <text x="180" y="34" text-anchor="middle" style="fill: var(--foreground);" font-size="13.5" font-weight="700">الاستعلاء — أعم (خص ضغط قظ)</text>
+            <text x="180" y="55" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12.5">مستعلية منفتحة (يرتفع اللسان ولا ينطبق): ق — غ — خ</text>
+
+            <rect x="38" y="72" width="284" height="126" rx="22" style="fill: color-mix(in srgb, var(--chart-4) 18%, var(--card)); stroke: var(--chart-4); stroke-width: 2.5;" />
+            <text x="180" y="100" text-anchor="middle" style="fill: var(--foreground);" font-size="14.5" font-weight="700">الإطباق — أبلغ وأخص (٤ أحرف)</text>
+            <text x="180" y="130" text-anchor="middle" style="fill: var(--foreground);" font-size="18" font-weight="800">ص  •  ض  •  ط  •  ظ</text>
+            <text x="180" y="156" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12.5">يرتفع اللسان وينطبق (أقصى اللسان ووسطه)</text>
+            <text x="180" y="178" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">خُصّت بتفخيم أقوى من حروف الاستعلاء</text>
+          </svg>
+
+          <div class="space-y-2 text-xs bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
+            <div><strong class="text-[var(--foreground)]">أبلغ:</strong> عند النطق بحروف الإطباق يرتفع اللسان وينطبق، أما في الاستعلاء فيرتفع ولا ينطبق.</div>
+            <div><strong class="text-[var(--foreground)]">أخص (١):</strong> حروف الإطباق خُصّت بتفخيم أقوى من حروف الاستعلاء.</div>
+            <div><strong class="text-[var(--foreground)]">أخص (٢) — قاعدة هامة:</strong> <span class="font-bold">كل مطبق مستعلٍ وليس كل مستعلٍ مطبقاً</span>.</div>
+          </div>
+        </div>
+
+        <!-- Diagram 2: Istifal inside Infitah (Book p. 65) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-[var(--foreground)] m-0">
+              ٢. العلاقة بين الاستفال والانفتاح (ص ٦٥)
+            </h2>
+            <span class="highlight-box text-xs px-2.5 py-0.5 rounded-full font-bold">الاستفال أخص والانفتاح أعم</span>
+          </div>
+
+          <svg viewBox="0 0 360 225" class="w-full h-auto max-w-[380px] mx-auto block" role="img" aria-label="دائرة الانفتاح تحتوي داخلها دائرة الاستفال">
+            <rect x="10" y="10" width="340" height="205" rx="28" style="fill: color-mix(in srgb, var(--chart-1) 12%, transparent); stroke: var(--chart-1); stroke-width: 2;" />
+            <text x="180" y="34" text-anchor="middle" style="fill: var(--foreground);" font-size="13.5" font-weight="700">الانفتاح — أعم (باقي الحروف بعد الإطباق)</text>
+            <text x="180" y="55" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12.5">يشمل كل حروف الاستفال + (ق — غ — خ)</text>
+
+            <rect x="38" y="72" width="284" height="126" rx="22" style="fill: color-mix(in srgb, var(--chart-2) 16%, var(--card)); stroke: var(--chart-2); stroke-width: 2.5;" />
+            <text x="180" y="100" text-anchor="middle" style="fill: var(--foreground);" font-size="14.5" font-weight="700">الاستفال — أخصّ</text>
+            <text x="180" y="128" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">ما تبقى بعد إسقاط «خص ضغط قظ»</text>
+            <text x="180" y="154" text-anchor="middle" style="fill: var(--muted-foreground);" font-size="12.5">اتجاه ضغط الحرف إلى قاع الفم (أشدها تسفلاً: الياء)</text>
+            <text x="180" y="178" text-anchor="middle" style="fill: var(--foreground);" font-size="12.5" font-weight="700">قاعدة ص ٦٤: كل مرقق مستفل وليس كل مستفل مرقق</text>
+          </svg>
+
+          <div class="space-y-2 text-xs bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3">
+            <div><strong class="text-[var(--foreground)]">الاستفال أخص — قاعدة هامة:</strong> <span class="font-bold">كل مستفل منفتح ولا عكس</span>.</div>
+            <div><strong class="text-[var(--foreground)]">الانفتاح أعم:</strong> لأنه يشمل كل حروف الاستفال + (ق، غ، خ).</div>
+            <div><strong class="text-[var(--foreground)]">قاعدتا التفخيم والترقيق في الكتاب:</strong> «كل مستعلٍ مفخم ولا عكس» (ص ٦٣)، و«كل مرقق مستفل وليس كل مستفل مرقق» (ص ٦٤).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cross-Matrix: Breath vs Sound (Book pp. 62-63) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-[var(--foreground)] m-0">
+            ٣. علاقة الحروف من حيث جريان الصوت والنفس أو عدم جريانهما (ص ٦٢–٦٣)
+          </h2>
+          <span class="text-xs text-[var(--muted-foreground)]">خمس فئات بحسب نص الكتاب</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse min-w-[560px]">
+            <thead>
+              <tr class="bg-[var(--content)] text-[var(--foreground)]">
+                <th class="border border-[var(--border)] p-2.5 text-right w-32">المعيار</th>
+                <th class="border border-[var(--border)] p-2.5 text-right">شديدة (انحباس الصوت)</th>
+                <th class="border border-[var(--border)] p-2.5 text-right">متوسطة (جريان بيني)</th>
+                <th class="border border-[var(--border)] p-2.5 text-right">رخوة (جريان الصوت)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="border border-[var(--border)] p-2.5 text-right bg-[var(--content)] font-bold">
+                  مجهورة<br />
+                  <span class="font-normal text-[var(--muted-foreground)]">الأوتار مقتربة (انحباس النفس)</span>
+                </th>
+                <td class="border border-[var(--border)] p-2.5 align-top space-y-1">
+                  <div class="font-bold text-[var(--foreground)]">رابعاً — مجهورة شديدة: قطب جد والهمزة</div>
+                  <div class="text-[var(--muted-foreground)]">الأوتار مقتربة والمخرج قوي فينحبس النفس والصوت معاً.</div>
+                </td>
+                <td class="border border-[var(--border)] p-2.5 align-top space-y-1 cell-tint-2">
+                  <div class="font-bold text-[var(--foreground)]">خامساً — مجهورة متوسطة: لن عمر</div>
+                  <div class="text-[var(--muted-foreground)]">الأوتار مقتربة فلا يمر النفس، والمخرج حالة وسط يسمح بمرور جزء من الصوت.</div>
+                </td>
+                <td class="border border-[var(--border)] p-2.5 align-top space-y-1">
+                  <div class="font-bold text-[var(--foreground)]">ثالثاً — مجهورة رخوة: ض، ذ، ز، غ، ظ، الواو والياء وحروف المد</div>
+                  <div class="text-[var(--muted-foreground)]">الأوتار مقتربة فتحدث ذبذبة ولا يمر النفس، والمخرج لا يقوى على منع جريان الصوت.</div>
+                </td>
+              </tr>
+              <tr>
+                <th class="border border-[var(--border)] p-2.5 text-right bg-[var(--content)] font-bold">
+                  مهموسة<br />
+                  <span class="font-normal text-[var(--muted-foreground)]">الأوتار بعيدة (جريان النفس)</span>
+                </th>
+                <td class="border border-[var(--border)] p-2.5 align-top space-y-1 cell-tint-1">
+                  <div class="font-bold text-[var(--foreground)]">ثانياً — مهموسة شديدة: الكاف والتاء</div>
+                  <div class="text-[var(--muted-foreground)]">المخرج مغلق فينحبس الصوت والهواء ثم يتباعد المخرج فيمر النفس؛ فالشدة في أوله والهمس في آخره <strong class="text-[var(--foreground)]">(عمليتان متلاحقتان لا تحدثان في وقت واحد)</strong>.</div>
+                </td>
+                <td class="border border-[var(--border)] p-2.5 align-top text-[var(--muted-foreground)]">
+                  <div class="font-bold">لا يوجد</div>
+                  <div>كل حروف التوسط «لن عمر» مجهورة.</div>
+                </td>
+                <td class="border border-[var(--border)] p-2.5 align-top space-y-1">
+                  <div class="font-bold text-[var(--foreground)]">أولاً — مهموسة رخوة: فحثه شخص س</div>
+                  <div class="text-[var(--muted-foreground)]">الأوتار بعيدة فيمر الهواء بسهولة، والمخرج لا يقوى على منع جريان الصوت.</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Practical Timing Rules (pp. 60-61) & Letter Strength Table (p. 80) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">
+            ٤. الثمرة العملية لأزمنة الشدة والتوسط والرخاوة (ص ٦٠–٦١)
+          </h3>
+          <div class="space-y-2 text-xs text-[var(--muted-foreground)]">
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2.5">
+              <strong class="text-[var(--foreground)]">أولاً — الساكنة:</strong> زمن الرخو أطول من المتوسط وأطول من الشديد <strong class="text-[var(--foreground)]">{س > ر > ب}</strong>، وتتساوى أزمنة كل فئة فيما بينها (<strong class="text-[var(--foreground)]">س=ف=ش</strong>، <strong class="text-[var(--foreground)]">ل=ر=ع</strong>، <strong class="text-[var(--foreground)]">ب=ط=ج</strong>).
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2.5">
+              <strong class="text-[var(--foreground)]">ثانياً — المتحركة:</strong> الحركة تساوي بين أزمنة الحروف وإن اختلفت الصفة <strong class="text-[var(--foreground)]">{ضَ = رَ = بَ}</strong>.
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-2.5">
+              <strong class="text-[var(--foreground)]">ثالثاً — المشددة:</strong> الأول ساكن (يأخذ زمن الساكن حسب صفته) والثاني متحرك (يأخذ زمن المتحرك)، مثل: {السّماء}، {الطّامة}، {الرّحمن}.
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+              <div class="badge-strong rounded-xl p-2">
+                <div class="font-bold">الشديد الساكن</div>
+                <div>حقه: انحباس الصوت</div>
+                <div>مستحقه: قصر زمنه</div>
+              </div>
+              <div class="badge-neutral rounded-xl p-2">
+                <div class="font-bold">المتوسط الساكن</div>
+                <div>حقه: جريان بيني</div>
+                <div>مستحقه: توسط زمنه</div>
+              </div>
+              <div class="badge-weak rounded-xl p-2">
+                <div class="font-bold">الرخو الساكن</div>
+                <div>حقه: جريان الصوت</div>
+                <div>مستحقه: طول زمنه</div>
+              </div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">
+              <strong class="text-[var(--foreground)]">تنبيه (ص ٦١):</strong> حروف المد الثلاثة وحرفا اللين رخوة لكنها لا تخضع للميزان السابق ولها ميزان خاص في باب المد.
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)] m-0">
+            ٥. تقسيم الحروف من حيث قوة وضعف الصفات (جدول ص ٨٠)
+          </h3>
+          <div class="space-y-2 text-xs">
+            <div class="badge-strong rounded-xl p-2.5 flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold">الأقوى (كل صفاتها قوية)</div>
+                <div class="text-[var(--muted-foreground)]">أقوى الحروف الهجائية على الإطلاق</div>
+              </div>
+              <span class="font-bold text-sm shrink-0">ط</span>
+            </div>
+            <div class="badge-strong rounded-xl p-2.5 flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold">قوية (صفات القوة أكثر من الضعف)</div>
+                <div class="text-[var(--muted-foreground)]">٨ أحرف</div>
+              </div>
+              <span class="font-bold shrink-0">ض، ظ، ص، ق، ر، ج، د، ب</span>
+            </div>
+            <div class="badge-neutral rounded-xl p-2.5 flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold">متوسطة (تساوت صفات القوة والضعف)</div>
+                <div class="text-[var(--muted-foreground)]">٥ أحرف</div>
+              </div>
+              <span class="font-bold shrink-0">ء، غ، ل، م، ن</span>
+            </div>
+            <div class="badge-weak rounded-xl p-2.5 flex items-start justify-between gap-2">
+              <div>
+                <div class="font-bold">ضعيفة (صفات الضعف أكثر من القوة)</div>
+                <div class="text-[var(--muted-foreground)]">١٠ أحرف</div>
+              </div>
+              <span class="font-bold text-left">ت، خ، ذ، ز، س، ش، ك، ع، و، ي (غير المديتين)</span>
+            </div>
+            <div class="badge-weak rounded-xl p-2.5 space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold">أضعف — (١) جميع الصفات ضعيفة:</div>
+                <span class="font-bold shrink-0">ف، ح، ث، هـ</span>
+              </div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold">(٢) أو جميعها ضعيفة إلا واحدة مع مخرج مقدّر:</div>
+                <span class="font-bold shrink-0">حروف المد (ا، و، ي)</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] m-0">
+            ملحوظة (ص ٧٩): وُضعت القلقلة ضمن صفات القوة عند حساب قوة الحروف رغم اتباع الكتاب لمذهب كونها صفة عرضية، لملازمتها الحرف حال سكونه.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: INTERACTIVE LETTER TESTER ===================== -->
+    <section id="tab-tester" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold text-[var(--foreground)] m-0">مختبر الحروف (وفق هدي المجيد في أحكام التجويد)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] m-0">
+            اختر أي حرف لاستعراض صفاته الخمس التي لها ضد، وتصنيف قوته من جدول ص ٨٠، والقواعد والمراتب المنطبقة عليه في الكتاب.
+          </p>
+        </div>
+
+        <div id="letter-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-[repeat(15,minmax(0,1fr))] gap-2"></div>
+
+        <div id="letter-result" class="bg-[var(--content)] border border-[var(--border)] rounded-2xl p-4 space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ===================== VERBATIM DATA FROM "HADY AL-MAJID" (pp. 56-65, 79-80) =====================
+    const SECTIONS = [
+      {
+        id: 'breath',
+        num: '١',
+        pages: 'ص ٥٧–٥٨',
+        accentClass: 'accent-1',
+        colorVar: '--chart-1',
+        title: 'النَّفَس',
+        pairTitle: 'الهمس ⇄ الجهر',
+        axis: 'جريان النفس أو انحباسه وتباعد أو تقارب الوترين الصوتيين',
+        attrs: [
+          {
+            name: 'الهمس',
+            strength: 'weak',
+            strengthLabel: 'صفة ضعيفة',
+            definition: 'جريان النفس عند النطق بالحرف لضعفه الناتج عن ضعف الاعتماد على مخرجه.',
+            mnemonic: 'فحثه شخص سكت',
+            extraLetters: 'ف، ح، ث، هـ، ش، خ، ص، س، ك، ت — المراتب تنازلياً: {ص، خ، (ك، ت)، س، ش، فحثه}.'
+          },
+          {
+            name: 'الجهر',
+            strength: 'strong',
+            strengthLabel: 'صفة قوية',
+            definition: 'انحباس جريان النفس عند النطق بالحرف لقوته الناشئة عن قوة الاعتماد على مخرجه.',
+            mnemonic: 'عظم وزن قارئ ذي غض جد طلب',
+            extraLetters: 'باقي الحروف بعد استثناء حروف الهمس — تتدرج في القوة، وبذلك تكون «الطاء» أقواها.'
+          }
+        ],
+        rule: 'السكون يوضح الصفة ويجليها والمتحرك يضعفها، فتتجلى الصفة في المشدد ثم الساكن ثم المتحرك (ص ٥٧). وتنبيه (ص ٥٩): ليس معنى الجهر انعدام النفس تماماً ولكن يكون قليلاً.',
+        relation: 'في الهمس يبتعد الوتران الصوتيان فيمر الهواء بسهولة، وفي الجهر يقتربان فينحبس النفس؛ ويتقاطعان مع الشدة والتوسط والرخاوة في ٥ فئات (ص ٦٢–٦٣).',
+        ablaghAkhass: 'لا يوجد بين الهمس والجهر نص «أبلغ وأخص» في الكتاب لتضادهما التام؛ وتُعد «الطاء» أقوى حروف الجهر، و«الصاد» أعلى حروف الهمس قوةً.'
+      },
+      {
+        id: 'sound',
+        num: '٢',
+        pages: 'ص ٥٨–٦٣',
+        accentClass: 'accent-2',
+        colorVar: '--chart-2',
+        title: 'الصوت',
+        pairTitle: 'الشدة — التوسط ⇄ الرخاوة',
+        axis: 'انحباس الصوت أو جريانه البيني أو جريانه التام في المخرج',
+        attrs: [
+          {
+            name: 'الشدة',
+            strength: 'strong',
+            strengthLabel: 'صفة قوية',
+            definition: 'انحباس جريان الصوت عند النطق بالحرف لكمال قوة الاعتماد على مخرجه.',
+            mnemonic: 'أجد قط بكت',
+            extraLetters: 'ء، ج، د، ق، ط، ب، ك، ت — المراتب: الطاء ثم القاف ثم ... (ويقصر زمن الحرف الساكن).'
+          },
+          {
+            name: 'التوسط',
+            strength: 'neutral',
+            strengthLabel: 'متوسطة (لا تتصف بقوة أو ضعف)',
+            definition: 'جريان الصوت عند النطق بالحرف جرياناً بينياً لاعتدال الاعتماد على مخرجه.',
+            mnemonic: 'لن عمر',
+            extraLetters: 'ل، ر (للانحراف) — ع (جريان ناقص) — ن، م (جزء فموي شديد وخيشومي رخو) [ص ٥٩].'
+          },
+          {
+            name: 'الرخاوة',
+            strength: 'weak',
+            strengthLabel: 'صفة ضعيفة (لها ضدان)',
+            definition: 'جريان الصوت عند النطق بالحرف لضعف الاعتماد على مخرجه.',
+            mnemonic: 'باقي الحروف بعد الشدة والتوسط',
+            extraLetters: 'وهي الصفة الوحيدة التي لها ضدان (الشدة والتوسط)، ويجد الصوت المخرج مفتوحاً فيزيد زمن الحرف.'
+          }
+        ],
+        rule: 'الساكن: زمن الرخو > المتوسط > الشديد {س > ر > ب} (ويُستثنى المد واللين لميزان باب المد). المتحرك: الحركة تساوي الأزمنة {ضَ=رَ=بَ}. والمشدد: الأول ساكن والثاني متحرك (ص ٦٠–٦١).',
+        relation: 'الرخاوة ضدها الشدة والتوسط؛ وتتقاطع مع الهمس والجهر: فالكاف والتاء شديدة في أولها مهموسة في آخرها (عمليتان متلاحقتان)، وكل حروف التوسط «لن عمر» مجهورة (ص ٦٢–٦٣).',
+        ablaghAkhass: 'ليس بينها علاقة «أبلغ وأخص» في الكتاب، بل تقابل ثلاثي تنفرد فيه «الرخاوة» بكونها الصفة الوحيدة التي لها ضدان، والتوسط حالة وسط بين الشدة والرخاوة.'
+      },
+      {
+        id: 'direction',
+        num: '٣',
+        pages: 'ص ٦٣–٦٤',
+        accentClass: 'accent-3',
+        colorVar: '--chart-3',
+        title: 'ضغط الصوت',
+        pairTitle: 'الاستعلاء ⇄ الاستفال',
+        axis: 'اتجاه ضغط الحرف إلى الحنك الأعلى أو إلى قاع الفم',
+        attrs: [
+          {
+            name: 'الاستعلاء',
+            strength: 'strong',
+            strengthLabel: 'صفة قوية',
+            definition: 'اتجاه ضغط الحرف عند النطق به إلى الحنك الأعلى (والمعتبر: استعلاء أقصى اللسان إلى الحنك الأعلى في المنطقة الرخوة).',
+            mnemonic: 'خص ضغط قظ',
+            extraLetters: 'المراتب: ط، ض، ص، ظ، ق، غ، خ — ولا تُعد الكاف ولا وسط اللسان منها لارتفاعهما إلى الحنك القاسي.'
+          },
+          {
+            name: 'الاستفال',
+            strength: 'weak',
+            strengthLabel: 'صفة ضعيفة',
+            definition: 'اتجاه ضغط الحرف عند النطق به إلى قاع الفم (انخفاض أقصى اللسان).',
+            mnemonic: 'ما تبقى بعد حروف الاستعلاء السبعة',
+            extraLetters: 'مراتب حروفه: أشد حرف تسفلاً هو حرف «الياء» (ص ٦٤).'
+          }
+        ],
+        rule: 'في الاستعلاء (ص ٦٣): «كل مستعلٍ مفخم ولا عكس». وفي الاستفال (ص ٦٤): «كل مرقق مستفل وليس كل مستفل مرقق» (انظر باب التفخيم والترقيق).',
+        relation: 'تضاد تام بينهما؛ ويرتبطان بعلاقة عموم وخصوص مع القسم الرابع (الإطباق والانفتاح): فالاستعلاء أعم من الإطباق، والاستفال أخص من الانفتاح.',
+        ablaghAkhass: 'الاستعلاء أعمّ من الإطباق (والإطباق أبلغ وأخص منه)، بينما الاستفال أخصّ من الانفتاح (كل مستفل منفتح ولا عكس) [ص ٦٤–٦٥].'
+      },
+      {
+        id: 'confinement',
+        num: '٤',
+        pages: 'ص ٦٤–٦٥',
+        accentClass: 'accent-4',
+        colorVar: '--chart-4',
+        title: 'انحصار الصوت',
+        pairTitle: 'الإطباق ⇄ الانفتاح',
+        axis: 'التصاق طائفة من اللسان بالحنك الأعلى وانحصار الصوت أو انفتاح ما بينهما',
+        attrs: [
+          {
+            name: 'الإطباق',
+            strength: 'strong',
+            strengthLabel: 'صفة قوية',
+            definition: 'التصاق طائفة من اللسان بما يحاذيها من الحنك الأعلى وانحصار الصوت بينهما (يرتفع أقصى اللسان ووسطه).',
+            mnemonic: 'ص، ض، ط، ظ',
+            extraLetters: 'مراتبه: الطاء ثم الضاد ثم الصاد ثم الظاء (تبعاً لاجتماع صفات القوة) [ص ٦٤].'
+          },
+          {
+            name: 'الانفتاح',
+            strength: 'weak',
+            strengthLabel: 'صفة ضعيفة',
+            definition: 'انفتاح ما بين اللسان والحنك الأعلى عند النطق بالحرف فلا ينحصر الصوت بينهما.',
+            mnemonic: 'باقي الحروف بعد إسقاط الإطباق',
+            extraLetters: 'يشمل كل حروف الاستفال + حروف الاستعلاء المنفتحة الثلاثة (ق، غ، خ) [ص ٦٥].'
+          }
+        ],
+        rule: 'قاعدتان هامتان في الكتاب: (١) كل مطبق مستعلٍ وليس كل مستعلٍ مطبقاً (ص ٦٤). (٢) كل مستفل منفتح ولا عكس (ص ٦٥).',
+        relation: 'الإطباق والانفتاح ضدان؛ ويرتبط الإطباق بالاستعلاء بعلاقة (أبلغ وأخص مقابل أعم)، ويرتبط الانفتاح بالاستفال بعلاقة (أعم مقابل أخص) لوجود (ق، غ، خ).',
+        ablaghAkhass: 'الإطباق أبلغ وأخص والاستعلاء أعم (أبلغ: يرتفع اللسان وينطبق لا مجرد ارتفاع؛ وأخص: خُصّ بتفخيم أقوى وكل مطبق مستعلٍ ولا عكس). والاستفال أخص والانفتاح أعم (ص ٦٤–٦٥).'
+      },
+      {
+        id: 'morphology',
+        num: '٥',
+        pages: 'ص ٦٥',
+        accentClass: 'accent-5',
+        colorVar: '--chart-5',
+        title: 'الصرف والمعاجم',
+        pairTitle: 'الذلاقة (الإذلاق) ⇄ الإصمات',
+        axis: 'خفة الحرف وسرعة خروجه أو ثقله لبعده عن ذلق اللسان والشفة',
+        attrs: [
+          {
+            name: 'الذلاقة (الإذلاق)',
+            strength: 'neutral',
+            strengthLabel: 'متوسطة (لا تتصف بقوة أو ضعف)',
+            definition: 'خفة الحرف وسرعة خروجه لاعتماده على ذلق اللسان أو ذلق الشفة أي طرفاهما.',
+            mnemonic: 'فر من لب',
+            extraLetters: 'ذلق اللسان: (ل، ن، ر) — ذلق الشفة: (ف، ب، م). وسبب التسمية: خروجها من ذلق اللسان أو الشفة.'
+          },
+          {
+            name: 'الإصمات',
+            strength: 'neutral',
+            strengthLabel: 'متوسطة (لا تتصف بقوة أو ضعف)',
+            definition: 'ثقل الحرف عند النطق به لخروجه بعيداً عن ذلق اللسان أو الشفة.',
+            mnemonic: 'باقي الحروف بعد إسقاط الذلاقة',
+            extraLetters: 'لغةً: الامتناع (صمت الرجل عن الكلام أي امتنع عنه).'
+          }
+        ],
+        rule: 'فائدة (ص ٦٥): أي كلمة عربية رباعية أو خماسية الأصول لا بد أن يدخل فيها حرف من حروف الذلاقة على الأقل؛ لذا فـ«عسجد» (رباعية مصمتة) و«أستاذ» (خماسية مصمتة) ليستا عربيتين.',
+        relation: 'ملحوظة (ص ٦٥): صفتا الذلاقة والإصمات لا علاقة لهما بالتجويد وليس لهما أثر صوتي، بل هما من مباحث علم الصرف والمعاجم، وأُتيَ بهما لكي تتم صفات الحروف جميعها.',
+        ablaghAkhass: 'لا توجد بينهما علاقة «أبلغ وأخص» في الكتاب، ولا توصف أي منهما بقوة ولا بضعف (ضمن الصفات المتوسطة في جدول ص ٧٩).'
+      }
+    ];
+
+    // ===================== STATE =====================
+    let currentFilter = 'all';
+    const collapsedSections = new Set();
+
+    function strengthBadgeClass(strength) {
+      if (strength === 'strong') return 'badge-strong';
+      if (strength === 'weak') return 'badge-weak';
+      return 'badge-neutral';
+    }
+    function strengthDotClass(strength) {
+      if (strength === 'strong') return 'dot-strong';
+      if (strength === 'weak') return 'dot-weak';
+      return 'dot-neutral';
+    }
+
+    // ===================== RENDER MIND MAP =====================
+    function renderMindMap() {
+      const container = document.getElementById('mindmap-branches');
+      container.innerHTML = '';
+
+      SECTIONS.forEach((sec) => {
+        const isCollapsed = collapsedSections.has(sec.id);
+        const row = document.createElement('div');
+        row.className = `${sec.accentClass} flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-8`;
+        row.dataset.sectionRow = sec.id;
+
+        const secNode = document.createElement('button');
+        secNode.type = 'button';
+        secNode.id = `mm-sec-${sec.id}`;
+        secNode.className = 'branch-node lg:w-52 shrink-0 text-right rounded-2xl border-2 p-3.5 cursor-pointer transition hover:shadow-sm space-y-1.5';
+        secNode.setAttribute('aria-expanded', String(!isCollapsed));
+        secNode.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="branch-badge text-xs font-bold px-2 py-0.5 rounded-full">القسم ${sec.num} • ${sec.pages}</span>
+            <span class="text-xs text-[var(--muted-foreground)] font-bold" aria-hidden="true">${isCollapsed ? '＋' : '−'}</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">${sec.pairTitle}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${sec.axis}</div>
+        `;
+        secNode.addEventListener('click', () => {
+          if (collapsedSections.has(sec.id)) collapsedSections.delete(sec.id);
+          else collapsedSections.add(sec.id);
+          renderMindMap();
+          updateToggleAllLabel();
+        });
+
+        row.appendChild(secNode);
+
+        if (!isCollapsed) {
+          const leavesWrap = document.createElement('div');
+          leavesWrap.className = 'flex-1 min-w-0 space-y-2.5 pr-3 lg:pr-0 branch-rail lg:border-r-0';
+          leavesWrap.dataset.leavesFor = sec.id;
+
+          const attrGrid = document.createElement('div');
+          attrGrid.className = sec.attrs.length === 3
+            ? 'grid grid-cols-1 md:grid-cols-3 gap-2.5'
+            : 'grid grid-cols-1 md:grid-cols-2 gap-2.5';
+
+          sec.attrs.forEach((attr, idx) => {
+            const matches = currentFilter === 'all' || attr.strength === currentFilter;
+            const card = document.createElement('div');
+            card.id = `mm-leaf-${sec.id}-${idx}`;
+            card.className = `branch-leaf-card rounded-xl border bg-[var(--content)] p-3 space-y-2 ${
+              matches ? (currentFilter !== 'all' ? 'active-card matched-ring' : 'active-card') : 'dimmed-card'
+            }`;
+            card.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <h3 class="text-sm font-bold text-[var(--foreground)] m-0">${attr.name}</h3>
+                <span class="${strengthBadgeClass(attr.strength)} text-xs px-2 py-0.5 rounded-full inline-flex items-center gap-1.5 font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full ${strengthDotClass(attr.strength)} inline-block"></span>
+                  ${attr.strengthLabel}
+                </span>
+              </div>
+              <div class="text-xs text-[var(--foreground)]">
+                <span class="font-bold text-[var(--muted-foreground)]">اصطلاحاً:</span>
+                ${attr.definition}
+              </div>
+              <div class="pt-1.5 border-t border-[var(--card-border)] space-y-1 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="font-bold text-[var(--muted-foreground)]">الحروف:</span>
+                  <span class="branch-badge px-2 py-0.5 rounded-md font-bold">${attr.mnemonic}</span>
+                </div>
+                <div class="text-[var(--muted-foreground)]">${attr.extraLetters}</div>
+              </div>
+            `;
+            attrGrid.appendChild(card);
+          });
+
+          leavesWrap.appendChild(attrGrid);
+
+          const analysisCard = document.createElement('div');
+          analysisCard.id = `mm-meta-${sec.id}`;
+          analysisCard.className = 'branch-meta-card rounded-xl border border-dashed p-3 grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs';
+          analysisCard.innerHTML = `
+            <div class="space-y-0.5">
+              <div class="font-bold text-[var(--foreground)] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full branch-accent-dot inline-block shrink-0"></span>
+                القاعدة
+              </div>
+              <p class="text-[var(--muted-foreground)] m-0">${sec.rule}</p>
+            </div>
+            <div class="space-y-0.5 md:border-r md:border-[var(--card-border)] md:pr-2.5">
+              <div class="font-bold text-[var(--foreground)] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full branch-accent-dot inline-block shrink-0"></span>
+                العلاقة بينهم
+              </div>
+              <p class="text-[var(--muted-foreground)] m-0">${sec.relation}</p>
+            </div>
+            <div class="space-y-0.5 md:border-r md:border-[var(--card-border)] md:pr-2.5">
+              <div class="font-bold text-[var(--foreground)] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full branch-accent-dot inline-block shrink-0"></span>
+                ما هو أبلغ وما هو أخص
+              </div>
+              <p class="text-[var(--foreground)] m-0 font-semibold">${sec.ablaghAkhass}</p>
+            </div>
+          `;
+          leavesWrap.appendChild(analysisCard);
+
+          row.appendChild(leavesWrap);
+        }
+
+        container.appendChild(row);
+      });
+
+      requestAnimationFrame(drawMindMapLines);
+    }
+
+    // ===================== DRAW SVG BÉZIER BRANCH CONNECTORS =====================
+    function drawMindMapLines() {
+      const stage = document.getElementById('mindmap-stage');
+      const svg = document.getElementById('mindmap-svg');
+      if (!stage || !svg) return;
+
+      if (window.innerWidth < 1024 || stage.offsetParent === null) {
+        svg.innerHTML = '';
+        return;
+      }
+
+      const stageRect = stage.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
+      svg.innerHTML = '';
+
+      const rootEl = document.getElementById('mm-root');
+      if (!rootEl) return;
+      const rootRect = rootEl.getBoundingClientRect();
+      const rx = rootRect.left - stageRect.left;
+      const ry = rootRect.top - stageRect.top + rootRect.height / 2;
+
+      const ns = 'http://www.w3.org/2000/svg';
+
+      SECTIONS.forEach((sec) => {
+        const secEl = document.getElementById(`mm-sec-${sec.id}`);
+        if (!secEl) return;
+        const secRect = secEl.getBoundingClientRect();
+        const sxIn = secRect.right - stageRect.left;
+        const sxOut = secRect.left - stageRect.left;
+        const sy = secRect.top - stageRect.top + secRect.height / 2;
+
+        const midX1 = (rx + sxIn) / 2;
+        const p1 = document.createElementNS(ns, 'path');
+        p1.setAttribute('d', `M ${rx} ${ry} C ${midX1} ${ry}, ${midX1} ${sy}, ${sxIn} ${sy}`);
+        p1.setAttribute('fill', 'none');
+        p1.style.stroke = `var(${sec.colorVar})`;
+        p1.setAttribute('stroke-width', '2.5');
+        p1.setAttribute('stroke-opacity', '0.72');
+        svg.appendChild(p1);
+
+        const dot1 = document.createElementNS(ns, 'circle');
+        dot1.setAttribute('cx', sxIn);
+        dot1.setAttribute('cy', sy);
+        dot1.setAttribute('r', '4');
+        dot1.style.fill = `var(${sec.colorVar})`;
+        svg.appendChild(dot1);
+
+        const leavesWrap = stage.querySelector(`[data-leaves-for="${sec.id}"]`);
+        if (!leavesWrap) return;
+
+        const firstAttr = document.getElementById(`mm-leaf-${sec.id}-0`);
+        const metaCard = document.getElementById(`mm-meta-${sec.id}`);
+
+        if (firstAttr) {
+          const aRect = firstAttr.getBoundingClientRect();
+          const ax = aRect.right - stageRect.left;
+          const ay = aRect.top - stageRect.top + aRect.height / 2;
+          const midX2 = (sxOut + ax) / 2;
+          const p2 = document.createElementNS(ns, 'path');
+          p2.setAttribute('d', `M ${sxOut} ${sy} C ${midX2} ${sy}, ${midX2} ${ay}, ${ax} ${ay}`);
+          p2.setAttribute('fill', 'none');
+          p2.style.stroke = `var(${sec.colorVar})`;
+          p2.setAttribute('stroke-width', '2.2');
+          p2.setAttribute('stroke-opacity', '0.68');
+          svg.appendChild(p2);
+        }
+
+        if (metaCard) {
+          const mRect = metaCard.getBoundingClientRect();
+          const mx = mRect.right - stageRect.left;
+          const my = mRect.top - stageRect.top + mRect.height / 2;
+          const midX3 = (sxOut + mx) / 2;
+          const p3 = document.createElementNS(ns, 'path');
+          p3.setAttribute('d', `M ${sxOut} ${sy} C ${midX3} ${sy}, ${midX3} ${my}, ${mx} ${my}`);
+          p3.setAttribute('fill', 'none');
+          p3.style.stroke = `var(${sec.colorVar})`;
+          p3.setAttribute('stroke-width', '1.85');
+          p3.setAttribute('stroke-dasharray', '5 4');
+          p3.setAttribute('stroke-opacity', '0.65');
+          svg.appendChild(p3);
+        }
+      });
+    }
+
+    // ===================== TAB 3: LETTER TESTER (Book p. 80 & pp. 57-65) =====================
+    const ALL_LETTERS = [
+      'ء','ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص',
+      'ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','هـ','و','ي'
+    ];
+    const SETS = {
+      hams: new Set(['ف','ح','ث','هـ','ش','خ','ص','س','ك','ت']),
+      shidda: new Set(['ء','ج','د','ق','ط','ب','ك','ت']),
+      tawassut: new Set(['ل','ن','ع','م','ر']),
+      istilaa: new Set(['خ','ص','ض','غ','ط','ق','ظ']),
+      itbaq: new Set(['ص','ض','ط','ظ']),
+      idhlaq: new Set(['ف','ر','م','ن','ل','ب'])
+    };
+
+    function getBookRank(ch) {
+      if (ch === 'ط') return { rank: 'الأقوى (كل صفاتها قوية)', cls: 'badge-strong' };
+      if (['ض','ظ','ص','ق','ر','ج','د','ب'].includes(ch)) return { rank: 'قوية (صفات القوة أكثر من الضعف)', cls: 'badge-strong' };
+      if (['ء','غ','ل','م','ن'].includes(ch)) return { rank: 'متوسطة (تساوت صفات القوة والضعف)', cls: 'badge-neutral' };
+      if (['ف','ح','ث','هـ'].includes(ch)) return { rank: 'أضعف (جميع الصفات ضعيفة)', cls: 'badge-weak' };
+      if (ch === 'ا') return { rank: 'أضعف (حرف مد: مخرج مقدّر وكل الصفات ضعيفة إلا الجهر)', cls: 'badge-weak' };
+      if (ch === 'و' || ch === 'ي') return { rank: 'ضعيفة (غير المدية) — وأضعف (المدية بمخرج مقدّر)', cls: 'badge-weak' };
+      return { rank: 'ضعيفة (صفات الضعف أكثر من القوة)', cls: 'badge-weak' };
+    }
+
+    let selectedLetter = 'ط';
+
+    function analyzeLetter(ch) {
+      const breath = SETS.hams.has(ch)
+        ? { section: 'النَّفَس', name: 'الهمس', strength: 'weak', label: 'صفة ضعيفة', accent: 'accent-1' }
+        : { section: 'النَّفَس', name: 'الجهر', strength: 'strong', label: 'صفة قوية', accent: 'accent-1' };
+
+      let sound;
+      if (SETS.shidda.has(ch)) {
+        sound = { section: 'الصوت', name: 'الشدة', strength: 'strong', label: 'صفة قوية', accent: 'accent-2' };
+      } else if (SETS.tawassut.has(ch)) {
+        sound = { section: 'الصوت', name: 'التوسط', strength: 'neutral', label: 'متوسطة', accent: 'accent-2' };
+      } else {
+        sound = { section: 'الصوت', name: 'الرخاوة', strength: 'weak', label: 'صفة ضعيفة (لها ضدان)', accent: 'accent-2' };
+      }
+
+      const direction = SETS.istilaa.has(ch)
+        ? { section: 'ضغط الصوت', name: 'الاستعلاء', strength: 'strong', label: 'صفة قوية', accent: 'accent-3' }
+        : { section: 'ضغط الصوت', name: 'الاستفال', strength: 'weak', label: 'صفة ضعيفة', accent: 'accent-3' };
+
+      const confinement = SETS.itbaq.has(ch)
+        ? { section: 'انحصار الصوت', name: 'الإطباق', strength: 'strong', label: 'صفة قوية (أبلغ وأخص)', accent: 'accent-4' }
+        : { section: 'انحصار الصوت', name: 'الانفتاح', strength: 'weak', label: 'صفة ضعيفة', accent: 'accent-4' };
+
+      const morph = SETS.idhlaq.has(ch)
+        ? { section: 'الصرف والمعاجم', name: 'الذلاقة (الإذلاق)', strength: 'neutral', label: 'متوسطة (لا تتصف بقوة أو ضعف)', accent: 'accent-5' }
+        : { section: 'الصرف والمعاجم', name: 'الإصمات', strength: 'neutral', label: 'متوسطة (لا تتصف بقوة أو ضعف)', accent: 'accent-5' };
+
+      const attrs = [breath, sound, direction, confinement, morph];
+      const notes = [];
+
+      if (ch === 'ط') notes.push('أقوى حروف الجهر والشدة والاستعلاء والإطباق، وهو الحرف الوحيد في خانة «الأقوى» بجدول ص ٨٠.');
+      if (SETS.itbaq.has(ch)) notes.push('حرف مطبق مستعلٍ: ينطبق عليه «الإطباق أبلغ وأخص والاستعلاء أعم» وقاعدة «كل مطبق مستعلٍ وليس كل مستعلٍ مطبقاً» (ص ٦٤).');
+      if (SETS.istilaa.has(ch) && !SETS.itbaq.has(ch)) notes.push('حرف مستعلٍ منفتح (من الثلاثة: ق، غ، خ): يوضح أن الاستعلاء أعم من الإطباق، وأن الانفتاح أعم من الاستفال (ص ٦٤–٦٥).');
+      if (SETS.istilaa.has(ch)) notes.push('قاعدة ص ٦٣: «كل مستعلٍ مفخم ولا عكس»، ومراتب الاستعلاء في الكتاب: ط، ض، ص، ظ، ق، غ، خ.');
+      if (ch === 'ك' || ch === 'ت') notes.push('من فئة «حروف مهموسة شديدة» (ص ٦٢): شديد في أوله مهموس في آخره؛ أي إن الشدة والهمس عمليتان متلاحقتان لا تحدثان في وقت واحد.');
+      if (ch === 'ك') notes.push('تنبيه ص ٦٣: لا تُعد الكاف من حروف الاستعلاء رغم استعلاء أقصى اللسان معها لأنه يستعلي إلى المنطقة القاسية وليس الرخوة.');
+      if (['ج','ش','ي'].includes(ch)) notes.push('تنبيه ص ٦٣: لا تُعد حروف وسط اللسان من حروف الاستعلاء لأن الذي يستعلي فيها هو وسط اللسان.');
+      if (ch === 'ي') notes.push('مرتبة الاستفال (ص ٦٤): أشد حرف تسفلاً هو حرف الياء.');
+      if (['ق','ط','ب','ج','د','ء'].includes(ch)) notes.push('من فئة «حروف مجهورة شديدة» (ص ٦٢): الأوتار مقتربة والمخرج قوي فينحبس النفس والصوت.');
+      if (SETS.tawassut.has(ch)) notes.push('من فئة «حروف مجهورة متوسطة: لن عمر» (ص ٦٣)، وزمنه الساكن وسط بين الرخو والشديد (ص ٦٠).');
+      if (ch === 'ل' || ch === 'ر') notes.push('سبب التوسط (ص ٥٩): وجود صفة الانحراف؛ فمجرى الصوت غير مفتوح كالرخوة ولا منقفل كالشديدة.');
+      if (ch === 'ر') notes.push('قاعدة استخراج الصفات (ص ٧٩): الراء هي الحرف الوحيد الذي له ٧ صفات إجمالاً (بقية الحروف بين ٥ و٦ صفات).');
+      if (ch === 'ع') notes.push('سبب التوسط في العين (ص ٥٩): إذا خرجت من مخرجها الصحيح يجري الصوت جرياناً ناقصاً.');
+      if (ch === 'ن' || ch === 'م') notes.push('سبب التوسط في النون والميم (ص ٥٩): ينقسم مخرج كل منهما إلى جزء فموي (شديد) وجزء خيشومي (رخو).');
+      if (!SETS.istilaa.has(ch)) notes.push('قاعدتان في الكتاب: «كل مستفل منفتح ولا عكس» (ص ٦٥)، و«كل مرقق مستفل وليس كل مستفل مرقق» (ص ٦٤).');
+      if (SETS.idhlaq.has(ch)) notes.push('من حروف الذلاقة «فر من لب» (ص ٦٥): لخروجها من ذلق اللسان (ل، ن، ر) أو ذلق الشفة (ف، ب، م)، ولا أثر لها في التجويد بل في الصرف.');
+      if (['ا','و','ي'].includes(ch)) notes.push('تنبيه ص ٦١: حروف المد الثلاثة وحرفا اللين رخوة لكنها لا تخضع لميزان أزمنة السواكن السابق، ولها ميزان خاص في باب المد.');
+
+      return { attrs, notes, bookRank: getBookRank(ch) };
+    }
+
+    function renderLetterTester() {
+      const grid = document.getElementById('letter-grid');
+      grid.innerHTML = '';
+
+      ALL_LETTERS.forEach((ch) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = ch;
+        btn.className = `h-10 rounded-xl text-base font-bold cursor-pointer ${
+          ch === selectedLetter ? 'letter-btn-selected' : 'letter-btn'
+        }`;
+        btn.addEventListener('click', () => {
+          selectedLetter = ch;
+          renderLetterTester();
+        });
+        grid.appendChild(btn);
+      });
+
+      const { attrs, notes, bookRank } = analyzeLetter(selectedLetter);
+
+      const result = document.getElementById('letter-result');
+      result.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-2xl font-extrabold">
+              ${selectedLetter}
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-bold text-[var(--foreground)]">الصفات الخمس التي لها ضد لحرف «${selectedLetter}»</div>
+              <div class="text-xs text-[var(--muted-foreground)]">وفق كتاب هدي المجيد في أحكام التجويد (ص ٥٧–٦٥ وص ٧٩–٨٠)</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="${bookRank.cls} px-3 py-1 rounded-full font-bold">جدول القوة (ص ٨٠): ${bookRank.rank}</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          ${attrs.map((a) => `
+            <div class="${a.accent} branch-node rounded-xl border p-3 space-y-1.5">
+              <div class="text-xs text-[var(--muted-foreground)]">${a.section}</div>
+              <div class="text-base font-bold text-[var(--foreground)]">${a.name}</div>
+              <span class="${strengthBadgeClass(a.strength)} text-xs px-2 py-0.5 rounded-full inline-flex items-center gap-1.5 font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full ${strengthDotClass(a.strength)} inline-block"></span>
+                ${a.label}
+              </span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3 space-y-1.5 text-xs">
+          <div class="font-bold text-[var(--foreground)]">القواعد والتنبيهات المنطبقة على حرف «${selectedLetter}» في الكتاب:</div>
+          <ul class="m-0 pr-4 space-y-1 text-[var(--muted-foreground)] list-disc">
+            ${notes.map((n) => `<li>${n}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    // ===================== CONTROLS & EVENTS =====================
+    function updateToggleAllLabel() {
+      const btn = document.getElementById('toggle-all-btn');
+      btn.textContent = collapsedSections.size === SECTIONS.length ? 'توسيع الكل' : 'طيّ الفروع';
+    }
+
+    const mindmapFilters = document.getElementById('mindmap-filters');
+    const toggleAllBtn = document.getElementById('toggle-all-btn');
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const active = b.dataset.tab === target;
+          b.classList.toggle('tab-btn-active', active);
+          b.classList.toggle('tab-btn-idle', !active);
+        });
+        ['mindmap', 'relations', 'tester'].forEach((id) => {
+          document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
+        });
+        const isMap = target === 'mindmap';
+        mindmapFilters.classList.toggle('hidden', !isMap);
+        toggleAllBtn.classList.toggle('hidden', !isMap);
+        if (isMap) requestAnimationFrame(drawMindMapLines);
+      });
+    });
+
+    document.querySelectorAll('.filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        currentFilter = pill.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach((p) => {
+          const active = p.dataset.filter === currentFilter;
+          p.classList.toggle('pill-active', active);
+          p.classList.toggle('pill-idle', !active);
+        });
+        renderMindMap();
+      });
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      if (collapsedSections.size === SECTIONS.length) {
+        collapsedSections.clear();
+      } else {
+        SECTIONS.forEach((s) => collapsedSections.add(s.id));
+      }
+      renderMindMap();
+      updateToggleAllLabel();
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Light / Dark Mode Toggle with persistence
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    function syncThemeButton() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeToggleBtn.textContent = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('tajweed-sifat-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      syncThemeButton();
+      requestAnimationFrame(drawMindMapLines);
+    });
+    syncThemeButton();
+
+    const stageObserver = new ResizeObserver(() => {
+      requestAnimationFrame(drawMindMapLines);
+    });
+
+    window.addEventListener('load', () => requestAnimationFrame(drawMindMapLines));
+    window.addEventListener('resize', () => requestAnimationFrame(drawMindMapLines));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(drawMindMapLines));
+    }
+
+    renderMindMap();
+    renderLetterTester();
+    stageObserver.observe(document.getElementById('mindmap-stage'));
+  </script>
+</body>
+</html>
